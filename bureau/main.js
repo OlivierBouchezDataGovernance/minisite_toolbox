@@ -13,7 +13,8 @@ const PAGES = {
   accueil: "index.html",
   ontologie: "outils/ontologie/index.html",
   catalogue: "outils/catalogue/index.html",
-  apropos: "a-propos/index.html"
+  apropos: "a-propos/index.html",
+  aproposCatalogue: "a-propos/catalogue/index.html"
 };
 const EXT_ONTOLOGIE = [".ttl", ".owl", ".rdf", ".nt", ".trig", ".n3"];
 const EXT_CATALOGUE = [".csv", ".tsv", ".txt"];
@@ -99,6 +100,7 @@ function construireMenu() {
     ] },
     { label: "&Aide", submenu: [
       { label: "La visionneuse d'ontologie et sa licence", click: () => allerA("apropos") },
+      { label: "La visionneuse de catalogue et sa licence", click: () => allerA("aproposCatalogue") },
       { label: "À propos", click: () => dialog.showMessageBox(fenetre, {
           type: "info", title: "À propos", message: "Toolbox données " + app.getVersion(),
           detail: "Visionneuse d'ontologie (TTL) et visionneuse de catalogue OpenMetadata (CSV), hors ligne.\n"

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos de la visionneuse de catalogue — Olivier Bouchez</title>
+<meta name="description" content="Visionneuse de catalogue libre et open source (licence MIT) : glossaires et catalogues de données en CSV, exports OpenMetadata, dans le navigateur, hors ligne, sans envoyer vos fichiers.">
+<link rel="stylesheet" href="../../assets/commun.css">
+<link rel="stylesheet" href="../../assets/a-propos.css">
+<meta name="theme-color" content="#0d1b33">
+<link rel="icon" href="../../outils/ontologie/icones/icone.svg">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" id="brandLink" href="../../index.html"><img id="logo" alt="" hidden><div><h1 id="siteTitle"></h1></div></a>
+    <a class="iconbtn" id="btnHome" href="../../index.html"></a>
+    <span class="spacer"></span>
+    <div class="ui-lang" id="uiLangs" role="group" aria-label="Langue / Taal / Language / Sprache"></div>
+    <button class="iconbtn" id="btnTheme" type="button">◐</button>
+  </div>
+</header>
+<section class="hero"><div class="hero-in">
+  <p class="eyebrow" id="eyebrow"></p>
+  <h2 id="h"></h2>
+  <p class="lead" id="lead"></p>
+  <div class="cta"><a class="or" id="ouvrir"></a><a id="code" href="https://github.com/OlivierBouchezDataGovernance/minisite_toolbox" target="_blank" rel="noopener"></a></div>
+</div></section>
+<main>
+  <div id="texte"></div>
+  <pre id="licence" lang="en">MIT License
+
+Copyright (c) 2026 Olivier Bouchez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+  <p class="autre"><a id="autre"></a></p>
+</main>
+<footer class="foot"><p id="disclaimer"></p><span class="ver" id="ver"></span></footer>
+<script>window.BOITE_RACINE = "../../";</script>
+<script src="../../config.js"></script>
+<script src="../../assets/commun.js"></script>
+<script src="../../assets/a-propos.js"></script>
+<script>
+(function(){
+const SITE = APropos.SITE;
+/* Textes rédigés ici (pas de saisie extérieure) : ils contiennent un peu de HTML. Chaque partie : [titre, paragraphes, liste, fin]. */
+const T = {
+  FR:{h:"À propos de la visionneuse de catalogue", autre:"À propos de la visionneuse d'ontologie",
+    lead:"Un outil gratuit pour lire un glossaire ou un catalogue de données à partir d'un simple fichier CSV, sans installer de plateforme et sans envoyer votre fichier.",
+    parties:[
+      ["À quoi elle sert", ["Un glossaire ou un catalogue exporté en CSV devient vite illisible dans un tableur : longues lignes, hiérarchie cachée dans une colonne, langues mélangées. La visionneuse en fait une arborescence et une fiche par terme, pour le relire avec les personnes du métier."],
+        ["parcourir la hiérarchie et ouvrir la fiche de chaque terme ;", "chercher dans toutes les langues à la fois ;", "lire les termes en français, néerlandais, anglais ou allemand, en voyant quelle langue fait foi ;", "mesurer les traductions présentes et lister les termes encore à traduire ;", "télécharger un modèle CSV, vide ou avec un exemple."]],
+      ["Fichiers lus", ["Les fichiers texte en colonnes (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>) :"],
+        ["les exports de glossaire OpenMetadata, avec leurs propriétés par langue ;", "tout autre CSV : vous choisissez alors les colonnes qui donnent le nom, le parent ou les niveaux."]],
+      ["Limites", ["La visionneuse lit, mais ne modifie pas le contenu. Elle ne se connecte pas à OpenMetadata : elle lit un fichier exporté. Elle ne lit pas les classeurs Excel ; enregistrez-les d'abord en CSV. OpenMetadata est un projet indépendant, qui n'a ni validé ni approuvé cet outil."]],
+      ["Vos fichiers restent chez vous", ["Le fichier est lu par votre navigateur, ou par l'application Windows, sur votre appareil. Il n'est envoyé nulle part et n'est pas mémorisé : seuls vos réglages d'affichage le sont, comme la langue ou les branches dépliées."]],
+      ["Auteur", ["La visionneuse est faite par Olivier Bouchez, consultant indépendant en gouvernance et qualité des données à Bruxelles : " + SITE + ". Elle est fournie telle quelle, sans support ni maintenance planifiée."]],
+      ["Licence", ["Le code de la toolbox, dont cette visionneuse, est libre et open source, sous licence MIT. Vous pouvez l'utiliser, le copier, le modifier et le redistribuer, y compris dans un cadre commercial, à condition de conserver la mention de l'auteur et le texte de la licence. Ne sont pas couverts par cette licence :"],
+        ["dans l'application Windows, Electron et Chromium ;", "l'exemple Statbel (source : Statbel, CC BY 4.0) et l'exemple de la bibliothèque de prêt (domaine public, CC0 1.0) ;", "le nom et le logo Olivier Bouchez."], "Texte de la licence, en anglais, qui seul fait foi :"]
+    ]},
+  NL:{h:"Over de catalogusviewer", autre:"Over de ontologieviewer",
+    lead:"Een gratis hulpmiddel om een woordenlijst of datacatalogus te lezen vanuit een gewoon CSV-bestand, zonder platform te installeren en zonder uw bestand te versturen.",
+    parties:[
+      ["Waarvoor dient ze", ["Een woordenlijst of catalogus in CSV wordt in een rekenblad snel onleesbaar: lange rijen, een hiërarchie verborgen in een kolom, talen door elkaar. De viewer maakt er een boomstructuur van, met een fiche per term, zodat u alles met de mensen uit het vakgebied kunt nalezen."],
+        ["de hiërarchie doorlopen en de fiche van elke term openen;", "in alle talen tegelijk zoeken;", "de termen lezen in het Nederlands, Frans, Engels of Duits, met de taal die doorslaggevend is;", "nagaan welke vertalingen er zijn en de nog te vertalen termen oplijsten;", "een CSV-sjabloon downloaden, leeg of met een voorbeeld."]],
+      ["Gelezen bestanden", ["Tekstbestanden in kolommen (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>):"],
+        ["exports van OpenMetadata-woordenlijsten, met hun eigenschappen per taal;", "elk ander CSV-bestand: u kiest dan zelf de kolommen voor de naam, het bovenliggende element of de niveaus."]],
+      ["Beperkingen", ["De viewer leest de inhoud, maar wijzigt die niet. Ze maakt geen verbinding met OpenMetadata: ze leest een geëxporteerd bestand. Excel-werkmappen worden niet gelezen; sla ze eerst op als CSV. OpenMetadata is een onafhankelijk project dat dit hulpmiddel niet heeft gevalideerd of goedgekeurd."]],
+      ["Uw bestanden blijven bij u", ["Het bestand wordt op uw toestel gelezen door uw browser of door de Windows-app. Het wordt nergens naartoe gestuurd en niet bewaard: alleen uw weergave-instellingen worden onthouden, zoals de taal of de opengeklapte takken."]],
+      ["Auteur", ["De viewer is gemaakt door Olivier Bouchez, zelfstandig consultant in data governance en datakwaliteit in Brussel: " + SITE + ". Ze wordt aangeboden zoals ze is, zonder ondersteuning of gepland onderhoud."]],
+      ["Licentie", ["De code van de toolbox, met inbegrip van deze viewer, is vrij en open source, onder de MIT-licentie. U mag de code gebruiken, kopiëren, wijzigen en verspreiden, ook commercieel, op voorwaarde dat u de vermelding van de auteur en de licentietekst behoudt. Deze licentie geldt niet voor:"],
+        ["in de Windows-app, Electron en Chromium;", "het Statbel-voorbeeld (bron: Statbel, CC BY 4.0) en het voorbeeld van de uitleenbibliotheek (publiek domein, CC0 1.0);", "de naam en het logo Olivier Bouchez."], "Licentietekst, in het Engels; alleen deze tekst is bindend:"]
+    ]},
+  EN:{h:"About the catalogue viewer", autre:"About the ontology viewer",
+    lead:"A free tool to read a glossary or a data catalogue from a plain CSV file, without installing a platform and without sending your file anywhere.",
+    parties:[
+      ["What it is for", ["A glossary or catalogue exported to CSV soon becomes unreadable in a spreadsheet: long rows, a hierarchy hidden in one column, mixed languages. The viewer turns it into a tree with one sheet per term, so you can review it with the people who know the business."],
+        ["browse the hierarchy and open the sheet of each term;", "search in all languages at once;", "read the terms in English, French, Dutch or German, and see which language prevails;", "measure which translations exist and list the terms still to translate;", "download a CSV template, empty or with an example."]],
+      ["Files it reads", ["Text files in columns (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>):"],
+        ["OpenMetadata glossary exports, with their properties per language;", "any other CSV: you then choose the columns that hold the name, the parent or the levels."]],
+      ["Limits", ["The viewer reads the content; it does not change it. It does not connect to OpenMetadata: it reads an exported file. It does not read Excel workbooks; save them as CSV first. OpenMetadata is an independent project that has not validated or endorsed this tool."]],
+      ["Your files stay with you", ["The file is read on your device, by your browser or by the Windows app. It is not sent anywhere and is not stored: only your display settings are remembered, such as the language or the expanded branches."]],
+      ["Author", ["The viewer is made by Olivier Bouchez, independent consultant in data governance and data quality in Brussels: " + SITE + ". It is provided as is, without support or scheduled maintenance."]],
+      ["Licence", ["The code of the toolbox, including this viewer, is free and open source under the MIT licence. You may use, copy, change and redistribute it, including commercially, as long as you keep the author's copyright notice and the licence text. This licence does not cover:"],
+        ["in the Windows app, Electron and Chromium;", "the Statbel example (source: Statbel, CC BY 4.0) and the lending library example (public domain, CC0 1.0);", "the Olivier Bouchez name and logo."], "Licence text:"]
+    ]},
+  DE:{h:"Über den Katalog-Viewer", autre:"Über den Ontologie-Viewer",
+    lead:"Ein kostenloses Werkzeug, um ein Glossar oder einen Datenkatalog aus einer einfachen CSV-Datei zu lesen, ohne eine Plattform zu installieren und ohne Ihre Datei zu versenden.",
+    parties:[
+      ["Wozu er dient", ["Ein als CSV exportiertes Glossar oder ein Katalog wird in einer Tabellenkalkulation schnell unlesbar: lange Zeilen, eine in einer Spalte versteckte Hierarchie, gemischte Sprachen. Der Viewer macht daraus einen Baum mit einem Detailblatt pro Begriff, damit Sie alles mit den Fachleuten prüfen können."],
+        ["die Hierarchie durchgehen und das Detailblatt jedes Begriffs öffnen;", "in allen Sprachen gleichzeitig suchen;", "die Begriffe auf Deutsch, Französisch, Niederländisch oder Englisch lesen und sehen, welche Sprache maßgeblich ist;", "vorhandene Übersetzungen messen und noch zu übersetzende Begriffe auflisten;", "eine CSV-Vorlage herunterladen, leer oder mit Beispiel."]],
+      ["Lesbare Dateien", ["Textdateien in Spalten (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>):"],
+        ["Glossar-Exporte aus OpenMetadata mit ihren Eigenschaften pro Sprache;", "jede andere CSV-Datei: Sie wählen dann die Spalten für Name, übergeordnetes Element oder Ebenen."]],
+      ["Grenzen", ["Der Viewer liest den Inhalt, ändert ihn aber nicht. Er verbindet sich nicht mit OpenMetadata, sondern liest eine exportierte Datei. Excel-Arbeitsmappen werden nicht gelesen; speichern Sie sie zuerst als CSV. OpenMetadata ist ein unabhängiges Projekt, das dieses Werkzeug weder geprüft noch gebilligt hat."]],
+      ["Ihre Dateien bleiben bei Ihnen", ["Die Datei wird auf Ihrem Gerät gelesen, vom Browser oder von der Windows-App. Sie wird nirgendwohin gesendet und nicht gespeichert: Nur Ihre Anzeigeeinstellungen werden gemerkt, etwa die Sprache oder die aufgeklappten Zweige."]],
+      ["Autor", ["Der Viewer stammt von Olivier Bouchez, unabhängige Beratung für Data Governance und Datenqualität in Brüssel: " + SITE + ". Er wird ohne Gewähr, ohne Support und ohne geplante Wartung bereitgestellt."]],
+      ["Lizenz", ["Der Code der Toolbox, einschließlich dieses Viewers, ist frei und Open Source unter der MIT-Lizenz. Sie dürfen ihn nutzen, kopieren, ändern und weitergeben, auch kommerziell, wenn Sie den Urheberrechtshinweis und den Lizenztext beibehalten. Nicht unter diese Lizenz fallen:"],
+        ["in der Windows-App Electron und Chromium;", "das Statbel-Beispiel (Quelle: Statbel, CC BY 4.0) und das Beispiel der Leihbibliothek (gemeinfrei, CC0 1.0);", "Name und Logo Olivier Bouchez."], "Lizenztext auf Englisch; nur dieser Text ist verbindlich:"]
+    ]}
+};
+APropos.afficher(T, "outils/catalogue/index.html", "a-propos/index.html");
+})();
+</script>
+</body>
+</html>

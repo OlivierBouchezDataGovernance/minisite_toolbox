@@ -1,4 +1,4 @@
-# Toolbox données (v1.3.0, 16/12/2026)
+# Toolbox données (v1.3.1, 16/12/2026)
 
 Deux visionneuses hors ligne pour la gouvernance des données, disponibles sous trois formes :
 
@@ -54,7 +54,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 index.html              page d'accueil (FR / NL / EN / DE)
 config.js               titre, logo, langue, catalogue par défaut, lecture de la hiérarchie
 assets/                 style et script communs, liste des outils (outils.js)
-a-propos/               page « À propos » de la visionneuse d'ontologie, avec la licence
+a-propos/               pages « À propos » : visionneuse d'ontologie, et catalogue/ pour la visionneuse de catalogue
 outils/ontologie/       visionneuse TTL (+ lib/, exemples/, icones/)
 outils/catalogue/       visionneuse de catalogue CSV
 catalogues/             exemples : glossaire (.csv et .js), ontologie (.ttl), domaines (.csv)
@@ -76,7 +76,7 @@ sources/                scripts Python qui régénèrent les exemples
   **Source : Statbel (Direction générale Statistique - Statistics Belgium)**, https://statbel.fgov.be/fr/open-data, licence CC BY 4.0 (https://statbel.fgov.be/fr/cc-40).
   Modifications : sélection, descriptions abrégées, mise en forme, regroupement en domaines. Les libellés sont repris tels quels, dans les langues que Statbel publie ; rien n'est traduit.
   Les domaines et les quatre dimensions partagées (territoire, période, activité, groupe de population) sont rédigés par olivier-bouchez.com et marqués comme tels. Statbel n'a ni validé ni approuvé cet exemple.
-- Code des deux visionneuses et de l'application Windows : logiciel libre, licence MIT (`LICENSE`), © 2026 Olivier Bouchez. Le nom et le logo Olivier Bouchez ne sont pas couverts. Page « À propos » : `a-propos/index.html` (FR, NL, EN, DE).
+- Code des deux visionneuses et de l'application Windows : logiciel libre, licence MIT (`LICENSE`), © 2026 Olivier Bouchez. Le nom et le logo Olivier Bouchez ne sont pas couverts. Pages « À propos » : `a-propos/index.html` et `a-propos/catalogue/index.html` (FR, NL, EN, DE).
 - Outils fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée.
 
 ## Publier une nouvelle version

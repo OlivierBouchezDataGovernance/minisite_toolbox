@@ -81,16 +81,16 @@ const WEB = /^https?:$/.test(location.protocol);
 const T = {
   FR:{eyebrow:"Gouvernance des données", h:"Toolbox données", hOutils:"Les outils", hExemples:"Essayer avec un exemple", open:"Ouvrir", onto:"Ontologie (TTL)", cat:"Catalogue (CSV)",
       lead:"Deux visionneuses gratuites pour lire une ontologie et un catalogue de données. Elles travaillent dans votre navigateur, même hors ligne : vos fichiers ne sont envoyés nulle part.",
-      local:"Ouverture par double-clic sur index.html (Edge, Chrome ou Firefox). Réglages : fichier config.js de ce dossier.", lic:"À propos de la visionneuse d'ontologie et licence (logiciel libre, MIT)"},
+      local:"Ouverture par double-clic sur index.html (Edge, Chrome ou Firefox). Réglages : fichier config.js de ce dossier.", lic:"Logiciel libre, licence MIT.", apOnto:"À propos de la visionneuse d'ontologie", apCat:"À propos de la visionneuse de catalogue"},
   NL:{eyebrow:"Data governance", h:"Datatoolbox", hOutils:"De hulpmiddelen", hExemples:"Proberen met een voorbeeld", open:"Openen", onto:"Ontologie (TTL)", cat:"Catalogus (CSV)",
       lead:"Twee gratis viewers om een ontologie en een datacatalogus te lezen. Ze werken in uw browser, ook offline: uw bestanden worden nergens naartoe gestuurd.",
-      local:"Openen door te dubbelklikken op index.html (Edge, Chrome of Firefox). Instellingen: bestand config.js in deze map.", lic:"Over de ontologieviewer en licentie (vrije software, MIT)"},
+      local:"Openen door te dubbelklikken op index.html (Edge, Chrome of Firefox). Instellingen: bestand config.js in deze map.", lic:"Vrije software, MIT-licentie.", apOnto:"Over de ontologieviewer", apCat:"Over de catalogusviewer"},
   EN:{eyebrow:"Data governance", h:"Data toolbox", hOutils:"The tools", hExemples:"Try it with an example", open:"Open", onto:"Ontology (TTL)", cat:"Catalogue (CSV)",
       lead:"Two free viewers to read an ontology and a data catalogue. They work in your browser, even offline: your files are not sent anywhere.",
-      local:"Open by double-clicking index.html (Edge, Chrome or Firefox). Settings: config.js file in this folder.", lic:"About the ontology viewer and licence (open source, MIT)"},
+      local:"Open by double-clicking index.html (Edge, Chrome or Firefox). Settings: config.js file in this folder.", lic:"Open source, MIT licence.", apOnto:"About the ontology viewer", apCat:"About the catalogue viewer"},
   DE:{eyebrow:"Data Governance", h:"Daten-Toolbox", hOutils:"Die Werkzeuge", hExemples:"Mit einem Beispiel ausprobieren", open:"Öffnen", onto:"Ontologie (TTL)", cat:"Katalog (CSV)",
       lead:"Zwei kostenlose Viewer, um eine Ontologie und einen Datenkatalog zu lesen. Sie arbeiten im Browser, auch offline: Ihre Dateien werden nirgendwohin gesendet.",
-      local:"Öffnen per Doppelklick auf index.html (Edge, Chrome oder Firefox). Einstellungen: Datei config.js in diesem Ordner.", lic:"Über den Ontologie-Viewer und Lizenz (Open Source, MIT)"}
+      local:"Öffnen per Doppelklick auf index.html (Edge, Chrome oder Firefox). Einstellungen: Datei config.js in diesem Ordner.", lic:"Open Source, MIT-Lizenz.", apOnto:"Über den Ontologie-Viewer", apCat:"Über den Katalog-Viewer"}
 };
 /* Exemples proposés sur l'accueil : chacun s'ouvre dans les deux visionneuses. */
 const EXEMPLES = [
@@ -127,9 +127,9 @@ function render(){
   const t = T[Boite.ui] || T.FR;
   document.title = Boite.titre();
   for (const k of ["eyebrow","h","lead","hOutils","hExemples"]) document.getElementById(k).textContent = t[k];
-  const info = document.getElementById("info"), ap = document.createElement("a");
-  ap.id = "lienAPropos"; ap.href = Boite.link("a-propos/index.html"); ap.textContent = t.lic;
-  info.textContent = WEB ? "" : t.local + " "; info.append(ap);
+  const info = document.getElementById("info"), ap = (id, page, texte) => { const a = document.createElement("a"); a.id = id; a.href = Boite.link(page); a.textContent = texte; return a; };
+  info.textContent = (WEB ? "" : t.local + " ") + t.lic + " ";
+  info.append(ap("lienAPropos", "a-propos/index.html", t.apOnto), " · ", ap("lienAProposCat", "a-propos/catalogue/index.html", t.apCat));
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("tools").innerHTML = (window.BOITE_OUTILS || []).map(o =>
     '<a class="card" href="' + esc(Boite.link(o.lien)) + '"><div class="ico">' + (ICONS[o.icone] || ICONS.tool) + "</div>"

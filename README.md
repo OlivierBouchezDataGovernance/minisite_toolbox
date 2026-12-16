@@ -16,7 +16,8 @@ The full documentation is in French: [LISEZMOI.md](LISEZMOI.md).
 
 Free and open source under the [MIT licence](LICENSE), © 2026 Olivier Bouchez. It covers the code of both viewers and of the Windows app,
 not the items below, nor the Olivier Bouchez name and logo (`images/`).
-[About the ontology viewer](https://olivier-bouchez.com/outils/toolbox/a-propos/?lang=en).
+[About the ontology viewer](https://olivier-bouchez.com/outils/toolbox/a-propos/?lang=en),
+[about the catalogue viewer](https://olivier-bouchez.com/outils/toolbox/a-propos/catalogue/?lang=en).
 
 ## Third-party and example rights
 

@@ -1,9 +1,13 @@
 /* Cache hors ligne de la toolbox (version web installable). Changer CACHE à chaque version. */
-const CACHE = "toolbox-1.3.0";
+const CACHE = "toolbox-1.3.1";
 const FICHIERS = [
  "./",
  "./a-propos/",
  "./a-propos/index.html",
+ "./a-propos/catalogue/",
+ "./a-propos/catalogue/index.html",
+ "./assets/a-propos.css",
+ "./assets/a-propos.js",
  "./assets/commun.css",
  "./assets/commun.js",
  "./assets/outils.js",

@@ -358,7 +358,7 @@ function mtLangs(s) {
 /* renvoie {txt, repli(bool), lang} */
 function lib(s, lang) {
   lang = lang || L;
-  if (s.startsWith("domaine:")) { const d = DOM.parId.get(s); return { txt: d ? (d.libelles[lang] || d.libelles.fr || d.id) : s, repli: false, lang }; }
+  if (s.startsWith("domaine:")) { const d = DOM.parId.get(s); return { txt: d ? (d.libelles[lang] || d.libelles.fr || Object.values(d.libelles).find(Boolean) || d.id) : s, repli: false, lang }; }
   const key = s + "|" + lang;
   if (M.lblCache.has(key)) return M.lblCache.get(key);
   const ls = litteraux(s, LABEL_PREDS);
@@ -390,9 +390,9 @@ const COULEURS = { domaine: "#c2410c", classe: "#2a4a7a", attribut: "#2e8b57", r
 const CLE_TYPE = { domaine: "tDomaine", classe: "tEntite", attribut: "tAttribut", relation: "tRelation", liste: "tListe", valeur: "tValeur", autre: "tAutre", plus: "tPlus" };
 
 /* ====================================================================== */
-/*  Domaines (fichier domaines-data.js, CSV chargé ou propriété du TTL)     */
+/*  Domaines (déclarés dans le TTL ou dans un CSV chargé)                    */
 /* ====================================================================== */
-let DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), source: "" };
+let DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), classes: new Set(), source: "" }; // classes : classes qui représentent un domaine
 let domainesDef = [];
 let domainesSource = "";
 
@@ -400,26 +400,50 @@ function correspond(cle, s) {
   if (cle.endsWith("*")) return s.startsWith(cle.slice(0, -1));
   return cle === s || cle === localName(s) || cle === notation(s) || cle === court(s);
 }
+/* un identifiant de domaine du CSV désigne-t-il ce domaine du TTL (IRI ou valeur) ? */
+function memeDomaine(id, v) { return id === v || id === localName(v) || id === notation(v) || id === court(v); }
 function appliquerDomaines() {
-  DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), source: domainesSource };
-  // 1. domaines déclarés dans le TTL (propriété « domaine », dcat:theme…)
-  const predDom = p => /[#\/](domaine|dataDomain|domaineDonnees|dataDomein)$/i.test(p);
-  const ttlDom = new Map();
+  DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), classes: new Set(), source: domainesSource };
+  // 1. domaines déclarés dans le TTL, reconnus par leur nom local quel que soit le préfixe :
+  //    - propriété « inDomain », « domaine », « dataDomain »… d'une classe vers son domaine ;
+  //    - rdfs:subClassOf vers une classe de domaine. Une classe de domaine est la cible d'une telle propriété,
+  //      une instance ou sous-classe de « Domain » / « Domaine » / « Domein », ou une classe qui porte l'identifiant d'un domaine du CSV.
+  const predDom = p => /[#\/](inDomain|domaine|dataDomain|domaineDonnees|dataDomein)$/i.test(p);
+  const racineDom = o => !isBuiltin(o) && /^((data|business)_?domain|domain|domaine(_?de)?(_?donnees)?|(data)?domein|(daten)?dom(ä|ae)ne)$/i.test(localName(o));
+  const ttlDom = new Map(), classesDom = new Set(), racinesDom = new Set();
   for (const c of M.classes) {
     for (const x of M.lit.get(c) || []) if (predDom(x.p)) ttlDom.set(c, x.v);
-    for (const x of M.out.get(c) || []) if (predDom(x.p)) ttlDom.set(c, x.o);
+    for (const x of M.out.get(c) || []) if (predDom(x.p)) { ttlDom.set(c, x.o); if (M.classes.has(x.o)) classesDom.add(x.o); }
   }
+  for (const c of M.classes) for (const x of M.out.get(c) || []) if ((x.p === SUBCLASS || x.p === TYPE) && x.o !== c && racineDom(x.o)) { classesDom.add(c); racinesDom.add(x.o); }
+  for (const c of M.classes) if ((M.sub.get(c) || []).length && domainesDef.some(d => memeDomaine(d.id, c)) && !domainesDef.some(d => (d.entites || []).some(k => correspond(k, c)))) classesDom.add(c);
+  for (const c of racinesDom) classesDom.delete(c);
+  for (const c of M.classes) if (!ttlDom.has(c) && !classesDom.has(c) && !racinesDom.has(c)) { const d = (M.sup.get(c) || []).find(x => classesDom.has(x)); if (d) ttlDom.set(c, d); }
+  for (const c of [...classesDom, ...racinesDom]) ttlDom.delete(c);
+  DOM.classes = new Set([...classesDom, ...racinesDom]);
+  // Le TTL fait foi : ses libellés et définitions remplacent ceux du CSV, qui ne sert que pour ce que le TTL ne dit pas.
   const defs = domainesDef.map(d => Object.assign({}, d));
-  for (const v of new Set(ttlDom.values())) if (!defs.find(d => d.id === v)) defs.push({ id: v, libelles: { fr: M.classes.has(v) || M.out.has(v) ? lib(v, "fr").txt : localName(v) }, entites: [] });
+  const idDe = new Map(); // domaine du TTL -> identifiant retenu (celui du CSV s'il existe)
+  for (const v of new Set([...ttlDom.values(), ...classesDom])) {
+    const parLangue = preds => { const r = {}; for (const x of litteraux(v, preds).sort((a, b) => preds.indexOf(a.p) - preds.indexOf(b.p))) { const l = LANGS.includes(x.l) ? x.l : x.l ? "" : "fr"; if (l && !r[l]) r[l] = x.v; } return r; };
+    const libelles = parLangue(LABEL_PREDS), definitions = parLangue(DEF_PREDS);
+    let d = defs.find(d => memeDomaine(d.id, v));
+    if (!d) defs.push(d = { id: v, libelles: { fr: M.out.has(v) ? lib(v, "fr").txt : localName(v) }, entites: [] });
+    if (Object.keys(libelles).length) d.libelles = libelles;
+    if (Object.keys(definitions).length) d.definitions = definitions;
+    idDe.set(v, d.id);
+  }
   for (const d of defs) {
     const id = "domaine:" + d.id;
     const o = { id, cle: d.id, libelles: d.libelles || { fr: d.id }, definitions: d.definitions || {}, entites: d.entites || [], listes: !!d.listes, remarque: d.remarque || "" };
     DOM.liste.push(o); DOM.parId.set(id, o);
   }
+  for (const c of classesDom) DOM.classeDom.set(c, "domaine:" + idDe.get(c));
   // 2. classe -> domaine (affectation directe)
   const direct = new Map();
   for (const c of M.classes) {
-    if (ttlDom.has(c)) { direct.set(c, "domaine:" + ttlDom.get(c)); continue; }
+    if (DOM.classes.has(c)) continue;
+    if (ttlDom.has(c)) { direct.set(c, "domaine:" + idDe.get(ttlDom.get(c))); continue; }
     for (const d of DOM.liste) if (d.entites.some(k => correspond(k, c))) { direct.set(c, d.id); break; }
   }
   // 3. héritage par superclasse
@@ -427,6 +451,7 @@ function appliquerDomaines() {
   const domDe = (c, vus = new Set()) => {
     if (memo.has(c)) return memo.get(c);
     if (direct.has(c)) { memo.set(c, direct.get(c)); return direct.get(c); }
+    if (DOM.classes.has(c)) return null;
     if (vus.has(c)) return null; vus.add(c);
     for (const p of M.sup.get(c) || []) { const d = domDe(p, vus); if (d) { memo.set(c, d); return d; } }
     memo.set(c, null); return null;
@@ -435,7 +460,7 @@ function appliquerDomaines() {
   // 4. entités racines par domaine : affectées, et sans ancêtre du même domaine
   for (const d of DOM.liste) DOM.entites.set(d.id, []);
   for (const [c, d] of direct) {
-    const anc = (M.sup.get(c) || []).some(p => DOM.classeDom.get(p) === d);
+    const anc = (M.sup.get(c) || []).some(p => !DOM.classes.has(p) && DOM.classeDom.get(p) === d);
     if (!anc) DOM.entites.get(d).push(c);
   }
   // 5. non classé
@@ -446,7 +471,7 @@ function appliquerDomaines() {
     if ((M.attrsOf.get(c) || []).length || !(M.sub.get(c) || []).length) return true;
     return (M.sub.get(c) || []).some(k => contenuOrphelin(k, vus));
   };
-  const racinesNC = [...M.classes].filter(c => !DOM.classeDom.has(c) && !(M.sup.get(c) || []).some(p => !DOM.classeDom.has(p) && M.classes.has(p)) && contenuOrphelin(c));
+  const racinesNC = [...M.classes].filter(c => !DOM.classes.has(c) && !DOM.classeDom.has(c) && !(M.sup.get(c) || []).some(p => !DOM.classes.has(p) && !DOM.classeDom.has(p) && M.classes.has(p)) && contenuOrphelin(c));
   const propsSans = [...M.dataProps, ...M.objProps].filter(p => !(M.out.get(p) || []).some(x => x.p === DOMAIN));
   const listesAilleurs = DOM.liste.some(d => d.listes);
   if (racinesNC.length || propsSans.length || (!listesAilleurs && M.schemes.size)) {
@@ -578,11 +603,12 @@ function cheminDomaines(id) {
     const d = DOM.classeDom.get(c) || "domaine:_nc";
     while (!(DOM.entites.get(d) || []).includes(cur)) {
       if (vus.has(cur)) return null; vus.add(cur);
-      const p = (M.sup.get(cur) || []).find(x => M.classes.has(x)); if (!p) break; lst.unshift(p); cur = p;
+      const p = (M.sup.get(cur) || []).find(x => M.classes.has(x) && !DOM.classes.has(x)); if (!p) break; lst.unshift(p); cur = p;
     }
     return [d, ...lst];
   };
   if (id.startsWith("domaine:")) return [id];
+  if (DOM.classes.has(id)) return DOM.classeDom.has(id) ? [DOM.classeDom.get(id)] : null;
   if (M.classes.has(id)) return remonterClasse(id);
   if (M.dataProps.has(id) || M.objProps.has(id)) {
     const d = (M.out.get(id) || []).find(x => x.p === DOMAIN && M.classes.has(x.o));
@@ -1037,7 +1063,7 @@ async function memoriser(f) { try { if (exempleDemande()) history.replaceState(n
 async function relire() { try { const b = await bd(); return await new Promise(ok => { const r = b.transaction("fichiers").objectStore("fichiers").get("dernier"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); } catch (e) { return null; } }
 async function oublier() { try { const b = await bd(); b.transaction("fichiers", "readwrite").objectStore("fichiers").delete("dernier"); } catch (e) {} localStorage.removeItem("visionneuseTTL.domainesCSV"); }
 document.getElementById("oublier").onclick = async () => { await oublier(); document.getElementById("droite").innerHTML = '<div class="vide">' + t("oublie") + "</div>"; };
-document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p class="pred">v1.1.0</p>'; };
+document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p class="pred">v1.2.0</p>'; };
 
 /* ---------- exemple (exemples/*.js, chargé à la demande, marche aussi en file://) ---------- */
 function chargerScript(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }

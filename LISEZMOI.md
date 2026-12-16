@@ -1,8 +1,8 @@
-# Toolbox données (v1.1.0, 16/12/2026)
+# Toolbox données (v1.2.0, 16/12/2026)
 
 Deux visionneuses hors ligne pour la gouvernance des données, disponibles sous trois formes :
 
-1. **Application Windows** (comme draw.io) : installer `Toolbox-donnees-Setup-1.1.0.exe`, à télécharger sur https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases. Menu Démarrer, icône sur le Bureau, menu Fichier › Ouvrir, ouverture des fichiers `.ttl` et `.csv` par « Ouvrir avec » ou double-clic.
+1. **Application Windows** (comme draw.io) : installer `Toolbox-donnees-Setup-1.2.0.exe`, à télécharger sur https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases. Menu Démarrer, icône sur le Bureau, menu Fichier › Ouvrir, ouverture des fichiers `.ttl` et `.csv` par « Ouvrir avec » ou double-clic.
 2. **Dossier statique** : **double-cliquer sur `index.html`** (Edge, Chrome ou Firefox). Aucune installation, aucun serveur.
 3. **Application web installable (PWA)** : une fois le dossier publié en https, bouton « ⤓ Installer l'app » sur l'accueil. En ligne : https://olivier-bouchez.com/outils/toolbox/
 
@@ -18,7 +18,8 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 ### Visionneuse d'ontologie (TTL)
 - Menu ▸ *Ouvrir un fichier TTL…* ; *Menu ▸ Exemple…* ouvre l'ontologie fictive « bibliothèque de prêt » ou l'exemple réel « données ouvertes Statbel » (aussi par l'adresse : `?exemple=statbel`).
 - Onglets Domaines / Classes / Listes SKOS / Propriétés, graphe des relations (filtres, export PNG), recherche, fiche détaillée.
-- Les domaines ne font pas partie d'un TTL standard : les charger par *Menu ▸ Charger un fichier de domaines (CSV)* (modèle : `catalogues/exemple-bibliotheque_domaines.csv`).
+- Domaines lus dans le TTL, quel que soit le préfixe : propriété `inDomain` (ou `domaine`, `dataDomain`) d'une classe vers son domaine, ou `rdfs:subClassOf` vers une classe de domaine. Une classe de domaine est la cible d'une telle propriété, une instance ou sous-classe d'une classe `Domain` / `Domaine` / `Domein`, ou une classe qui porte l'identifiant d'un domaine du CSV. Les libellés et définitions du TTL passent avant ceux du CSV.
+- Si le TTL ne contient pas de domaines : les charger par *Menu ▸ Charger un fichier de domaines (CSV)* (modèle : `catalogues/exemple-bibliotheque_domaines.csv`).
 - Le dernier fichier ouvert est mémorisé dans ce navigateur (*Menu ▸ Oublier* pour l'effacer).
 - Publiée sur un site web (https), la page est aussi installable comme application (PWA : `manifest.webmanifest`, `sw.js`, `icones/`). En `file://`, ces fichiers sont simplement ignorés.
 - Bibliothèque N3.js (licence MIT, `lib/N3-LICENSE.md`).
@@ -33,7 +34,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 
 ## Application Windows
 
-- **Installer** : lancer `Toolbox-donnees-Setup-1.1.0.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
+- **Installer** : lancer `Toolbox-donnees-Setup-1.2.0.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
 - **Windows SmartScreen** : l'installateur n'est pas signé. Au premier lancement, cliquer « Informations complémentaires » › « Exécuter quand même ».
 - **Utiliser** : Fichier › Ouvrir (Ctrl+O) choisit l'outil selon l'extension (`.ttl .nt .trig .n3` → ontologie ; `.csv .tsv .txt` → catalogue). Un fichier ouvert pendant que l'application tourne arrive dans la même fenêtre.
 - **Désinstaller** : Paramètres › Applications › Toolbox données (ou `Desinstaller.exe` dans le dossier d'installation).
@@ -43,7 +44,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
   npm start                  # lancer l'application sans l'installer
   npm run dist               # sous Windows : installateur + version portable dans dist\ (electron-builder)
   ```
-  L'installateur publié vient de `bureau/installateur.nsi` (NSIS 3, sous Windows ou Linux) : `npx electron-builder --win --x64 --dir`, puis dans `bureau/` `makensis -DVERSION=1.1.0 installateur.nsi`. Après publication : adresse, taille et empreinte SHA-256 dans `config.js` (`installateur`), et nouveau nom de `CACHE` dans `sw.js`.
+  L'installateur publié vient de `bureau/installateur.nsi` (NSIS 3, sous Windows ou Linux) : `npx electron-builder --win --x64 --dir`, puis dans `bureau/` `makensis -DVERSION=1.2.0 installateur.nsi`. Après publication : adresse, taille et empreinte SHA-256 dans `config.js` (`installateur`), et nouveau nom de `CACHE` dans `sw.js`.
 - Technique : Electron 45 (`bureau/main.js`, `bureau/preload.js`), sans accès Node.js pour les pages, liens Internet ouverts dans le navigateur par défaut.
 
 ## Dossiers
@@ -81,6 +82,6 @@ sources/                scripts Python qui régénèrent les exemples
 3. Dans le dépôt du site : `python scripts/import_toolbox.py`, puis `python build.py`, vérifier et publier.
 
 ## Limites connues
-- L'installateur Windows déjà produit est en version 1.0.0 : il ne contient pas l'exemple Statbel. `npm run dist` produit la 1.1.0.
+- L'installateur Windows déjà produit est en version 1.0.0 : il ne contient pas l'exemple Statbel. `npm run dist` produit la 1.2.0.
 - Le stockage local (dernier fichier, langue, thème) dépend du navigateur ; certains navigateurs le désactivent pour les pages `file://`.
 - Très gros fichiers (plusieurs dizaines de milliers de lignes ou triplets) : chargement plus lent, graphe à limiter par les filtres.

@@ -53,6 +53,7 @@ main{display:grid;grid-template-columns:380px 1fr 400px;flex:1;min-height:0}
 .b-dom{background:#e7f3e9;color:#235a2c;border:1px solid #a9d1b0}
 .repli{font-style:italic}
 #centre{position:relative;overflow:hidden}
+#outilsGraphe button[aria-pressed="true"]{background:#1f4e79;border-color:#1f4e79;color:#fff}
 #canvas{width:100%;height:100%;display:block;background:#fbfcfe}
 #outilsGraphe{position:absolute;top:8px;left:8px;display:flex;gap:6px;flex-wrap:wrap;max-width:calc(100% - 16px)}
 #outilsGraphe button,#outilsGraphe details{font:inherit;font-size:12px;background:#fff;border:1px solid var(--bord);border-radius:4px;padding:3px 8px;cursor:pointer}
@@ -182,6 +183,7 @@ footer{display:none}
       <button id="gEtendre" data-t="gEtendre">Étendre la sélection</button>
       <button id="gDomaines" data-t="gDomaines">Vue des domaines</button>
       <button id="gReorg" data-t="gReorg">Réorganiser</button>
+      <button id="gEcarter" data-t="gEcarter" aria-pressed="true">Écarter les nœuds</button>
       <button id="gVider" data-t="gVider">Vider</button>
       <button id="gPng" data-t="gPng">Image PNG</button>
       <details><summary data-t="gRelations">Relations</summary><div id="filtres"></div></details>
@@ -252,6 +254,7 @@ const T = {
  gEtendre:{fr:"Étendre la sélection",nl:"Selectie uitbreiden",de:"Auswahl erweitern",en:"Expand selection"},
  gDomaines:{fr:"Vue des domaines",nl:"Domeinoverzicht",de:"Domänenübersicht",en:"Domains overview"},
  gReorg:{fr:"Réorganiser",nl:"Herschikken",de:"Neu anordnen",en:"Re-layout"},
+ gEcarter:{fr:"Écarter les nœuds",nl:"Knopen spreiden",de:"Knoten verteilen",en:"Spread nodes"},
  gVider:{fr:"Vider",nl:"Leegmaken",de:"Leeren",en:"Clear"},
  gPng:{fr:"Image PNG",nl:"PNG-afbeelding",de:"PNG-Bild",en:"PNG image"},
  gRelations:{fr:"Relations affichées",nl:"Getoonde relaties",de:"Angezeigte Beziehungen",en:"Relations shown"},
@@ -939,13 +942,14 @@ const graphe = {
   noeuds: new Map(), aretes: new Map(), selection: null, survol: null,
   zoom: 1, ox: 0, oy: 0, alpha: 0, anim: null, filtres: new Map(), typesRdf: false, plus: new Map(), chemin: null,
   cv: null, ctx: null,
+  ecarter: localStorage.getItem("visionneuseTTL.ecarter") !== "non", cadrer: false, passes: 0, largeurs: new Map(),
   init() {
     this.cv = document.getElementById("canvas"); this.ctx = this.cv.getContext("2d");
     const rs = () => { const r = this.cv.parentElement.getBoundingClientRect(); const dpr = window.devicePixelRatio || 1; this.cv.width = r.width * dpr; this.cv.height = r.height * dpr; this.dpr = dpr; this.w = r.width; this.h = r.height; this.dessiner(); };
     window.addEventListener("resize", rs); rs();
     let glisse = null, pan = null, bouge = false;
     const pos = e => { const r = this.cv.getBoundingClientRect(); return { x: (e.clientX - r.left - this.ox) / this.zoom, y: (e.clientY - r.top - this.oy) / this.zoom, sx: e.clientX, sy: e.clientY }; };
-    this.cv.addEventListener("mousedown", e => { const p = pos(e); const n = this.touche(p); bouge = false; if (n) { glisse = n; n.fixe = true; } else pan = { x: e.clientX - this.ox, y: e.clientY - this.oy }; });
+    this.cv.addEventListener("mousedown", e => { this.cadrer = false; const p = pos(e); const n = this.touche(p); bouge = false; if (n) { glisse = n; n.fixe = true; } else pan = { x: e.clientX - this.ox, y: e.clientY - this.oy }; });
     window.addEventListener("mousemove", e => {
       const p = pos(e);
       if (glisse) { glisse.x = p.x; glisse.y = p.y; glisse.vx = glisse.vy = 0; bouge = true; this.reveiller(0.3); }
@@ -957,11 +961,11 @@ const graphe = {
       glisse = null; pan = null;
     });
     this.cv.addEventListener("dblclick", e => { const n = this.touche(pos(e)); if (n && !n.id.startsWith("plus:")) { this.ajouterVoisins(n.id); this.reveiller(); } });
-    this.cv.addEventListener("wheel", e => { e.preventDefault(); const r = this.cv.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top; const f = Math.exp(-e.deltaY * 0.0015); const z = Math.min(4, Math.max(0.1, this.zoom * f)); this.ox = mx - (mx - this.ox) * z / this.zoom; this.oy = my - (my - this.oy) * z / this.zoom; this.zoom = z; this.dessiner(); }, { passive: false });
+    this.cv.addEventListener("wheel", e => { e.preventDefault(); this.cadrer = false; const r = this.cv.getBoundingClientRect(); const mx = e.clientX - r.left, my = e.clientY - r.top; const f = Math.exp(-e.deltaY * 0.0015); const z = Math.min(4, Math.max(0.1, this.zoom * f)); this.ox = mx - (mx - this.ox) * z / this.zoom; this.oy = my - (my - this.oy) * z / this.zoom; this.zoom = z; this.dessiner(); }, { passive: false });
   },
   touche(p) { let best = null, bd = 1e9; for (const n of this.noeuds.values()) { const d = Math.hypot(n.x - p.x, n.y - p.y); if (d < this.rayon(n) + 4 / this.zoom && d < bd) { best = n; bd = d; } } return best; },
   rayon(n) { const c = n.cat; return c === "domaine" ? 16 : c === "classe" ? 11 : c === "liste" ? 10 : c === "plus" ? 9 : 7; },
-  vider() { this.chemin = null; this.noeuds.clear(); this.aretes.clear(); this.plus.clear(); this.selection = null; this.zoom = 1; this.ox = this.w / 2; this.oy = this.h / 2; this.dessiner(); },
+  vider() { this.chemin = null; this.cadrer = false; this.noeuds.clear(); this.aretes.clear(); this.plus.clear(); this.selection = null; this.zoom = 1; this.ox = this.w / 2; this.oy = this.h / 2; this.dessiner(); },
   ajouterNoeud(id, x, y) {
     let n = this.noeuds.get(id);
     if (!n) { n = { id, cat: categorie(id), x: x + (Math.random() - .5) * 60, y: y + (Math.random() - .5) * 60, vx: 0, vy: 0 }; this.noeuds.set(id, n); }
@@ -1012,7 +1016,7 @@ const graphe = {
     const n = this.ajouterNoeud(id, 0, 0);
     if (!garder) { n.x = 0; n.y = 0; }
     this.ajouterVoisins(id);
-    this.selection = id; this.reveiller();
+    this.selection = id; this.cadrer = this.ecarter; this.reveiller();
   },
   /* affiche un chemin seul, en lignes qui serpentent, et le met en évidence */
   montrerChemin(ch) {
@@ -1042,30 +1046,71 @@ const graphe = {
         for (const v of vs) if (!v.startsWith("plus:")) this.ajouterVoisins(v, 10);
       }
     } else [...this.noeuds.keys()].filter(x => !x.startsWith("plus:")).forEach(i => this.ajouterVoisins(i, 8));
-    this.reveiller();
+    this.cadrer = this.ecarter; this.reveiller();
   },
-  reveiller(a = 1) { this.alpha = Math.max(this.alpha, a); if (!this.anim) this.anim = requestAnimationFrame(() => this.boucle()); },
+  etiquette(n) { const x = n.id.startsWith("plus:") ? "+" + n.nb + " " + localName(n.p) : lib(n.id).txt; return x.length > 38 ? x.slice(0, 36) + "…" : x; },
+  /* place occupée par le nœud et son libellé, à la taille où le libellé est le plus grand par rapport au graphe (zoom 0,6 et moins) */
+  boite(n) {
+    const txt = this.etiquette(n), gras = n.cat === "domaine", cle = (gras ? "b" : "n") + txt, r = this.rayon(n);
+    let l = this.largeurs.get(cle);
+    if (l === undefined) { const c = this.ctx; c.save(); c.font = (gras ? "bold " : "") + 11 / .6 + "px Helvetica,Arial"; l = c.measureText(txt).width; c.restore(); this.largeurs.set(cle, l); }
+    return { n, dx: Math.max(r, l / 2) + 5, haut: (n.haut ? r + 28 : r) + 4, bas: (n.haut ? r : r + 25) + 4 };
+  },
+  /* sépare les boîtes qui se chevauchent, en hauteur ou en largeur selon le moindre déplacement ; renvoie le nombre de chevauchements trouvés */
+  separer(boites) {
+    let nb = 0;
+    boites.sort((a, b) => (a.n.x - a.dx) - (b.n.x - b.dx));
+    for (let i = 0; i < boites.length; i++) for (let j = i + 1; j < boites.length; j++) {
+      const A = boites[i], B = boites[j], a = A.n, b = B.n;
+      if (b.x - B.dx > a.x + A.dx + 60) break; // marge : les positions changent pendant la passe
+      const px = A.dx + B.dx - Math.abs(b.x - a.x), dy = (b.y + (B.bas - B.haut) / 2) - (a.y + (A.bas - A.haut) / 2), py = (A.haut + A.bas + B.haut + B.bas) / 2 - Math.abs(dy);
+      if (px <= .5 || py <= .5 || (a.fixe && b.fixe)) continue;
+      nb++;
+      const pa = a.fixe ? 0 : b.fixe ? 1 : .5, pb = 1 - pa;
+      if (py * 1.8 <= px) { const s = dy < 0 ? -1 : 1; a.y -= s * py * pa; b.y += s * py * pb; }
+      else { const s = b.x < a.x ? -1 : 1; a.x -= s * px * pa; b.x += s * px * pb; }
+    }
+    return nb;
+  },
+  /* cadre tout le graphe dans la zone visible ; part < 1 : s'en approche seulement */
+  ajusterVue(boites, part) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+    for (const { n, dx, haut, bas } of boites) { x0 = Math.min(x0, n.x - dx); x1 = Math.max(x1, n.x + dx); y0 = Math.min(y0, n.y - haut); y1 = Math.max(y1, n.y + bas); }
+    const h = Math.max(80, this.h - 130), z = Math.max(.1, Math.min(1.25, (this.w - 30) / (x1 - x0), h / (y1 - y0)));
+    this.zoom += (z - this.zoom) * part;
+    this.ox += (this.w / 2 - (x0 + x1) / 2 * this.zoom - this.ox) * part; this.oy += (70 + h / 2 - (y0 + y1) / 2 * this.zoom - this.oy) * part;
+  },
+  reveiller(a = 1) { this.passes = 0; this.alpha = Math.max(this.alpha, a); if (!this.anim) this.anim = requestAnimationFrame(() => this.boucle()); },
   boucle() {
     this.anim = null;
     const ns = [...this.noeuds.values()], k = this.alpha;
+    // option « écarter » : plus de place en largeur, car les libellés sont larges, et rappel au centre plus fort, pour un ensemble compact
+    const E = this.ecarter ? 1.5 : 1, G = this.ecarter ? 0.012 : 0.002;
     // répulsion
     for (let i = 0; i < ns.length; i++) for (let j = i + 1; j < ns.length; j++) {
-      const a = ns[i], b = ns[j]; let dx = b.x - a.x, dy = b.y - a.y; let d2 = dx * dx + dy * dy; if (d2 < 1) { dx = Math.random(); dy = Math.random(); d2 = 1; }
+      const a = ns[i], b = ns[j]; let dx = (b.x - a.x) / E, dy = b.y - a.y; let d2 = dx * dx + dy * dy; if (d2 < 1) { dx = Math.random(); dy = Math.random(); d2 = 1; }
       if (d2 > 360000) continue;
       const f = 4200 / d2 * k, d = Math.sqrt(d2);
-      a.vx -= dx / d * f; a.vy -= dy / d * f; b.vx += dx / d * f; b.vy += dy / d * f;
+      a.vx -= dx / d * f * E; a.vy -= dy / d * f; b.vx += dx / d * f * E; b.vy += dy / d * f;
     }
     // ressorts
     for (const e of this.aretes.values()) {
       const a = this.noeuds.get(e.s), b = this.noeuds.get(e.o); if (!a || !b) continue;
-      const dx = b.x - a.x, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
+      const dx = (b.x - a.x) / E, dy = b.y - a.y, d = Math.sqrt(dx * dx + dy * dy) || 1;
       const L0 = e.p === "domaine" ? 190 : 140; const f = (d - L0) * 0.04 * k;
-      a.vx += dx / d * f; a.vy += dy / d * f; b.vx -= dx / d * f; b.vy -= dy / d * f;
+      a.vx += dx / d * f * E; a.vy += dy / d * f; b.vx -= dx / d * f * E; b.vy -= dy / d * f;
     }
-    for (const n of ns) { n.vx -= n.x * 0.002 * k; n.vy -= n.y * 0.002 * k; if (n.fixe) { n.vx = n.vy = 0; continue; } n.vx *= 0.6; n.vy *= 0.6; n.x += Math.max(-30, Math.min(30, n.vx)); n.y += Math.max(-30, Math.min(30, n.vy)); }
+    for (const n of ns) { n.vx -= n.x * G * k; n.vy -= n.y * G * k; if (n.fixe) { n.vx = n.vy = 0; continue; } n.vx *= 0.6; n.vy *= 0.6; n.x += Math.max(-30, Math.min(30, n.vx)); n.y += Math.max(-30, Math.min(30, n.vy)); }
     this.alpha *= 0.97;
+    let reste = 0;
+    if (this.ecarter && ns.length) {
+      const boites = ns.map(n => this.boite(n)), fini = this.alpha <= 0.02;
+      if (this.alpha < .4) for (let i = 0; i < 8; i++) if (!(reste = this.separer(boites))) break;
+      if (fini && ++this.passes > 300) reste = 0; // garde-fou : ne pas tourner sans fin
+      if (this.cadrer) { const der = fini && !reste; this.ajusterVue(boites, der ? 1 : .15); if (der) this.cadrer = false; }
+    }
     this.dessiner();
-    if (this.alpha > 0.02) this.anim = requestAnimationFrame(() => this.boucle()); else for (const n of ns) n.fixe = false;
+    if (this.alpha > 0.02 || reste) this.anim = requestAnimationFrame(() => this.boucle()); else for (const n of ns) n.fixe = false;
   },
   dessiner() {
     const c = this.ctx; if (!c) return;
@@ -1102,8 +1147,7 @@ const graphe = {
       c.beginPath(); c.arc(n.x, n.y, r, 0, Math.PI * 2);
       c.fillStyle = COULEURS[n.cat] || "#999"; c.globalAlpha = (sel && !surChemin && !voisinsSel.has(n.id) && !estSel && voisinsSel.size) ? 0.55 : 1; c.fill();
       c.lineWidth = (estSel || surChemin ? 3 : 1.2) / this.zoom; c.strokeStyle = estSel ? "#c2410c" : surChemin ? "#b8860b" : "#fff"; c.stroke();
-      let txt = n.id.startsWith("plus:") ? "+" + n.nb + " " + localName(n.p) : lib(n.id).txt;
-      if (txt.length > 38) txt = txt.slice(0, 36) + "…";
+      const txt = this.etiquette(n);
       const no = (!n.id.startsWith("plus:") && !n.id.startsWith("domaine:")) ? notation(n.id) : "";
       c.font = (n.cat === "domaine" ? "bold " : "") + (11 / Math.max(this.zoom, .6)) + "px Helvetica,Arial"; c.textAlign = "center";
       c.lineWidth = 3 / this.zoom; c.strokeStyle = "rgba(255,255,255,.9)"; const ty = n.haut ? n.y - r - 6 / Math.max(this.zoom, .6) : n.y + r + 12 / Math.max(this.zoom, .6); c.strokeText(txt, n.x, ty);
@@ -1120,8 +1164,9 @@ const graphe = {
 };
 function vueDomaines() {
   graphe.vider();
-  for (const d of DOM.liste) { if (!(DOM.entites.get(d.id) || []).length) continue; graphe.ajouterNoeud(d.id, 0, 0); graphe.ajouterVoisins(d.id, 40); }
-  graphe.reveiller();
+  const ds = DOM.liste.filter(d => (DOM.entites.get(d.id) || []).length), R = graphe.ecarter ? 30 * ds.length : 0; // départ en cercle : moins de liens croisés
+  for (const [i, d] of ds.entries()) { const an = i / ds.length * 2 * Math.PI; graphe.ajouterNoeud(d.id, R * Math.cos(an), R * Math.sin(an)); graphe.ajouterVoisins(d.id, 40); }
+  graphe.cadrer = graphe.ecarter; graphe.reveiller();
 }
 function majFiltres() {
   const f = document.getElementById("filtres");
@@ -1487,7 +1532,7 @@ function majOnglets() { document.querySelectorAll(".onglets button").forEach(b =
 
 document.querySelectorAll(".onglets button").forEach(b => b.onclick = () => { modeArbre = b.dataset.mode; majOnglets(); rendreArbre(); });
 document.getElementById("langue").value = L;
-document.getElementById("langue").onchange = (e) => { L = e.target.value; localStorage.setItem("visionneuseTTL.langue", L); if (M) M.lblCache.clear(); rendreTout(); };
+document.getElementById("langue").onchange = (e) => { L = e.target.value; localStorage.setItem("visionneuseTTL.langue", L); if (M) M.lblCache.clear(); rendreTout(); if (graphe.ecarter && graphe.noeuds.size) graphe.reveiller(0); };
 document.getElementById("fichier").onchange = (e) => {
   const f = e.target.files[0]; if (!f) return;
   const r = new FileReader(); r.onload = () => { texteCourant = r.result; nomCourant = f.name; ouverts.clear(); selection = null; charger(r.result, f.name); memoriser({ nom: f.name, ttl: r.result }); }; r.readAsText(f, "utf-8");
@@ -1503,7 +1548,18 @@ document.getElementById("q").oninput = (e) => { clearTimeout(minuteur); minuteur
 document.addEventListener("click", e => { if (!e.target.closest(".recherche")) document.getElementById("resultats").style.display = "none"; });
 document.getElementById("gEtendre").onclick = () => graphe.etendre();
 document.getElementById("gDomaines").onclick = () => vueDomaines();
-document.getElementById("gReorg").onclick = () => { for (const n of graphe.noeuds.values()) { n.x = (Math.random() - .5) * 300; n.y = (Math.random() - .5) * 300; } graphe.reveiller(); };
+document.getElementById("gReorg").onclick = () => { for (const n of graphe.noeuds.values()) { n.x = (Math.random() - .5) * 300; n.y = (Math.random() - .5) * 300; } graphe.cadrer = graphe.ecarter; graphe.reveiller(); };
+{
+  const b = document.getElementById("gEcarter"), etat = () => b.setAttribute("aria-pressed", graphe.ecarter);
+  b.onclick = () => {
+    graphe.ecarter = !graphe.ecarter; etat();
+    try { localStorage.setItem("visionneuseTTL.ecarter", graphe.ecarter ? "oui" : "non"); } catch (e) {}
+    if (!graphe.ecarter || !graphe.noeuds.size) return;
+    for (const n of graphe.noeuds.values()) n.fixe = false;
+    graphe.cadrer = true; graphe.reveiller(graphe.chemin ? 0 : .5); // un chemin garde son tracé : on écarte seulement ce qui se touche
+  };
+  etat();
+}
 document.getElementById("gVider").onclick = () => graphe.vider();
 document.getElementById("gPng").onclick = () => graphe.png();
 // glisser-déposer un fichier

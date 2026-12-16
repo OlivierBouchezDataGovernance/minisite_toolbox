@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolbox</title>
+<link rel="stylesheet" href="assets/commun.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0f4c5c">
+<link rel="icon" href="outils/ontologie/icones/icone.svg">
+<style>
+main{flex:1;width:100%;max-width:1040px;margin:0 auto;padding:28px 16px 40px}
+.intro h2{margin:0 0 6px;font-size:24px;color:var(--title)}
+.intro p{margin:0 0 22px;color:var(--muted);max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:10px;background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:18px;text-decoration:none;color:inherit;transition:box-shadow .15s,transform .15s}
+.card:hover,.card:focus{box-shadow:0 8px 22px rgba(11,37,69,.14);transform:translateY(-1px);outline:none}
+.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card h3{margin:0;font-size:17px;color:var(--title)}
+.card p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.card .go{color:var(--accent);font-weight:600;font-size:13.5px}
+.ico{width:44px;height:44px;border-radius:8px;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.ico svg{width:26px;height:26px}
+.info{margin-top:28px;font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" id="brandLink" href="index.html"><img id="logo" alt="" hidden><div><h1 id="siteTitle"></h1></div></a>
+    <span class="spacer"></span>
+    <div class="ui-lang" id="uiLangs" role="group" aria-label="Langue / Taal / Language / Sprache"></div>
+    <button class="iconbtn" id="btnInstaller" type="button" hidden></button>
+    <button class="iconbtn" id="btnTheme" type="button">◐</button>
+  </div>
+</header>
+<main>
+  <section class="intro"><h2 id="h"></h2><p id="lead"></p></section>
+  <div class="grid" id="tools"></div>
+  <p class="info" id="info"></p>
+</main>
+<footer class="foot"><p id="disclaimer"></p><span class="ver" id="ver"></span></footer>
+<script>window.BOITE_RACINE = "";</script>
+<script src="config.js"></script>
+<script src="assets/outils.js"></script>
+<script src="assets/commun.js"></script>
+<script>
+(function(){
+const T = {
+  FR:{h:"Outils disponibles", lead:"Outils hors ligne : chaque page s'ouvre directement depuis ce dossier, sans serveur web ni connexion. Les fichiers consultés restent sur ce poste.", open:"Ouvrir", info:"Ouverture par double-clic sur index.html (Edge, Chrome ou Firefox). Réglages du catalogue : fichier config.js de ce dossier. Exemples fictifs fournis (bibliothèque de prêt, domaine public)."},
+  NL:{h:"Beschikbare hulpmiddelen", lead:"Offline hulpmiddelen: elke pagina opent rechtstreeks vanuit deze map, zonder webserver of verbinding. De geraadpleegde bestanden blijven op deze computer.", open:"Openen", info:"Openen door te dubbelklikken op index.html (Edge, Chrome of Firefox). Instellingen van de catalogus: bestand config.js in deze map. Fictieve voorbeelden meegeleverd (uitleenbibliotheek, publiek domein)."},
+  EN:{h:"Available tools", lead:"Offline tools: each page opens straight from this folder, with no web server or connection. The files you view stay on this computer.", open:"Open", info:"Open by double-clicking index.html (Edge, Chrome or Firefox). Catalogue settings: config.js file in this folder. Fictitious examples included (lending library, public domain)."},
+  DE:{h:"Verfügbare Werkzeuge", lead:"Offline-Werkzeuge: Jede Seite öffnet sich direkt aus diesem Ordner, ohne Webserver und ohne Verbindung. Die angezeigten Dateien bleiben auf diesem Rechner.", open:"Öffnen", info:"Öffnen per Doppelklick auf index.html (Edge, Chrome oder Firefox). Katalog-Einstellungen: Datei config.js in diesem Ordner. Fiktive Beispiele enthalten (Leihbibliothek, gemeinfrei)."}
+};
+const ICONS = {
+  tree:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="10" width="7" height="5" rx="1"/><rect x="14" y="17" width="7" height="4" rx="1"/><path d="M6.5 8v10.5H14M6.5 12.5H14"/></svg>',
+  graph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.4l4.2 3.9M18 6.4l-4.2 3.9M6 17.6l4.2-3.9M18 17.6l-4.2-3.9"/></svg>',
+  tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'
+};
+function render(){
+  const t = T[Boite.ui] || T.FR;
+  document.title = Boite.titre();
+  document.getElementById("h").textContent = t.h;
+  document.getElementById("lead").textContent = t.lead;
+  document.getElementById("info").textContent = t.info;
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("tools").innerHTML = (window.BOITE_OUTILS || []).map(o =>
+    '<a class="card" href="' + esc(Boite.link(o.lien)) + '"><div class="ico">' + (ICONS[o.icone] || ICONS.tool) + "</div>"
+    + "<h3>" + esc(Boite.pick(o.nom)) + "</h3><p>" + esc(Boite.pick(o.description)) + '</p><span class="go">' + esc(t.open) + " →</span></a>").join("");
+}
+Boite.onUi(render);
+Boite.init();
+/* Version web installable (PWA) : uniquement en https (ou localhost), jamais dans l'application de bureau. */
+const web = (location.protocol === "https:" || location.hostname === "localhost") && !window.toolboxBureau;
+if (web && "serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+const INST = {FR:"Installer l'app", NL:"App installeren", EN:"Install the app", DE:"App installieren"};
+const IOS = {FR:"Sur iPhone ou iPad : bouton Partager, puis « Sur l'écran d'accueil ».", NL:"Op iPhone of iPad: knop Delen, dan « Zet op beginscherm ».", EN:"On iPhone or iPad: Share button, then « Add to Home Screen ».", DE:"Auf iPhone oder iPad: Teilen, dann « Zum Home-Bildschirm »."};
+const btn = document.getElementById("btnInstaller"); let invite = null;
+const installee = matchMedia("(display-mode: standalone)").matches || navigator.standalone;
+const libelle = () => { btn.textContent = "⤓ " + (INST[Boite.ui] || INST.FR); };
+Boite.onUi(libelle); libelle();
+if (web && !installee){
+  addEventListener("beforeinstallprompt", e => { e.preventDefault(); invite = e; btn.hidden = false; });
+  if (/iphone|ipad|ipod/i.test(navigator.userAgent)) btn.hidden = false;
+}
+addEventListener("appinstalled", () => { btn.hidden = true; invite = null; });
+btn.onclick = async () => {
+  if (invite){ invite.prompt(); await invite.userChoice; invite = null; btn.hidden = true; }
+  else alert(IOS[Boite.ui] || IOS.FR);
+};
+})();
+</script>
+</body>
+</html>

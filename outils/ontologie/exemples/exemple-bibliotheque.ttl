@@ -1,0 +1,494 @@
+@prefix ex: <https://example.org/bibliotheque/> .
+@prefix liste: <https://example.org/bibliotheque/liste/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+ex: a owl:Ontology ;
+    rdfs:label "Bibliothèque de prêt (exemple)"@fr, "Uitleenbibliotheek (voorbeeld)"@nl, "Leihbibliothek (Beispiel)"@de, "Lending library (example)"@en ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    rdfs:comment "Petite ontologie fictive pour essayer la visionneuse. Domaine public (CC0 1.0)."@fr, "Small fictitious ontology to try the viewer. Public domain (CC0 1.0)."@en .
+
+ex:listeDeValeurs a owl:AnnotationProperty ;
+    rdfs:label "liste de valeurs"@fr, "waardelijst"@nl, "Werteliste"@de, "value list"@en .
+
+ex:traductionMachine a owl:AnnotationProperty ;
+    rdfs:label "traduction machine"@fr, "machine translation"@en .
+
+ex:Document a owl:Class ;
+    rdfs:label "Document"@fr,
+        "Document"@nl,
+        "Dokument"@de,
+        "Document"@en ;
+    skos:definition "Toute ressource décrite dans le catalogue."@fr, "Any resource described in the catalogue."@en .
+
+ex:Livre a owl:Class ;
+    rdfs:label "Livre"@fr,
+        "Boek"@nl,
+        "Buch"@de,
+        "Book"@en ;
+    rdfs:subClassOf ex:Document ;
+    skos:definition "Document imprimé ou numérique publié sous forme de volume."@fr, "Printed or digital document published as a volume."@en .
+
+ex:Revue a owl:Class ;
+    rdfs:label "Revue"@fr,
+        "Tijdschrift"@nl,
+        "Zeitschrift"@de,
+        "Journal"@en ;
+    rdfs:subClassOf ex:Document ;
+    skos:definition "Publication périodique."@fr, "Periodical publication."@en .
+
+ex:Article a owl:Class ;
+    rdfs:label "Article"@fr,
+        "Artikel"@nl,
+        "Artikel"@de,
+        "Article"@en ;
+    rdfs:subClassOf ex:Document ;
+    skos:definition "Texte publié dans une revue."@fr, "Text published in a journal."@en .
+
+ex:Exemplaire a owl:Class ;
+    rdfs:label "Exemplaire"@fr,
+        "Exemplaar"@nl,
+        "Exemplar"@de,
+        "Copy"@en ;
+    skos:definition "Objet physique prêtable correspondant à un document."@fr, "Physical lendable item of a document."@en .
+
+ex:Personne a owl:Class ;
+    rdfs:label "Personne"@fr,
+        "Persoon"@nl,
+        "Person"@de,
+        "Person"@en ;
+    skos:definition "Être humain connu de la bibliothèque."@fr, "Human being known to the library."@en .
+
+ex:Auteur a owl:Class ;
+    rdfs:label "Auteur"@fr,
+        "Auteur"@nl,
+        "Autor"@de,
+        "Author"@en ;
+    rdfs:subClassOf ex:Personne ;
+    skos:definition "Personne qui a écrit un document."@fr, "Person who wrote a document."@en .
+
+ex:Membre a owl:Class ;
+    rdfs:label "Membre"@fr,
+        "Lid"@nl,
+        "Mitglied"@de,
+        "Member"@en ;
+    rdfs:subClassOf ex:Personne ;
+    skos:definition "Personne inscrite qui peut emprunter."@fr, "Registered person who may borrow."@en .
+
+ex:Organisation a owl:Class ;
+    rdfs:label "Organisation"@fr,
+        "Organisatie"@nl,
+        "Organisation"@de,
+        "Organisation"@en ;
+    skos:definition "Personne morale."@fr, "Legal entity."@en .
+
+ex:Editeur a owl:Class ;
+    rdfs:label "Éditeur"@fr,
+        "Uitgever"@nl,
+        "Verlag"@de,
+        "Publisher"@en ;
+    rdfs:subClassOf ex:Organisation ;
+    skos:definition "Organisation qui publie des documents."@fr, "Organisation that publishes documents."@en .
+
+ex:Pret a owl:Class ;
+    rdfs:label "Prêt"@fr,
+        "Uitlening"@nl,
+        "Ausleihe"@de,
+        "Loan"@en ;
+    skos:definition "Remise temporaire d'un exemplaire à un membre."@fr, "Temporary handing of a copy to a member."@en .
+
+ex:Reservation a owl:Class ;
+    rdfs:label "Réservation"@fr,
+        "Reservering"@nl,
+        "Vormerkung"@de,
+        "Reservation"@en ;
+    skos:definition "Demande d'un membre pour un document indisponible."@fr, "Request by a member for an unavailable document."@en .
+
+ex:titre a owl:DatatypeProperty ;
+    rdfs:label "Titre"@fr,
+        "Titel"@nl,
+        "Titel"@de,
+        "Title"@en ;
+    rdfs:domain ex:Document ;
+    rdfs:range xsd:string ;
+    skos:notation "titre" .
+
+ex:anneePublication a owl:DatatypeProperty ;
+    rdfs:label "Année de publication"@fr,
+        "Jaar van uitgave"@nl,
+        "Erscheinungsjahr"@de,
+        "Publication year"@en ;
+    rdfs:domain ex:Document ;
+    rdfs:range xsd:gYear ;
+    skos:notation "anneePublication" .
+
+ex:isbn a owl:DatatypeProperty ;
+    rdfs:label "ISBN"@fr,
+        "ISBN"@nl,
+        "ISBN"@de,
+        "ISBN"@en ;
+    rdfs:domain ex:Livre ;
+    rdfs:range xsd:string ;
+    skos:notation "isbn" .
+
+ex:nombrePages a owl:DatatypeProperty ;
+    rdfs:label "Nombre de pages"@fr,
+        "Aantal pagina's"@nl,
+        "Seitenzahl"@de,
+        "Number of pages"@en ;
+    rdfs:domain ex:Livre ;
+    rdfs:range xsd:integer ;
+    skos:notation "nombrePages" .
+
+ex:issn a owl:DatatypeProperty ;
+    rdfs:label "ISSN"@fr,
+        "ISSN"@nl,
+        "ISSN"@de,
+        "ISSN"@en ;
+    rdfs:domain ex:Revue ;
+    rdfs:range xsd:string ;
+    skos:notation "issn" .
+
+ex:cote a owl:DatatypeProperty ;
+    rdfs:label "Cote"@fr,
+        "Plaatsnummer"@nl,
+        "Signatur"@de,
+        "Shelf mark"@en ;
+    rdfs:domain ex:Exemplaire ;
+    rdfs:range xsd:string ;
+    skos:notation "cote" ;
+    ex:traductionMachine "DE" .
+
+ex:dateAcquisition a owl:DatatypeProperty ;
+    rdfs:label "Date d'acquisition"@fr,
+        "Aanschafdatum"@nl,
+        "Erwerbungsdatum"@de,
+        "Acquisition date"@en ;
+    rdfs:domain ex:Exemplaire ;
+    rdfs:range xsd:date ;
+    skos:notation "dateAcquisition" .
+
+ex:nom a owl:DatatypeProperty ;
+    rdfs:label "Nom"@fr,
+        "Naam"@nl,
+        "Name"@de,
+        "Name"@en ;
+    rdfs:domain ex:Personne ;
+    rdfs:range xsd:string ;
+    skos:notation "nom" .
+
+ex:prenom a owl:DatatypeProperty ;
+    rdfs:label "Prénom"@fr,
+        "Voornaam"@nl,
+        "Vorname"@de,
+        "First name"@en ;
+    rdfs:domain ex:Personne ;
+    rdfs:range xsd:string ;
+    skos:notation "prenom" .
+
+ex:numeroCarte a owl:DatatypeProperty ;
+    rdfs:label "Numéro de carte"@fr,
+        "Kaartnummer"@nl,
+        "Ausweisnummer"@de,
+        "Card number"@en ;
+    rdfs:domain ex:Membre ;
+    rdfs:range xsd:string ;
+    skos:notation "numeroCarte" .
+
+ex:dateInscription a owl:DatatypeProperty ;
+    rdfs:label "Date d'inscription"@fr,
+        "Inschrijvingsdatum"@nl,
+        "Anmeldedatum"@de,
+        "Registration date"@en ;
+    rdfs:domain ex:Membre ;
+    rdfs:range xsd:date ;
+    skos:notation "dateInscription" .
+
+ex:raisonSociale a owl:DatatypeProperty ;
+    rdfs:label "Raison sociale"@fr,
+        "Handelsnaam"@nl,
+        "Firmenname"@de,
+        "Company name"@en ;
+    rdfs:domain ex:Organisation ;
+    rdfs:range xsd:string ;
+    skos:notation "raisonSociale" .
+
+ex:dateDebut a owl:DatatypeProperty ;
+    rdfs:label "Date de début"@fr,
+        "Begindatum"@nl,
+        "Beginndatum"@de,
+        "Start date"@en ;
+    rdfs:domain ex:Pret ;
+    rdfs:range xsd:date ;
+    skos:notation "dateDebut" .
+
+ex:dateRetourPrevue a owl:DatatypeProperty ;
+    rdfs:label "Date de retour prévue"@fr,
+        "Geplande terugbrengdatum"@nl,
+        "Geplantes Rückgabedatum"@de,
+        "Due date"@en ;
+    rdfs:domain ex:Pret ;
+    rdfs:range xsd:date ;
+    skos:notation "dateRetourPrevue" ;
+    ex:traductionMachine "DE" .
+
+ex:dateDemande a owl:DatatypeProperty ;
+    rdfs:label "Date de la demande"@fr,
+        "Aanvraagdatum"@nl,
+        "Anfragedatum"@de,
+        "Request date"@en ;
+    rdfs:domain ex:Reservation ;
+    rdfs:range xsd:date ;
+    skos:notation "dateDemande" .
+
+ex:aPourAuteur a owl:ObjectProperty ;
+    rdfs:label "a pour auteur"@fr,
+        "heeft als auteur"@nl,
+        "hat als Autor"@de,
+        "has author"@en ;
+    rdfs:domain ex:Document ;
+    rdfs:range ex:Auteur ;
+    skos:notation "aPourAuteur" .
+
+ex:publiePar a owl:ObjectProperty ;
+    rdfs:label "publié par"@fr,
+        "uitgegeven door"@nl,
+        "veröffentlicht von"@de,
+        "published by"@en ;
+    rdfs:domain ex:Document ;
+    rdfs:range ex:Editeur ;
+    skos:notation "publiePar" .
+
+ex:estExemplaireDe a owl:ObjectProperty ;
+    rdfs:label "est un exemplaire de"@fr,
+        "is een exemplaar van"@nl,
+        "ist ein Exemplar von"@de,
+        "is a copy of"@en ;
+    rdfs:domain ex:Exemplaire ;
+    rdfs:range ex:Document ;
+    skos:notation "estExemplaireDe" .
+
+ex:exemplairePrete a owl:ObjectProperty ;
+    rdfs:label "exemplaire prêté"@fr,
+        "uitgeleend exemplaar"@nl,
+        "ausgeliehenes Exemplar"@de,
+        "copy lent"@en ;
+    rdfs:domain ex:Pret ;
+    rdfs:range ex:Exemplaire ;
+    skos:notation "exemplairePrete" .
+
+ex:emprunteur a owl:ObjectProperty ;
+    rdfs:label "emprunteur"@fr,
+        "ontlener"@nl,
+        "Entleiher"@de,
+        "borrower"@en ;
+    rdfs:domain ex:Pret ;
+    rdfs:range ex:Membre ;
+    skos:notation "emprunteur" .
+
+ex:demandeur a owl:ObjectProperty ;
+    rdfs:label "demandeur"@fr,
+        "aanvrager"@nl,
+        "Antragsteller"@de,
+        "requester"@en ;
+    rdfs:domain ex:Reservation ;
+    rdfs:range ex:Membre ;
+    skos:notation "demandeur" .
+
+ex:documentReserve a owl:ObjectProperty ;
+    rdfs:label "document réservé"@fr,
+        "gereserveerd document"@nl,
+        "vorgemerktes Dokument"@de,
+        "reserved document"@en ;
+    rdfs:domain ex:Reservation ;
+    rdfs:range ex:Document ;
+    skos:notation "documentReserve" .
+
+ex:genre a owl:ObjectProperty ;
+    rdfs:label "genre"@fr,
+        "genre"@nl,
+        "Gattung"@de,
+        "genre"@en ;
+    rdfs:domain ex:Document ;
+    rdfs:range skos:Concept ;
+    ex:listeDeValeurs liste:Genres ;
+    skos:notation "genre" .
+
+ex:langue a owl:ObjectProperty ;
+    rdfs:label "langue"@fr,
+        "taal"@nl,
+        "Sprache"@de,
+        "language"@en ;
+    rdfs:domain ex:Document ;
+    rdfs:range skos:Concept ;
+    ex:listeDeValeurs liste:Langues ;
+    skos:notation "langue" .
+
+ex:statut a owl:ObjectProperty ;
+    rdfs:label "statut du prêt"@fr,
+        "status van de uitlening"@nl,
+        "Ausleihstatus"@de,
+        "loan status"@en ;
+    rdfs:domain ex:Pret ;
+    rdfs:range skos:Concept ;
+    ex:listeDeValeurs liste:StatutsPret ;
+    skos:notation "statut" .
+
+liste:Genres a skos:ConceptScheme ;
+    skos:prefLabel "Genres"@fr,
+        "Genres"@nl,
+        "Gattungen"@de,
+        "Genres"@en ;
+    skos:notation "Genres" .
+
+<https://example.org/bibliotheque/liste/Genres/FIC> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "FIC" ;
+    skos:topConceptOf liste:Genres ;
+    skos:prefLabel "Fiction"@fr,
+        "Fictie"@nl,
+        "Belletristik"@de,
+        "Fiction"@en .
+
+<https://example.org/bibliotheque/liste/Genres/ROM> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "ROM" ;
+    skos:broader <https://example.org/bibliotheque/liste/Genres/FIC> ;
+    skos:prefLabel "Roman"@fr,
+        "Roman"@nl,
+        "Roman"@de,
+        "Novel"@en .
+
+<https://example.org/bibliotheque/liste/Genres/POE> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "POE" ;
+    skos:broader <https://example.org/bibliotheque/liste/Genres/FIC> ;
+    skos:prefLabel "Poésie"@fr,
+        "Poëzie"@nl,
+        "Lyrik"@de,
+        "Poetry"@en .
+
+<https://example.org/bibliotheque/liste/Genres/BD> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "BD" ;
+    skos:broader <https://example.org/bibliotheque/liste/Genres/FIC> ;
+    skos:prefLabel "Bande dessinée"@fr,
+        "Strip"@nl,
+        "Comic"@de,
+        "Comic book"@en .
+
+<https://example.org/bibliotheque/liste/Genres/DOC> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "DOC" ;
+    skos:topConceptOf liste:Genres ;
+    skos:prefLabel "Documentaire"@fr,
+        "Non-fictie"@nl,
+        "Sachbuch"@de,
+        "Non-fiction"@en .
+
+<https://example.org/bibliotheque/liste/Genres/HIS> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "HIS" ;
+    skos:broader <https://example.org/bibliotheque/liste/Genres/DOC> ;
+    skos:prefLabel "Histoire"@fr,
+        "Geschiedenis"@nl,
+        "Geschichte"@de,
+        "History"@en .
+
+<https://example.org/bibliotheque/liste/Genres/SCI> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "SCI" ;
+    skos:broader <https://example.org/bibliotheque/liste/Genres/DOC> ;
+    skos:prefLabel "Sciences"@fr,
+        "Wetenschappen"@nl,
+        "Wissenschaften"@de,
+        "Science"@en .
+
+<https://example.org/bibliotheque/liste/Genres/INF> a skos:Concept ;
+    skos:inScheme liste:Genres ;
+    skos:notation "INF" ;
+    skos:broader <https://example.org/bibliotheque/liste/Genres/SCI> ;
+    skos:prefLabel "Informatique"@fr,
+        "Informatica"@nl,
+        "Informatik"@de,
+        "Computing"@en .
+
+liste:Langues a skos:ConceptScheme ;
+    skos:prefLabel "Langues"@fr,
+        "Talen"@nl,
+        "Sprachen"@de,
+        "Languages"@en ;
+    skos:notation "Langues" .
+
+<https://example.org/bibliotheque/liste/Langues/fr> a skos:Concept ;
+    skos:inScheme liste:Langues ;
+    skos:notation "fr" ;
+    skos:topConceptOf liste:Langues ;
+    skos:prefLabel "français"@fr,
+        "Frans"@nl,
+        "Französisch"@de,
+        "French"@en .
+
+<https://example.org/bibliotheque/liste/Langues/nl> a skos:Concept ;
+    skos:inScheme liste:Langues ;
+    skos:notation "nl" ;
+    skos:topConceptOf liste:Langues ;
+    skos:prefLabel "néerlandais"@fr,
+        "Nederlands"@nl,
+        "Niederländisch"@de,
+        "Dutch"@en .
+
+<https://example.org/bibliotheque/liste/Langues/de> a skos:Concept ;
+    skos:inScheme liste:Langues ;
+    skos:notation "de" ;
+    skos:topConceptOf liste:Langues ;
+    skos:prefLabel "allemand"@fr,
+        "Duits"@nl,
+        "Deutsch"@de,
+        "German"@en .
+
+<https://example.org/bibliotheque/liste/Langues/en> a skos:Concept ;
+    skos:inScheme liste:Langues ;
+    skos:notation "en" ;
+    skos:topConceptOf liste:Langues ;
+    skos:prefLabel "anglais"@fr,
+        "Engels"@nl,
+        "Englisch"@de,
+        "English"@en .
+
+liste:StatutsPret a skos:ConceptScheme ;
+    skos:prefLabel "Statuts du prêt"@fr,
+        "Statussen van de uitlening"@nl,
+        "Ausleihstatus"@de,
+        "Loan statuses"@en ;
+    skos:notation "StatutsPret" .
+
+<https://example.org/bibliotheque/liste/StatutsPret/ENC> a skos:Concept ;
+    skos:inScheme liste:StatutsPret ;
+    skos:notation "ENC" ;
+    skos:topConceptOf liste:StatutsPret ;
+    skos:prefLabel "En cours"@fr,
+        "Lopend"@nl,
+        "Laufend"@de,
+        "Ongoing"@en .
+
+<https://example.org/bibliotheque/liste/StatutsPret/RET> a skos:Concept ;
+    skos:inScheme liste:StatutsPret ;
+    skos:notation "RET" ;
+    skos:topConceptOf liste:StatutsPret ;
+    skos:prefLabel "En retard"@fr,
+        "Te laat"@nl,
+        "Überfällig"@de,
+        "Overdue"@en .
+
+<https://example.org/bibliotheque/liste/StatutsPret/REN> a skos:Concept ;
+    skos:inScheme liste:StatutsPret ;
+    skos:notation "REN" ;
+    skos:topConceptOf liste:StatutsPret ;
+    skos:prefLabel "Rendu"@fr,
+        "Teruggebracht"@nl,
+        "Zurückgegeben"@de,
+        "Returned"@en .

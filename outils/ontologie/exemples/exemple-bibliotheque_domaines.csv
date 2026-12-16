@@ -1,0 +1,5 @@
+﻿id;libelle_fr;libelle_nl;libelle_de;libelle_en;definition_fr;definition_nl;definition_de;definition_en;listes;entites
+CAT;Catalogue;Catalogus;Katalog;Catalogue;Description des documents et de leurs exemplaires.;Beschrijving van de documenten en hun exemplaren.;Beschreibung der Dokumente und ihrer Exemplare.;Description of documents and their copies.;;Document Exemplaire
+USA;Usagers;Gebruikers;Nutzer;Users;Membres inscrits.;Ingeschreven leden.;Angemeldete Mitglieder.;Registered members.;;Membre
+CIR;Circulation;Circulatie;Ausleihe;Circulation;Prêts et réservations.;Uitleningen en reserveringen.;Ausleihen und Vormerkungen.;Loans and reservations.;;Pret Reservation
+REF;Référentiel;Referentiegegevens;Referenzdaten;Reference data;Personnes, organisations et listes de valeurs partagées.;Personen, organisaties en gedeelde waardelijsten.;Personen, Organisationen und gemeinsame Wertelisten.;People, organisations and shared value lists.;oui;Personne Organisation

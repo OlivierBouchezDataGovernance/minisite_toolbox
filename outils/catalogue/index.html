@@ -1,0 +1,882 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalogue</title>
+<meta name="description" content="Visionneuse hors ligne de catalogues et glossaires OpenMetadata (CSV), multilingue FR/NL/EN/DE.">
+<link rel="stylesheet" href="../../assets/commun.css">
+<style>
+/* Barre d'outils */
+.bar{background:var(--panel);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 16px}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 11px;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn:disabled{opacity:.45;cursor:default}
+.menu{position:relative}
+.menu-list{position:absolute;z-index:20;top:calc(100% + 4px);left:0;background:var(--panel);border:1px solid var(--line);border-radius:6px;box-shadow:0 8px 24px rgba(0,0,0,.15);min-width:280px;padding:4px}
+.menu-list button{display:block;width:100%;text-align:left;background:none;border:0;padding:7px 10px;border-radius:4px;cursor:pointer}
+.menu-list button:hover,.menu-list button:focus{background:var(--hover);outline:none}
+.menu-list hr{border:0;border-top:1px solid var(--line);margin:4px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.seg button{border:0;background:var(--panel);padding:5px 10px;cursor:pointer;border-right:1px solid var(--line)}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--brand-2);color:#fff}
+.lab{font-size:12px;color:var(--muted)}
+input[type=search]{border:1px solid var(--line);border-radius:4px;padding:5px 9px;background:var(--panel);min-width:200px;flex:1;max-width:420px}
+.file-name{color:var(--muted);font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:300px}
+/* Paramètres */
+details.cfg{background:var(--panel);border-bottom:1px solid var(--line);padding:0 16px}
+details.cfg summary{cursor:pointer;padding:7px 0;color:var(--muted);font-size:13px}
+.cfg-grid{display:flex;flex-wrap:wrap;gap:10px 18px;padding:4px 0 12px}
+.cfg-grid label{display:flex;flex-direction:column;font-size:12px;color:var(--muted);gap:3px}
+.cfg-grid select,.cfg-grid input{border:1px solid var(--line);border-radius:4px;padding:4px 6px;background:var(--panel);min-width:150px}
+.levels{display:flex;flex-wrap:wrap;gap:4px 10px;max-width:680px}
+.levels label{flex-direction:row;align-items:center;gap:4px;color:var(--ink)}
+/* Statistiques */
+.stats{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;padding:6px 16px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);background:var(--panel)}
+.cov{display:inline-flex;align-items:center;gap:6px;cursor:pointer;border:1px solid transparent;border-radius:12px;padding:1px 8px}
+.cov:hover{border-color:var(--line)}
+.cov[aria-pressed="true"]{border-color:var(--warn);background:var(--warn-bg);color:var(--warn)}
+.meter{width:60px;height:6px;background:var(--line);border-radius:3px;overflow:hidden;display:inline-block}
+.meter i{display:block;height:100%;background:var(--accent)}
+/* Corps */
+main{flex:1;display:grid;grid-template-columns:minmax(280px,40%) 1fr;min-height:0}
+#treeWrap{overflow:auto;border-right:1px solid var(--line);padding:8px 6px 40px;background:var(--panel)}
+#detail{overflow:auto;padding:18px 24px 40px}
+ul.tree,ul.tree ul{list-style:none;margin:0;padding:0}
+ul.tree ul{padding-left:16px;border-left:1px dotted var(--line);margin-left:9px}
+.row{display:flex;align-items:center;gap:5px;padding:2px 6px;border-radius:4px;cursor:pointer;white-space:nowrap}
+.row:hover{background:var(--hover)}
+.row.sel{background:var(--sel)}
+.row:focus{outline:2px solid var(--accent);outline-offset:-2px}
+.tw{width:16px;flex:0 0 16px;text-align:center;color:var(--muted);font-size:11px;user-select:none}
+.lbl{overflow:hidden;text-overflow:ellipsis}
+.lbl.synthetic{font-style:italic;color:var(--muted)}
+.cnt{color:var(--muted);font-size:11.5px}
+.fb{font-size:10.5px;border-radius:3px;padding:0 4px;background:var(--warn-bg);color:var(--warn);border:1px solid currentColor}
+.st{font-size:10.5px;border-radius:3px;padding:0 4px;background:var(--chip);color:var(--muted)}
+.st.ok,.st.Approved{background:var(--ok-bg);color:var(--ok)}
+mark{background:var(--mark);color:inherit;border-radius:2px}
+.empty{color:var(--muted);padding:40px 20px;text-align:center}
+.drop{border:2px dashed var(--line);border-radius:10px;padding:34px 24px;max-width:620px;margin:30px auto;text-align:center;color:var(--muted)}
+.drop.over{border-color:var(--accent);background:var(--hover)}
+.drop h2{color:var(--ink);font-size:18px;margin-top:0}
+.crumb{font-size:12.5px;color:var(--muted);margin-bottom:4px}
+.crumb a{color:var(--accent);cursor:pointer;text-decoration:none}
+.crumb a:hover{text-decoration:underline}
+#detail h2{margin:2px 0 6px;font-size:22px;color:var(--title)}
+.sub{color:var(--muted);font-size:12.5px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center}
+.desc{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:4px;padding:10px 14px;margin:0 0 16px}
+h3{font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);margin:22px 0 6px}
+table{border-collapse:collapse;width:100%;background:var(--panel);border:1px solid var(--line)}
+th,td{border-bottom:1px solid var(--line);padding:6px 9px;text-align:left;vertical-align:top;font-size:13px}
+th{background:var(--bg);font-weight:600}
+td.k{color:var(--muted);width:30%;overflow-wrap:break-word}
+td.v{overflow-wrap:break-word;white-space:pre-wrap}
+table.lg td.k{width:17%}
+#detail table:not(.lg){table-layout:fixed}
+table.lg td.v,table.lg th{min-width:110px}
+.miss{color:var(--warn);font-style:italic}
+th.master,td.master{background:var(--ok-bg)}
+th.cur{box-shadow:inset 0 -3px 0 var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chip{background:var(--chip);border-radius:10px;padding:1px 8px;font-size:12.5px}
+.kids a{color:var(--accent);cursor:pointer}
+.scroll-x{overflow-x:auto}
+.note{font-size:12px;color:var(--muted);margin-top:24px}
+/* Aide */
+dialog{border:1px solid var(--line);border-radius:8px;max-width:720px;width:calc(100% - 32px);background:var(--panel);color:var(--ink);padding:0}
+dialog::backdrop{background:rgba(5,15,30,.5)}
+dialog .dh{background:var(--brand);color:var(--brand-ink);padding:10px 16px;display:flex;align-items:center}
+dialog .dh h2{margin:0;font-size:16px;flex:1}
+dialog .db{padding:4px 18px 16px;max-height:70vh;overflow:auto}
+dialog code{background:var(--chip);padding:0 4px;border-radius:3px}
+.toast{position:fixed;bottom:56px;left:50%;transform:translateX(-50%);background:var(--brand-2);color:#fff;padding:8px 14px;border-radius:6px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:50;max-width:calc(100% - 32px)}
+@media (max-width:760px){
+  main{grid-template-columns:1fr;grid-template-rows:minmax(240px,45vh) 1fr}
+  #treeWrap{border-right:0;border-bottom:1px solid var(--line)}
+  input[type=search]{min-width:0;flex-basis:100%;max-width:none}
+  #detail{padding:14px 16px 40px}
+  .brand h1{font-size:16px}
+}
+@media print{ .bar,details.cfg,.stats,#treeWrap,.top .spacer,.ui-lang,.iconbtn{display:none!important} main{display:block} }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" id="brandLink" href="../../index.html"><img id="logo" alt="" hidden><div><h1 id="siteTitle"></h1><small id="appSub"></small></div></a>
+    <span class="spacer"></span>
+    <a class="iconbtn" id="btnHome" href="../../index.html"></a>
+    <div class="ui-lang" id="uiLangs" role="group" aria-label="Langue / Taal / Language / Sprache"></div>
+    <button class="iconbtn" id="btnHelp" type="button">?</button>
+    <button class="iconbtn" id="btnTheme" type="button">◐</button>
+  </div>
+</header>
+<div class="bar">
+  <div class="menu">
+    <button class="btn primary" id="btnFile" aria-haspopup="true" aria-expanded="false"></button>
+    <div class="menu-list" id="fileMenu" role="menu" hidden>
+      <button role="menuitem" data-act="open"></button>
+      <button role="menuitem" data-act="default"></button>
+      <hr>
+      <button role="menuitem" data-act="tplEmpty"></button>
+      <button role="menuitem" data-act="tplExample"></button>
+      <hr>
+      <button role="menuitem" data-act="exportCsv"></button>
+      <button role="menuitem" data-act="saveDefault"></button>
+    </div>
+  </div>
+  <input type="file" id="file" accept=".csv,.tsv,.txt,text/csv" hidden>
+  <span class="file-name" id="fileName"></span>
+  <span class="lab" id="labContent"></span>
+  <div class="seg" id="langs" role="group"></div>
+  <input type="search" id="q" disabled>
+  <button class="btn" id="expAll" disabled></button>
+  <button class="btn" id="colAll" disabled></button>
+</div>
+<details class="cfg" id="cfg">
+  <summary id="cfgSum"></summary>
+  <div class="cfg-grid">
+    <label><span data-t="cDelim"></span><select id="cDelim"><option value="auto" data-t="auto"></option><option value=",">,</option><option value=";">;</option><option value="&#9;">Tab</option><option value="|">|</option></select></label>
+    <label><span data-t="cEnc"></span><select id="cEnc"><option value="auto" data-t="auto"></option><option value="utf-8">UTF-8</option><option value="windows-1252">Windows-1252 (Excel)</option></select></label>
+    <label><span data-t="cMode"></span><select id="cMode"><option value="path" data-t="mPath"></option><option value="id" data-t="mId"></option><option value="levels" data-t="mLevels"></option><option value="flat" data-t="mFlat"></option></select></label>
+    <label data-m="path id"><span data-t="cParent"></span><select id="cParent"></select></label>
+    <label data-m="path id"><span data-t="cName"></span><select id="cName"></select></label>
+    <label data-m="path"><span data-t="cSep"></span><input id="cSep" value="." size="3"></label>
+    <label><span data-t="cLabel"></span><select id="cLabel"></select></label>
+    <label><span data-t="cDesc"></span><select id="cDesc"></select></label>
+    <label><span data-t="cMaster"></span><select id="cMaster"></select></label>
+    <label><span data-t="cExt"></span><select id="cExt"></select></label>
+    <label data-m="levels" style="flex-basis:100%"><span data-t="cLevels"></span><div class="levels" id="cLevels"></div></label>
+  </div>
+</details>
+<div class="stats" id="stats" hidden></div>
+<main>
+  <div id="treeWrap">
+    <div class="drop" id="drop"><h2 data-t="dropTitle"></h2><p data-t="dropOr"></p><p style="font-size:12.5px" data-t="dropFormat"></p><p style="font-size:12.5px" data-t="dropLocal"></p></div>
+    <ul class="tree" id="tree" role="tree" hidden></ul>
+  </div>
+  <section id="detail" aria-live="polite"></section>
+</main>
+<footer class="foot"><p id="disclaimer"></p><span class="ver" id="ver"></span></footer>
+<dialog id="help"><div class="dh"><h2 data-t="helpTitle"></h2><button class="iconbtn" id="helpClose">✕</button></div><div class="db" id="helpBody"></div></dialog>
+
+<script>window.BOITE_RACINE = "../../";</script>
+<script src="../../config.js"></script>
+<script src="../../assets/commun.js"></script>
+<script>
+"use strict";
+(function(){
+const CONF = Object.assign({titre:{}, logo:"", langueInterface:"auto", langueContenu:"auto", langues:["FR","NL","EN","DE"], catalogueParDefaut:"",
+  hierarchie:{}, colonneLangueMaitre:"LangueMaitre", proprietes:{parLangue:["Term","DisplayName","Description","StatutTraduction"], communes:["LangueMaitre","BaseLegale"]}}, (window.Boite && Boite.conf.catalogue) || {});
+const ALL = ["FR","NL","EN","DE"];
+const LANGS = (Array.isArray(CONF.langues) && CONF.langues.length ? CONF.langues : ALL).map(s => String(s).toUpperCase()).filter(l => ALL.includes(l));
+
+/* ---------- Textes de l'interface (FR / NL / EN / DE) ---------- */
+const I18N = {
+FR:{ app:"Catalogue de données", sub:"Visionneuse de glossaire OpenMetadata", file:"Fichier ▾", open:"Ouvrir un fichier CSV…", reloadDefault:"Recharger le catalogue par défaut",
+  tplEmpty:"Télécharger un modèle CSV vide", tplExample:"Télécharger un modèle CSV avec exemple", exportCsv:"Exporter le catalogue affiché (CSV)",
+  saveDefault:"Définir comme catalogue par défaut (fichier .js)…", content:"Langue du contenu :", master:"Maître", masterTitle:"Chaque terme dans sa langue maîtresse",
+  search:"Rechercher (toutes langues)…", expAll:"Tout déplier", colAll:"Tout replier", help:"Aide", theme:"Thème clair / sombre",
+  settings:"Paramètres de lecture et de hiérarchie", cDelim:"Séparateur CSV", cEnc:"Encodage", cMode:"Hiérarchie", mPath:"Colonne parent = chemin pointé (OpenMetadata)",
+  mId:"Colonne parent = identifiant d'une autre ligne", mLevels:"Colonnes de niveaux (regrouper)", mFlat:"Aucune (liste plate)", cParent:"Colonne parent",
+  cName:"Colonne nom / identifiant", cSep:"Séparateur de chemin", cLabel:"Libellé par défaut", cDesc:"Description par défaut", cMaster:"Colonne langue maîtresse",
+  cExt:"Colonne d'extension (clé:valeur;…)", cLevels:"Niveaux (dans l'ordre de clic)", auto:"Automatique", none:"(aucune)",
+  dropTitle:"Déposez un fichier CSV ici", dropOr:"ou utilisez le menu Fichier › Ouvrir un fichier CSV…",
+  dropFormat:"Format reconnu : glossaire OpenMetadata (parent, name*, displayName, description, extension…) avec propriétés TermFR, DisplayNameNL, DescriptionEN, LangueMaitre… Tout autre CSV fonctionne aussi : choisissez les colonnes dans les paramètres.",
+  dropLocal:"Le fichier est lu sur ce poste uniquement. Rien n'est envoyé sur Internet.",
+  selectTerm:"Sélectionnez un terme pour afficher sa fiche.", openFirst:"Ouvrez un fichier CSV pour commencer.", noMatch:"Aucun terme ne correspond.",
+  rows:"{0} lignes", roots:"{0} racine(s)", depth:"profondeur {0}", groups:"{0} nœud(s) de regroupement", glossary:"Glossaire :", coverage:"Couverture des libellés :",
+  covTitle:"Cliquer pour afficher les {0} termes sans version {1}", noLangCols:"Aucune colonne linguistique détectée (TermFR, DisplayNameNL…) : libellé par défaut utilisé.",
+  masterLang:"Langue maîtresse :", fbTitle:"Pas de version {0} : affiché en {1}", line:"Ligne {0}", masterBadge:"Langue maîtresse : {0}", children:"{0} enfant(s)",
+  groupNode:"Nœud de regroupement (absent du fichier)", groupCol:"colonne « {0} »", noDesc:"Pas de description {0} : version {1}", versions:"Versions linguistiques",
+  prevails:"fait foi", missing:"manquant", synonyms:"Synonymes", childrenH:"Enfants", allCols:"Toutes les colonnes", hideEmpty:"masquer les vides", empty:"vide", raw:"brut",
+  term:"Terme", label:"Nom affiché", desc:"Description", syn:"Synonymes", fallbackNote:"Si la version {0} manque, la langue maîtresse est affichée avec un badge orange.",
+  emptyFile:"Fichier vide ou illisible.", readErr:"Lecture impossible : {0}", defaultMissing:"Catalogue par défaut introuvable : {0}. Vérifiez config.js.",
+  defaultLoaded:"Catalogue par défaut chargé : {0}", noData:"Aucun catalogue chargé.", saved:"Fichier téléchargé : {0}",
+  saveDefaultHelp:"Fichier {0} téléchargé. Copiez-le dans le dossier « catalogues » à côté de cette page, puis indiquez « catalogues/{0} » dans config.js (catalogueParDefaut).",
+  helpTitle:"Aide",
+  helpHtml:"<h3>Ouvrir un catalogue</h3><p>Menu <b>Fichier › Ouvrir un fichier CSV…</b> ou glisser-déposer le fichier sur la page. Le fichier reste sur ce poste.</p><h3>Catalogue par défaut</h3><p>Le fichier <code>config.js</code> (à côté de cette page) indique le catalogue ouvert au démarrage (<code>catalogueParDefaut</code>), le titre, le logo et les langues. Pour en créer un : ouvrir le CSV, puis <b>Fichier › Définir comme catalogue par défaut</b>, copier le fichier .js obtenu dans <code>catalogues/</code> et mettre son chemin dans <code>config.js</code>. Un navigateur ne peut pas lire un CSV seul sans serveur web : c'est pourquoi le catalogue par défaut est enregistré au format .js.</p><h3>Modèles</h3><p><b>Modèle vide</b> : en-têtes au format d'import de glossaire OpenMetadata, avec une colonne <code>extension</code> pour les propriétés par langue (<code>TermFR</code>, <code>DisplayNameNL</code>…) et <code>LangueMaitre</code>. Les propriétés personnalisées doivent exister dans OpenMetadata avant l'import.</p><h3>Langues</h3><p>Les boutons en haut changent la langue de l'interface. « Langue du contenu » change la langue des termes. Quand une traduction manque, la version de la langue maîtresse s'affiche avec un badge orange. Le taux de couverture par langue est cliquable : il liste les termes à traduire.</p><h3>Clavier</h3><p>Flèches haut/bas pour se déplacer, droite/gauche pour déplier/replier, Entrée pour ouvrir.</p>" },
+NL:{ app:"Datacatalogus", sub:"Viewer voor OpenMetadata-woordenlijsten", file:"Bestand ▾", open:"CSV-bestand openen…", reloadDefault:"Standaardcatalogus opnieuw laden",
+  tplEmpty:"Leeg CSV-sjabloon downloaden", tplExample:"CSV-sjabloon met voorbeeld downloaden", exportCsv:"Getoonde catalogus exporteren (CSV)",
+  saveDefault:"Instellen als standaardcatalogus (.js-bestand)…", content:"Taal van de inhoud:", master:"Brontaal", masterTitle:"Elke term in zijn brontaal",
+  search:"Zoeken (alle talen)…", expAll:"Alles openklappen", colAll:"Alles dichtklappen", help:"Help", theme:"Licht / donker thema",
+  settings:"Lees- en hiërarchie-instellingen", cDelim:"CSV-scheidingsteken", cEnc:"Codering", cMode:"Hiërarchie", mPath:"Kolom parent = pad met punten (OpenMetadata)",
+  mId:"Kolom parent = identificatie van een andere regel", mLevels:"Niveaukolommen (groeperen)", mFlat:"Geen (platte lijst)", cParent:"Kolom parent",
+  cName:"Kolom naam / identificatie", cSep:"Padscheidingsteken", cLabel:"Standaardlabel", cDesc:"Standaardbeschrijving", cMaster:"Kolom brontaal",
+  cExt:"Extensiekolom (sleutel:waarde;…)", cLevels:"Niveaus (in volgorde van aanklikken)", auto:"Automatisch", none:"(geen)",
+  dropTitle:"Sleep hier een CSV-bestand naartoe", dropOr:"of gebruik het menu Bestand › CSV-bestand openen…",
+  dropFormat:"Herkend formaat: OpenMetadata-woordenlijst (parent, name*, displayName, description, extension…) met eigenschappen TermFR, DisplayNameNL, DescriptionEN, LangueMaitre… Elke andere CSV werkt ook: kies de kolommen in de instellingen.",
+  dropLocal:"Het bestand wordt alleen op deze computer gelezen. Er wordt niets via internet verzonden.",
+  selectTerm:"Selecteer een term om de fiche te tonen.", openFirst:"Open een CSV-bestand om te beginnen.", noMatch:"Geen enkele term komt overeen.",
+  rows:"{0} regels", roots:"{0} hoofdelement(en)", depth:"diepte {0}", groups:"{0} groeperingsknoop/-knopen", glossary:"Woordenlijst:", coverage:"Dekking van de labels:",
+  covTitle:"Klik om de {0} termen zonder {1}-versie te tonen", noLangCols:"Geen taalkolommen gevonden (TermFR, DisplayNameNL…): standaardlabel gebruikt.",
+  masterLang:"Brontaal:", fbTitle:"Geen {0}-versie: getoond in {1}", line:"Regel {0}", masterBadge:"Brontaal: {0}", children:"{0} onderliggende term(en)",
+  groupNode:"Groeperingsknoop (niet in het bestand)", groupCol:"kolom « {0} »", noDesc:"Geen {0}-beschrijving: {1}-versie", versions:"Taalversies",
+  prevails:"rechtsgeldig", missing:"ontbreekt", synonyms:"Synoniemen", childrenH:"Onderliggende termen", allCols:"Alle kolommen", hideEmpty:"lege verbergen", empty:"leeg", raw:"ruw",
+  term:"Term", label:"Weergavenaam", desc:"Beschrijving", syn:"Synoniemen", fallbackNote:"Ontbreekt de {0}-versie, dan wordt de brontaal getoond met een oranje badge.",
+  emptyFile:"Leeg of onleesbaar bestand.", readErr:"Lezen onmogelijk: {0}", defaultMissing:"Standaardcatalogus niet gevonden: {0}. Controleer config.js.",
+  defaultLoaded:"Standaardcatalogus geladen: {0}", noData:"Geen catalogus geladen.", saved:"Bestand gedownload: {0}",
+  saveDefaultHelp:"Bestand {0} gedownload. Kopieer het naar de map « catalogues » naast deze pagina en vul « catalogues/{0} » in bij catalogueParDefaut in config.js.",
+  helpTitle:"Help",
+  helpHtml:"<h3>Een catalogus openen</h3><p>Menu <b>Bestand › CSV-bestand openen…</b> of sleep het bestand naar de pagina. Het bestand blijft op deze computer.</p><h3>Standaardcatalogus</h3><p>Het bestand <code>config.js</code> (naast deze pagina) bepaalt de catalogus die bij het opstarten opent (<code>catalogueParDefaut</code>), de titel, het logo en de talen. Om er een te maken: open de CSV, kies <b>Bestand › Instellen als standaardcatalogus</b>, kopieer het .js-bestand naar <code>catalogues/</code> en zet het pad in <code>config.js</code>. Een browser kan zonder webserver geen losse CSV lezen; daarom wordt de standaardcatalogus als .js opgeslagen.</p><h3>Sjablonen</h3><p><b>Leeg sjabloon</b>: kolomkoppen in het importformaat voor OpenMetadata-woordenlijsten, met een kolom <code>extension</code> voor de eigenschappen per taal (<code>TermFR</code>, <code>DisplayNameNL</code>…) en <code>LangueMaitre</code>. De aangepaste eigenschappen moeten vóór de import in OpenMetadata bestaan.</p><h3>Talen</h3><p>De knoppen bovenaan wijzigen de taal van de interface. « Taal van de inhoud » wijzigt de taal van de termen. Ontbreekt een vertaling, dan wordt de brontaal getoond met een oranje badge. De dekkingsgraad per taal is klikbaar: hij toont de te vertalen termen.</p><h3>Toetsenbord</h3><p>Pijl omhoog/omlaag om te bewegen, rechts/links om open/dicht te klappen, Enter om te openen.</p>" },
+EN:{ app:"Data catalogue", sub:"OpenMetadata glossary viewer", file:"File ▾", open:"Open a CSV file…", reloadDefault:"Reload the default catalogue",
+  tplEmpty:"Download an empty CSV template", tplExample:"Download a CSV template with example", exportCsv:"Export the displayed catalogue (CSV)",
+  saveDefault:"Set as default catalogue (.js file)…", content:"Content language:", master:"Master", masterTitle:"Each term in its master language",
+  search:"Search (all languages)…", expAll:"Expand all", colAll:"Collapse all", help:"Help", theme:"Light / dark theme",
+  settings:"Reading and hierarchy settings", cDelim:"CSV delimiter", cEnc:"Encoding", cMode:"Hierarchy", mPath:"Parent column = dotted path (OpenMetadata)",
+  mId:"Parent column = identifier of another row", mLevels:"Level columns (group by)", mFlat:"None (flat list)", cParent:"Parent column",
+  cName:"Name / identifier column", cSep:"Path separator", cLabel:"Default label", cDesc:"Default description", cMaster:"Master language column",
+  cExt:"Extension column (key:value;…)", cLevels:"Levels (in click order)", auto:"Automatic", none:"(none)",
+  dropTitle:"Drop a CSV file here", dropOr:"or use File › Open a CSV file…",
+  dropFormat:"Recognised format: OpenMetadata glossary (parent, name*, displayName, description, extension…) with properties TermFR, DisplayNameNL, DescriptionEN, LangueMaitre… Any other CSV works too: pick the columns in the settings.",
+  dropLocal:"The file is read on this computer only. Nothing is sent over the Internet.",
+  selectTerm:"Select a term to show its details.", openFirst:"Open a CSV file to start.", noMatch:"No matching term.",
+  rows:"{0} rows", roots:"{0} root(s)", depth:"depth {0}", groups:"{0} grouping node(s)", glossary:"Glossary:", coverage:"Label coverage:",
+  covTitle:"Click to show the {0} terms without a {1} version", noLangCols:"No language columns found (TermFR, DisplayNameNL…): default label used.",
+  masterLang:"Master language:", fbTitle:"No {0} version: shown in {1}", line:"Row {0}", masterBadge:"Master language: {0}", children:"{0} child term(s)",
+  groupNode:"Grouping node (not in the file)", groupCol:"column “{0}”", noDesc:"No {0} description: {1} version", versions:"Language versions",
+  prevails:"prevails", missing:"missing", synonyms:"Synonyms", childrenH:"Child terms", allCols:"All columns", hideEmpty:"hide empty", empty:"empty", raw:"raw",
+  term:"Term", label:"Display name", desc:"Description", syn:"Synonyms", fallbackNote:"If the {0} version is missing, the master language is shown with an orange badge.",
+  emptyFile:"Empty or unreadable file.", readErr:"Cannot read the file: {0}", defaultMissing:"Default catalogue not found: {0}. Check config.js.",
+  defaultLoaded:"Default catalogue loaded: {0}", noData:"No catalogue loaded.", saved:"File downloaded: {0}",
+  saveDefaultHelp:"File {0} downloaded. Copy it into the “catalogues” folder next to this page, then set catalogueParDefaut to “catalogues/{0}” in config.js.",
+  helpTitle:"Help",
+  helpHtml:"<h3>Open a catalogue</h3><p>Menu <b>File › Open a CSV file…</b> or drag the file onto the page. The file stays on this computer.</p><h3>Default catalogue</h3><p>The <code>config.js</code> file (next to this page) sets the catalogue opened at start-up (<code>catalogueParDefaut</code>), the title, the logo and the languages. To create one: open the CSV, choose <b>File › Set as default catalogue</b>, copy the .js file into <code>catalogues/</code> and put its path in <code>config.js</code>. A browser cannot read a plain CSV without a web server, which is why the default catalogue is saved as .js.</p><h3>Templates</h3><p><b>Empty template</b>: headers in the OpenMetadata glossary import format, with an <code>extension</code> column for per-language properties (<code>TermFR</code>, <code>DisplayNameNL</code>…) and <code>LangueMaitre</code>. The custom properties must exist in OpenMetadata before the import.</p><h3>Languages</h3><p>The buttons at the top change the interface language. “Content language” changes the language of the terms. When a translation is missing, the master-language version is shown with an orange badge. The coverage rate per language is clickable: it lists the terms to translate.</p><h3>Keyboard</h3><p>Up/down arrows to move, right/left to expand/collapse, Enter to open.</p>" },
+DE:{ app:"Datenkatalog", sub:"Viewer für OpenMetadata-Glossare", file:"Datei ▾", open:"CSV-Datei öffnen…", reloadDefault:"Standardkatalog neu laden",
+  tplEmpty:"Leere CSV-Vorlage herunterladen", tplExample:"CSV-Vorlage mit Beispiel herunterladen", exportCsv:"Angezeigten Katalog exportieren (CSV)",
+  saveDefault:"Als Standardkatalog festlegen (.js-Datei)…", content:"Sprache des Inhalts:", master:"Leitsprache", masterTitle:"Jeder Begriff in seiner Leitsprache",
+  search:"Suchen (alle Sprachen)…", expAll:"Alle aufklappen", colAll:"Alle zuklappen", help:"Hilfe", theme:"Helles / dunkles Design",
+  settings:"Lese- und Hierarchieeinstellungen", cDelim:"CSV-Trennzeichen", cEnc:"Kodierung", cMode:"Hierarchie", mPath:"Spalte parent = Pfad mit Punkten (OpenMetadata)",
+  mId:"Spalte parent = Kennung einer anderen Zeile", mLevels:"Ebenenspalten (gruppieren)", mFlat:"Keine (flache Liste)", cParent:"Spalte parent",
+  cName:"Spalte Name / Kennung", cSep:"Pfadtrennzeichen", cLabel:"Standardbezeichnung", cDesc:"Standardbeschreibung", cMaster:"Spalte Leitsprache",
+  cExt:"Erweiterungsspalte (Schlüssel:Wert;…)", cLevels:"Ebenen (in Klickreihenfolge)", auto:"Automatisch", none:"(keine)",
+  dropTitle:"CSV-Datei hier ablegen", dropOr:"oder Menü Datei › CSV-Datei öffnen… verwenden",
+  dropFormat:"Erkanntes Format: OpenMetadata-Glossar (parent, name*, displayName, description, extension…) mit Eigenschaften TermFR, DisplayNameNL, DescriptionEN, LangueMaitre… Jede andere CSV funktioniert auch: Spalten in den Einstellungen wählen.",
+  dropLocal:"Die Datei wird nur auf diesem Rechner gelesen. Es wird nichts über das Internet gesendet.",
+  selectTerm:"Begriff auswählen, um die Details anzuzeigen.", openFirst:"CSV-Datei öffnen, um zu beginnen.", noMatch:"Kein passender Begriff.",
+  rows:"{0} Zeilen", roots:"{0} Wurzel(n)", depth:"Tiefe {0}", groups:"{0} Gruppierungsknoten", glossary:"Glossar:", coverage:"Abdeckung der Bezeichnungen:",
+  covTitle:"Klicken, um die {0} Begriffe ohne {1}-Fassung anzuzeigen", noLangCols:"Keine Sprachspalten gefunden (TermFR, DisplayNameNL…): Standardbezeichnung verwendet.",
+  masterLang:"Leitsprache:", fbTitle:"Keine {0}-Fassung: angezeigt auf {1}", line:"Zeile {0}", masterBadge:"Leitsprache: {0}", children:"{0} Unterbegriff(e)",
+  groupNode:"Gruppierungsknoten (nicht in der Datei)", groupCol:"Spalte „{0}“", noDesc:"Keine {0}-Beschreibung: {1}-Fassung", versions:"Sprachfassungen",
+  prevails:"maßgeblich", missing:"fehlt", synonyms:"Synonyme", childrenH:"Unterbegriffe", allCols:"Alle Spalten", hideEmpty:"leere ausblenden", empty:"leer", raw:"roh",
+  term:"Begriff", label:"Anzeigename", desc:"Beschreibung", syn:"Synonyme", fallbackNote:"Fehlt die {0}-Fassung, wird die Leitsprache mit einem orangefarbenen Hinweis angezeigt.",
+  emptyFile:"Leere oder unlesbare Datei.", readErr:"Lesen nicht möglich: {0}", defaultMissing:"Standardkatalog nicht gefunden: {0}. config.js prüfen.",
+  defaultLoaded:"Standardkatalog geladen: {0}", noData:"Kein Katalog geladen.", saved:"Datei heruntergeladen: {0}",
+  saveDefaultHelp:"Datei {0} heruntergeladen. In den Ordner „catalogues“ neben dieser Seite kopieren und in config.js bei catalogueParDefaut „catalogues/{0}“ eintragen.",
+  helpTitle:"Hilfe",
+  helpHtml:"<h3>Katalog öffnen</h3><p>Menü <b>Datei › CSV-Datei öffnen…</b> oder die Datei auf die Seite ziehen. Die Datei bleibt auf diesem Rechner.</p><h3>Standardkatalog</h3><p>Die Datei <code>config.js</code> (neben dieser Seite) legt den beim Start geöffneten Katalog (<code>catalogueParDefaut</code>), den Titel, das Logo und die Sprachen fest. So wird er erstellt: CSV öffnen, <b>Datei › Als Standardkatalog festlegen</b> wählen, die .js-Datei nach <code>catalogues/</code> kopieren und ihren Pfad in <code>config.js</code> eintragen. Ohne Webserver kann ein Browser keine einfache CSV-Datei lesen; deshalb wird der Standardkatalog als .js gespeichert.</p><h3>Vorlagen</h3><p><b>Leere Vorlage</b>: Spaltenköpfe im Importformat für OpenMetadata-Glossare, mit einer Spalte <code>extension</code> für die Eigenschaften je Sprache (<code>TermFR</code>, <code>DisplayNameNL</code>…) und <code>LangueMaitre</code>. Die benutzerdefinierten Eigenschaften müssen vor dem Import in OpenMetadata angelegt sein.</p><h3>Sprachen</h3><p>Die Schaltflächen oben ändern die Sprache der Oberfläche. „Sprache des Inhalts“ ändert die Sprache der Begriffe. Fehlt eine Übersetzung, wird die Fassung in der Leitsprache mit einem orangefarbenen Hinweis angezeigt. Die Abdeckung je Sprache ist anklickbar: Sie listet die zu übersetzenden Begriffe.</p><h3>Tastatur</h3><p>Pfeil auf/ab zum Bewegen, rechts/links zum Auf-/Zuklappen, Eingabe zum Öffnen.</p>" }
+};
+const LANG_NAMES = {FR:"Français",NL:"Nederlands",EN:"English",DE:"Deutsch"};
+const $ = s => document.querySelector(s);
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem("visionneuse."+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
+  set(k,v){ try{ localStorage.setItem("visionneuse."+k, JSON.stringify(v)); }catch(e){} }
+};
+let ui = Boite.ui;
+function t(k, ...a){ let s = (I18N[ui] && I18N[ui][k]) || I18N.FR[k] || k; a.forEach((v,i) => s = s.split("{"+i+"}").join(v)); return s; }
+
+/* ---------- État ---------- */
+let lastText = "", fileName = "", sourceKind = "";
+let cols = [], rows = [], extKeys = [], langMap = {};
+let nodes = [], roots = [], byId = new Map();
+let lang = store.get("lang", null);
+if (!lang){ const c = String(CONF.langueContenu || "auto").toUpperCase(); lang = c === "M" ? "M" : (LANGS.includes(c) ? c : (LANGS.includes(ui) ? ui : LANGS[0])); }
+let expanded = new Set(), savedExpanded = null;
+let selected = null, query = "", matchSet = null, visibleSet = null, missingFilter = null;
+let cfg = {}, glossaryName = "";
+
+/* ---------- CSV ---------- */
+function decode(buf, enc){
+  if (enc !== "auto") return new TextDecoder(enc).decode(buf);
+  const u = new TextDecoder("utf-8").decode(buf);
+  return u.includes("�") ? new TextDecoder("windows-1252").decode(buf) : u;
+}
+function splitLine(line, d){
+  const out = []; let cur = "", q = false;
+  for (let i=0;i<line.length;i++){
+    const ch = line[i];
+    if (q){ if (ch === '"'){ if (line[i+1] === '"'){ cur += '"'; i++; } else q = false; } else cur += ch; }
+    else if (ch === '"') q = true; else if (ch === d){ out.push(cur); cur = ""; } else cur += ch;
+  }
+  out.push(cur); return out;
+}
+function guessDelim(text){
+  const head = text.slice(0, 20000).split(/\r?\n/).slice(0, 10);
+  let best = ",", score = -1;
+  for (const d of [",",";","\t","|"]){
+    const counts = head.map(l => splitLine(l, d).length), c0 = counts[0];
+    if (c0 < 2) continue;
+    const s = counts.filter(c => c === c0).length * 100 + c0;
+    if (s > score){ score = s; best = d; }
+  }
+  return best;
+}
+function parseCSV(text, d){
+  if (text.charCodeAt(0) === 0xFEFF) text = text.slice(1);
+  const out = []; let row = [], cur = "", q = false, i = 0; const n = text.length;
+  while (i < n){
+    const ch = text[i];
+    if (q){ if (ch === '"'){ if (text[i+1] === '"'){ cur += '"'; i += 2; continue; } q = false; i++; continue; } cur += ch; i++; continue; }
+    if (ch === '"'){ q = true; i++; continue; }
+    if (ch === d){ row.push(cur); cur = ""; i++; continue; }
+    if (ch === "\r"){ i++; continue; }
+    if (ch === "\n"){ row.push(cur); out.push(row); row = []; cur = ""; i++; continue; }
+    cur += ch; i++;
+  }
+  if (cur !== "" || row.length){ row.push(cur); out.push(row); }
+  return out.filter(r => r.some(c => c.trim() !== ""));
+}
+function csvCell(v){ v = String(v ?? ""); return /[",\n\r]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+function parseExtension(s){
+  const res = {}; if (!s) return res;
+  const parts = []; let cur = "", q = false;
+  for (let i=0;i<s.length;i++){
+    const ch = s[i];
+    if (ch === '"'){ if (q && s[i+1] === '"'){ cur += '"'; i++; } else q = !q; continue; }
+    if (ch === ";" && !q){ parts.push(cur); cur = ""; continue; }
+    cur += ch;
+  }
+  parts.push(cur);
+  let last = null;
+  for (const p of parts){
+    const k = p.indexOf(":");
+    if (k > 0 && /^[A-Za-z_][\w.\-]*$/.test(p.slice(0,k).trim())){ last = p.slice(0,k).trim(); res[last] = p.slice(k+1).trim(); }
+    else if (last){ res[last] += ";" + p; }
+  }
+  return res;
+}
+
+/* ---------- Détection des colonnes ---------- */
+const norm = s => String(s||"").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");
+function findCol(list, res){ for (const re of res){ const c = list.find(x => re.test(norm(x))); if (c) return c; } return ""; }
+function langOf(col){
+  let m = col.match(/[\s_\-.(\[]([Ff][Rr]|[Nn][Ll]|[Ee][Nn]|[Dd][Ee])[)\]]?$/), base;
+  if (m) base = col.slice(0, m.index);
+  else if ((m = col.match(/(?:[a-z0-9])(FR|NL|EN|DE)$/))) base = col.slice(0, -2);
+  else if ((m = col.match(/[a-z](Fr|Nl|En|De)$/))) base = col.slice(0, -2);
+  else return null;
+  if (norm(base).length < 2) return null;
+  return {lang: m[1].toUpperCase(), base};
+}
+function kindOf(base){
+  const b = norm(base);
+  if (/^(displayname|label|libelle|nomaffiche|weergavenaam|anzeigename|titre|title)$/.test(b)) return "label";
+  if (/^(term|terme|name|nom|naam|begriff|benaming)$/.test(b)) return "term";
+  if (/^(description|definition|definitie|omschrijving|beschreibung|beschrijving)$/.test(b)) return "desc";
+  if (/^(synonyms|synonymes|synoniemen|synonyme)$/.test(b)) return "syn";
+  return "o:" + base;
+}
+function buildLangMap(){
+  langMap = {}; ALL.forEach(L => langMap[L] = {});
+  for (const c of cols){ const lo = langOf(c); if (!lo) continue; const k = kindOf(lo.base); if (!langMap[lo.lang][k]) langMap[lo.lang][k] = c; }
+}
+function normLang(v){
+  const s = norm(v); if (!s) return "";
+  if (/^(fr|fra|fre|francais|frans|franzosisch|french)/.test(s)) return "FR";
+  if (/^(nl|nld|dut|neerlandais|nederlands|vlaams|niederlandisch|dutch|flamand)/.test(s)) return "NL";
+  if (/^(en|eng|anglais|engels|englisch|english)/.test(s)) return "EN";
+  if (/^(de|deu|ger|allemand|duits|deutsch|german)/.test(s)) return "DE";
+  return s.slice(0,2).toUpperCase();
+}
+
+/* ---------- Chargement ---------- */
+function load(){
+  if (!lastText){ return; }
+  const d = cfg.delim === "auto" ? guessDelim(lastText) : cfg.delim;
+  const table = parseCSV(lastText, d);
+  if (!table.length){ showError(t("emptyFile")); return; }
+  let header = table[0].map((h,i) => h.trim() || ("#" + (i+1)));
+  const seen = {}; header = header.map(h => { if (seen[h]){ seen[h]++; return h + " (" + seen[h] + ")"; } seen[h] = 1; return h; });
+  const extCol = cfg.extUser ? cfg.ext : findCol(header, [/^extension$/, /^extensions$/, /^customproperties$/]);
+  cfg.ext = extCol; extKeys = [];
+  rows = table.slice(1).map((r, i) => {
+    const o = {__i: i+2};
+    header.forEach((h, j) => o[h] = (r[j] ?? "").trim());
+    if (extCol && o[extCol]){ const e = parseExtension(o[extCol]); for (const k in e){ if (!extKeys.includes(k)) extKeys.push(k); } o.__ext = e; }
+    return o;
+  });
+  cols = header.slice();
+  for (const k of extKeys){ const name = header.includes(k) ? k + " (ext.)" : k; cols.push(name); rows.forEach(o => { o[name] = (o.__ext && o.__ext[k]) || ""; }); }
+  buildLangMap(); autoConfig(); fillSelects(); build();
+}
+function autoConfig(){
+  const u = cfg.user || {}, H = CONF.hierarchie || {};
+  const pick = (k, v) => { if (!u[k] || (cfg[k] && !cols.includes(cfg[k]))) cfg[k] = v; };
+  const conf = name => name && cols.includes(name) ? name : "";
+  pick("parent", conf(H.colonneParent) || findCol(cols, [/^parent$/, /^parentfqn$/, /^parentfullyqualifiedname$/, /^parent/, /^ouder/, /^parentid$/]));
+  pick("name", conf(H.colonneNom) || findCol(cols, [/^name$/, /^fullyqualifiedname$/, /^fqn$/, /^code$/, /^id$/, /^nom$/, /^naam$/, /^term$/, /^terme$/]) || cols[0]);
+  pick("label", findCol(cols, [/^displayname$/, /^libelle$/, /^label$/, /^titre$/, /^title$/, /^terme$/, /^term$/, /^nom$/]) || cfg.name);
+  pick("desc", findCol(cols, [/^description$/, /^definition$/, /^definitie$/, /^omschrijving$/]));
+  pick("master", conf(CONF.colonneLangueMaitre) || findCol(cols, [/languemaitre/, /langmaitre/, /masterlang/, /sourcelang/, /languesource/, /langueref/, /brontaal/, /hoofdtaal/, /^langue$/, /^language$/, /^taal$/]));
+  if (!u.mode){
+    const m = String(H.mode || "auto");
+    if (["path","id","levels","flat"].includes(m)) cfg.mode = m;
+    else if (cfg.parent && /^parent$|fqn|qualified/.test(norm(cfg.parent))) cfg.mode = "path";
+    else if (cfg.parent) cfg.mode = "id";
+    else cfg.mode = "flat";
+  }
+  if (!cfg.sep) cfg.sep = H.separateur || ".";
+  if (!u.levels) cfg.levels = Array.isArray(H.niveaux) ? H.niveaux.slice() : [];
+  cfg.levels = cfg.levels.filter(c => cols.includes(c));
+}
+
+/* ---------- Arbre ---------- */
+function splitPath(s, sep){
+  if (!s) return [];
+  const out = []; let cur = "", q = false;
+  for (let i=0;i<s.length;i++){
+    const ch = s[i];
+    if (ch === '"'){ q = !q; continue; }
+    if (!q && s.startsWith(sep, i)){ out.push(cur); cur = ""; i += sep.length - 1; continue; }
+    cur += ch;
+  }
+  out.push(cur);
+  return out.map(x => x.trim()).filter(x => x !== "");
+}
+function mkNode(row, key, synth){ const n = {id: nodes.length, row, key, children: [], parent: null, synthetic: !!synth, depth: 0}; nodes.push(n); byId.set(n.id, n); return n; }
+function isAncestor(a, b){ for (let x = b; x; x = x.parent) if (x === a) return true; return false; }
+function build(){
+  nodes = []; roots = []; byId = new Map(); glossaryName = "";
+  const K = "\u0001";
+  if (cfg.mode === "path"){
+    const map = new Map();
+    const own = rows.map(r => { const segs = splitPath(r[cfg.parent], cfg.sep || "."); const nm = r[cfg.name] || ("#" + r.__i); const n = mkNode(r, nm, false); n.segs = segs; const key = segs.concat([nm]).join(K); if (!map.has(key)) map.set(key, n); return n; });
+    const firsts = new Set();
+    for (const n of own){
+      const segs = n.segs; if (!segs.length){ roots.push(n); continue; }
+      let p = null;
+      for (let k = 0; k < segs.length && !p; k++){ p = map.get(segs.slice(k).join(K)) || null; if (p && k) firsts.add(segs.slice(0,k).join(cfg.sep)); }
+      if (!p){
+        let acc = [], prev = null;
+        for (const s of segs){ acc.push(s); const key = acc.join(K); let x = map.get(key); if (!x){ x = mkNode(null, s, true); map.set(key, x); if (prev){ x.parent = prev; prev.children.push(x); } else roots.push(x); } prev = x; }
+        p = prev;
+      }
+      if (p === n){ roots.push(n); continue; }
+      n.parent = p; p.children.push(n);
+    }
+    if (firsts.size === 1) glossaryName = [...firsts][0];
+  } else if (cfg.mode === "id"){
+    const map = new Map();
+    const own = rows.map(r => { const n = mkNode(r, r[cfg.name], false); if (r[cfg.name] && !map.has(r[cfg.name])) map.set(r[cfg.name], n); return n; });
+    for (const n of own){ const pv = n.row[cfg.parent]; const p = pv ? map.get(pv) : null; if (p && p !== n && !isAncestor(n, p)){ n.parent = p; p.children.push(n); } else roots.push(n); }
+  } else if (cfg.mode === "levels" && cfg.levels.length){
+    const map = new Map();
+    for (const r of rows){
+      let prev = null, acc = [];
+      for (const c of cfg.levels){ const v = r[c] || "—"; acc.push(v); const key = acc.join(K); let x = map.get(key); if (!x){ x = mkNode(null, v, true); x.groupCol = c; map.set(key, x); if (prev){ x.parent = prev; prev.children.push(x); } else roots.push(x); } prev = x; }
+      const n = mkNode(r, r[cfg.name] || "", false); n.parent = prev; prev.children.push(n);
+    }
+  } else rows.forEach(r => roots.push(mkNode(r, r[cfg.name] || "", false)));
+  const setDepth = (n, d) => { n.depth = d; n.children.forEach(c => setDepth(c, d+1)); };
+  roots.forEach(r => setDepth(r, 0));
+  nodes.forEach(n => n.texts = searchText(n));
+  expanded = new Set(store.get("exp:" + fileName, []).filter(id => byId.has(id)));
+  if (!expanded.size) roots.forEach(r => expanded.add(r.id));
+  selected = null; savedExpanded = null;
+  applySearch(); renderStats(); renderTree(); renderDetail();
+  $("#drop").hidden = true; $("#tree").hidden = false;
+  ["#q","#expAll","#colAll"].forEach(s => $(s).disabled = false);
+}
+
+/* ---------- Langues du contenu ---------- */
+function masterOf(n){ return n.row && cfg.master ? normLang(n.row[cfg.master]) : ""; }
+function val(n, L, kind){ const c = langMap[L] && langMap[L][kind]; return c && n.row ? n.row[c] : ""; }
+function hasLangCols(L){ return Object.keys(langMap[L] || {}).length > 0; }
+function label(n, L){
+  if (!n.row) return {text: n.key, fb: ""};
+  const want = L === "M" ? (masterOf(n) || "") : L;
+  if (want){ const v = val(n, want, "label") || val(n, want, "term"); if (v) return {text: v, fb: ""}; }
+  const m = masterOf(n);
+  if (m && m !== want){ const v = val(n, m, "label") || val(n, m, "term"); if (v) return {text: v, fb: m}; }
+  const v = n.row[cfg.label] || n.row[cfg.name] || n.key || ("#" + n.row.__i);
+  return {text: v, fb: want && hasLangCols(want) ? (m || "?") : ""};
+}
+function description(n, L){
+  if (!n.row) return {text: "", fb: ""};
+  const want = L === "M" ? masterOf(n) : L;
+  if (want){ const v = val(n, want, "desc"); if (v) return {text: v, fb: ""}; }
+  const m = masterOf(n);
+  if (m && m !== want){ const v = val(n, m, "desc"); if (v) return {text: v, fb: m}; }
+  const v = cfg.desc ? n.row[cfg.desc] : "";
+  return {text: v, fb: v && want && langMap[want] && langMap[want].desc ? (m || "?") : ""};
+}
+function missing(n, L){ return n.row && !(val(n, L, "label") || val(n, L, "term")); }
+function searchText(n){
+  if (!n.row) return norm(n.key);
+  const parts = [n.key];
+  for (const L of ALL) for (const k in langMap[L]) parts.push(n.row[langMap[L][k]]);
+  parts.push(n.row[cfg.label], n.row[cfg.name], n.row[cfg.desc], n.row.synonyms);
+  return parts.filter(Boolean).join(" \u0002 ").normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+}
+
+/* ---------- Recherche / filtre ---------- */
+function applySearch(){
+  const q = query.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase().trim();
+  const terms = q ? q.split(/\s+/) : [];
+  if (!terms.length && !missingFilter){ matchSet = null; visibleSet = null; if (savedExpanded){ expanded = savedExpanded; savedExpanded = null; } return; }
+  if (!savedExpanded) savedExpanded = new Set(expanded);
+  matchSet = new Set(); visibleSet = new Set(); expanded = new Set();
+  for (const n of nodes){
+    let ok = true;
+    if (terms.length) ok = terms.every(x => n.texts.includes(x));
+    if (ok && missingFilter) ok = missing(n, missingFilter);
+    if (ok){ matchSet.add(n.id); for (let x = n; x; x = x.parent){ visibleSet.add(x.id); if (x !== n) expanded.add(x.id); } }
+  }
+}
+function hl(text){
+  let out = escapeHtml(text);
+  const q = query.trim(); if (!q) return out;
+  for (const w of q.split(/\s+/).filter(w => w.length > 1)){
+    const re = new RegExp("(" + escapeHtml(w).replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+    out = out.replace(/(^|>)([^<]*)/g, (m, a, b) => a + b.replace(re, "<mark>$1</mark>"));
+  }
+  return out;
+}
+
+/* ---------- Rendu de l'arbre ---------- */
+function kids(n){ return visibleSet ? n.children.filter(c => visibleSet.has(c.id)) : n.children; }
+function renderTree(){
+  const ul = $("#tree"); ul.textContent = "";
+  ul.setAttribute("aria-label", t("app"));
+  const list = visibleSet ? roots.filter(r => visibleSet.has(r.id)) : roots;
+  const frag = document.createDocumentFragment();
+  list.forEach(n => frag.appendChild(renderNode(n)));
+  ul.appendChild(frag);
+  if (!list.length){ const li = document.createElement("li"); li.className = "empty"; li.textContent = t("noMatch"); ul.appendChild(li); }
+}
+function renderNode(n){
+  const li = document.createElement("li");
+  li.setAttribute("role","treeitem"); li.dataset.id = n.id;
+  const ks = kids(n), open = ks.length && expanded.has(n.id);
+  if (ks.length) li.setAttribute("aria-expanded", open ? "true" : "false");
+  const row = document.createElement("div");
+  row.className = "row" + (selected === n ? " sel" : ""); row.tabIndex = selected === n || (!selected && n === roots[0]) ? 0 : -1;
+  const lb = label(n, lang);
+  const status = n.row && (n.row.glossaryStatus || n.row.status || n.row.Statut) || "";
+  row.innerHTML = '<span class="tw">' + (ks.length ? (open ? "▾" : "▸") : "·") + "</span>"
+    + '<span class="lbl' + (n.synthetic ? " synthetic" : "") + '"' + (matchSet && !matchSet.has(n.id) ? ' style="opacity:.6"' : "") + ">" + hl(lb.text) + "</span>"
+    + (lb.fb ? ' <span class="fb" title="' + escapeHtml(t("fbTitle", lang === "M" ? "—" : lang, lb.fb)) + '">' + escapeHtml(lb.fb) + "</span>" : "")
+    + (n.children.length ? ' <span class="cnt">(' + (visibleSet ? ks.length + "/" : "") + n.children.length + ")</span>" : "")
+    + (status && status !== "Draft" ? ' <span class="st ' + escapeHtml(status) + '">' + escapeHtml(status) + "</span>" : "");
+  li.appendChild(row);
+  if (open){ const sub = document.createElement("ul"); sub.setAttribute("role","group"); ks.forEach(c => sub.appendChild(renderNode(c))); li.appendChild(sub); }
+  return li;
+}
+function rerenderNode(n){ const li = $("#tree").querySelector('li[data-id="' + n.id + '"]'); if (li) li.replaceWith(renderNode(n)); else renderTree(); }
+function toggle(n, force){
+  if (!kids(n).length) return;
+  const open = force === undefined ? !expanded.has(n.id) : force;
+  open ? expanded.add(n.id) : expanded.delete(n.id);
+  if (!visibleSet) store.set("exp:" + fileName, [...expanded]);
+  rerenderNode(n); focusNode(n);
+}
+function select(n, reveal){
+  const prev = selected; selected = n;
+  if (reveal){ let ch = false; for (let x = n.parent; x; x = x.parent){ if (!expanded.has(x.id)){ expanded.add(x.id); ch = true; } } if (ch) renderTree(); }
+  $("#tree").querySelectorAll(".row.sel").forEach(r => { r.classList.remove("sel"); r.tabIndex = -1; });
+  const r = rowOf(n); if (r){ r.classList.add("sel"); r.tabIndex = 0; r.scrollIntoView({block:"nearest"}); }
+  renderDetail();
+  if (prev !== n) $("#detail").scrollTop = 0;
+}
+function rowOf(n){ const li = $("#tree").querySelector('li[data-id="' + n.id + '"]'); return li && li.firstElementChild; }
+function focusNode(n){ const r = rowOf(n); if (r){ $("#tree").querySelectorAll('.row[tabindex="0"]').forEach(x => x.tabIndex = -1); r.tabIndex = 0; r.focus(); } }
+$("#tree").addEventListener("click", e => {
+  const li = e.target.closest("li[data-id]"); if (!li) return;
+  const n = byId.get(+li.dataset.id);
+  if (e.target.classList.contains("tw")) toggle(n); else { select(n); if (e.detail === 2) toggle(n); }
+});
+$("#tree").addEventListener("keydown", e => {
+  const li = e.target.closest("li[data-id]"); if (!li) return;
+  const n = byId.get(+li.dataset.id);
+  const vis = [...$("#tree").querySelectorAll(".row")], i = vis.indexOf(e.target);
+  const go = r => { if (r){ const m = byId.get(+r.parentElement.dataset.id); focusNode(m); select(m); } };
+  if (e.key === "ArrowDown"){ e.preventDefault(); go(vis[i+1]); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); go(vis[i-1]); }
+  else if (e.key === "ArrowRight"){ e.preventDefault(); if (kids(n).length && !expanded.has(n.id)) toggle(n, true); else go(vis[i+1]); }
+  else if (e.key === "ArrowLeft"){ e.preventDefault(); if (expanded.has(n.id) && kids(n).length) toggle(n, false); else if (n.parent){ focusNode(n.parent); select(n.parent); } }
+  else if (e.key === "Enter" || e.key === " "){ e.preventDefault(); select(n); toggle(n); }
+});
+
+/* ---------- Fiche ---------- */
+function escapeHtml(s){ return String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function md(s){
+  let h = escapeHtml(s);
+  h = h.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
+  h = h.replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  h = h.replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>");
+  return h.replace(/\n/g, "<br>");
+}
+function pathOf(n){ const p = []; for (let x = n; x; x = x.parent) p.unshift(x); return p; }
+function kindName(k){ return ({term:t("term"),label:t("label"),desc:t("desc"),syn:t("syn")})[k] || k.slice(2); }
+function renderDetail(){
+  const box = $("#detail"), n = selected;
+  if (!n){ box.innerHTML = '<div class="empty">' + escapeHtml(nodes.length ? t("selectTerm") : t("openFirst")) + "</div>"; return; }
+  const lb = label(n, lang), ds = description(n, lang), m = masterOf(n), L = lang === "M" ? (m || "—") : lang;
+  let h = '<div class="crumb">' + (glossaryName ? escapeHtml(glossaryName) + " › " : "")
+    + pathOf(n).slice(0,-1).map(x => '<a data-go="' + x.id + '">' + escapeHtml(label(x, lang).text) + "</a>").join(" › ") + "</div>";
+  h += "<h2>" + escapeHtml(lb.text) + (lb.fb ? ' <span class="fb" title="' + escapeHtml(t("fbTitle", L, lb.fb)) + '">' + escapeHtml(lb.fb) + "</span>" : "") + "</h2>";
+  h += '<div class="sub">';
+  if (n.synthetic) h += "<span>" + escapeHtml(t("groupNode")) + (n.groupCol ? " · " + escapeHtml(t("groupCol", n.groupCol)) : "") + "</span>";
+  if (n.row) h += "<span>" + escapeHtml(t("line", n.row.__i)) + "</span>";
+  if (n.row && cfg.name) h += "<span>" + escapeHtml(cfg.name) + " : <code>" + escapeHtml(n.row[cfg.name]) + "</code></span>";
+  if (m) h += '<span class="st ok">' + escapeHtml(t("masterBadge", m)) + "</span>";
+  if (n.children.length) h += "<span>" + escapeHtml(t("children", n.children.length)) + "</span>";
+  h += "</div>";
+  if (ds.text) h += '<div class="desc">' + (ds.fb ? '<div class="crumb">' + escapeHtml(t("noDesc", L, ds.fb)) + "</div>" : "") + md(ds.text) + "</div>";
+  const present = ALL.filter(x => hasLangCols(x) && (LANGS.includes(x) || true));
+  if (n.row && present.length){
+    const kinds = []; present.forEach(x => Object.keys(langMap[x]).forEach(k => { if (!kinds.includes(k)) kinds.push(k); }));
+    const order = ["term","label","desc","syn"]; kinds.sort((a,b) => (order.indexOf(a)+1 || 99) - (order.indexOf(b)+1 || 99) || a.localeCompare(b));
+    h += "<h3>" + escapeHtml(t("versions")) + "</h3><div class='scroll-x'><table class='lg'><thead><tr><th></th>"
+      + present.map(x => '<th class="' + (x === m ? "master " : "") + (x === lang ? "cur" : "") + '">' + x + (x === m ? ' <span style="font-weight:400;color:var(--ok);font-size:11px">· ' + escapeHtml(t("prevails")) + "</span>" : "") + "</th>").join("") + "</tr></thead><tbody>";
+    for (const k of kinds){
+      h += '<tr><td class="k">' + escapeHtml(kindName(k)) + "</td>"
+        + present.map(x => { const c = langMap[x][k]; const v = c ? n.row[c] : "";
+          return '<td class="v' + (x === m ? " master" : "") + '">' + (v ? (k === "desc" ? md(v) : escapeHtml(v)) : '<span class="miss">' + (c ? escapeHtml(t("missing")) : "—") + "</span>") + "</td>"; }).join("") + "</tr>";
+    }
+    h += "</tbody></table></div>";
+  }
+  const syn = n.row && (n.row.synonyms || n.row.Synonymes || n.row.synonymes);
+  if (syn) h += "<h3>" + escapeHtml(t("synonyms")) + "</h3><div class='chips'>" + syn.split(/[;|]/).map(s => s.trim()).filter(Boolean).map(s => "<span class='chip'>" + escapeHtml(s) + "</span>").join("") + "</div>";
+  if (n.children.length){
+    h += "<h3>" + escapeHtml(t("childrenH")) + "</h3><div class='kids chips'>" + n.children.map(c => { const l = label(c, lang); return "<span class='chip'><a data-go='" + c.id + "'>" + escapeHtml(l.text) + "</a>" + (l.fb ? " <span class='fb'>" + escapeHtml(l.fb) + "</span>" : "") + "</span>"; }).join("") + "</div>";
+  }
+  if (n.row){
+    const hide = store.get("hideEmpty", true);
+    h += "<h3>" + escapeHtml(t("allCols")) + " <label style='text-transform:none;letter-spacing:0;font-weight:400;margin-left:8px'><input type='checkbox' id='hideEmpty'" + (hide ? " checked" : "") + "> " + escapeHtml(t("hideEmpty")) + "</label></h3><table><tbody>";
+    const nExt = cols.length - extKeys.length;
+    cols.forEach((c, i) => {
+      if (c === cfg.ext) return;
+      const v = n.row[c]; if (hide && !v) return;
+      h += "<tr><td class='k'>" + escapeHtml(c) + (i >= nExt ? " <span class='st'>ext.</span>" : "") + "</td><td class='v'>" + (v ? md(v) : "<span class='miss'>" + escapeHtml(t("empty")) + "</span>") + "</td></tr>";
+    });
+    if (cfg.ext && n.row[cfg.ext]) h += "<tr><td class='k'>" + escapeHtml(cfg.ext) + " (" + escapeHtml(t("raw")) + ")</td><td class='v' style='font-family:Consolas,monospace;font-size:12px'>" + escapeHtml(n.row[cfg.ext]) + "</td></tr>";
+    h += "</tbody></table>";
+  }
+  if (lang !== "M") h += "<div class='note'>" + escapeHtml(t("fallbackNote", lang)) + "</div>";
+  box.innerHTML = h;
+  const he = $("#hideEmpty"); if (he) he.onchange = () => { store.set("hideEmpty", he.checked); renderDetail(); };
+}
+$("#detail").addEventListener("click", e => { const a = e.target.closest("[data-go]"); if (a) select(byId.get(+a.dataset.go), true); });
+
+/* ---------- Statistiques ---------- */
+function renderStats(){
+  const el = $("#stats"); if (!nodes.length){ el.hidden = true; return; } el.hidden = false;
+  const real = nodes.filter(n => n.row);
+  const depth = nodes.reduce((m, n) => Math.max(m, n.depth), 0) + 1;
+  let h = "<span><b>" + escapeHtml(t("rows", real.length)) + "</b> · " + escapeHtml(t("roots", roots.length)) + " · " + escapeHtml(t("depth", depth))
+    + (nodes.length > real.length ? " · " + escapeHtml(t("groups", nodes.length - real.length)) : "") + "</span>";
+  if (glossaryName) h += "<span>" + escapeHtml(t("glossary")) + " <b>" + escapeHtml(glossaryName) + "</b></span>";
+  const present = LANGS.filter(hasLangCols);
+  if (present.length){
+    h += "<span>" + escapeHtml(t("coverage")) + "</span>";
+    for (const L of LANGS){
+      const ok = real.filter(n => !missing(n, L)).length, pct = real.length ? Math.round(100 * ok / real.length) : 0;
+      h += '<span class="cov" role="button" tabindex="0" data-l="' + L + '" aria-pressed="' + (missingFilter === L) + '" title="' + escapeHtml(t("covTitle", real.length - ok, L)) + '">'
+        + L + ' <span class="meter"><i style="width:' + pct + '%"></i></span> ' + pct + "%</span>";
+    }
+  } else h += "<span>" + escapeHtml(t("noLangCols")) + "</span>";
+  if (cfg.master){
+    const cnt = {}; real.forEach(n => { const m = masterOf(n) || "?"; cnt[m] = (cnt[m] || 0) + 1; });
+    h += "<span>" + escapeHtml(t("masterLang")) + " " + Object.entries(cnt).map(([k,v]) => escapeHtml(k) + " " + v).join(" · ") + "</span>";
+  }
+  el.innerHTML = h;
+}
+$("#stats").addEventListener("click", e => { const c = e.target.closest(".cov"); if (!c) return; missingFilter = missingFilter === c.dataset.l ? null : c.dataset.l; applySearch(); renderStats(); renderTree(); });
+$("#stats").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".cov")){ e.preventDefault(); e.target.click(); } });
+
+/* ---------- Langue du contenu et de l'interface ---------- */
+function renderLangs(){
+  $("#langs").innerHTML = LANGS.map(L => '<button data-l="' + L + '" title="' + LANG_NAMES[L] + '" aria-pressed="' + (lang === L) + '">' + L + "</button>").join("")
+    + '<button data-l="M" title="' + escapeHtml(t("masterTitle")) + '" aria-pressed="' + (lang === "M") + '">' + escapeHtml(t("master")) + "</button>";
+}
+$("#langs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; lang = b.dataset.l; store.set("lang", lang); renderLangs(); if (nodes.length){ renderTree(); renderDetail(); } });
+Boite.onUi(L => {
+  const follow = lang === ui; ui = L;
+  if (follow && LANGS.includes(ui)){ lang = ui; store.set("lang", lang); }
+  applyUi();
+});
+function applyUi(){
+  const title = t("app");
+  document.title = title + " · " + Boite.titre(); $("#appSub").textContent = title;
+  $("#btnFile").textContent = t("file");
+  const acts = {open:"open", default:"reloadDefault", tplEmpty:"tplEmpty", tplExample:"tplExample", exportCsv:"exportCsv", saveDefault:"saveDefault"};
+  document.querySelectorAll("#fileMenu [data-act]").forEach(b => b.textContent = t(acts[b.dataset.act]));
+  $('#fileMenu [data-act="default"]').hidden = !(CONF.catalogueParDefaut || (Boite.defautLocal && Boite.defautLocal("catalogue")));
+  $("#labContent").textContent = t("content");
+  $("#q").placeholder = t("search"); $("#q").setAttribute("aria-label", t("search"));
+  $("#expAll").textContent = t("expAll"); $("#colAll").textContent = t("colAll");
+  $("#cfgSum").textContent = t("settings");
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  $("#helpBody").innerHTML = t("helpHtml");
+  renderLangs();
+  if (cols.length) fillSelects();
+  renderStats(); if (nodes.length) renderTree(); renderDetail();
+}
+
+/* ---------- Paramètres ---------- */
+function opts(sel, v, allowEmpty, list){
+  list = list || cols;
+  sel.innerHTML = (allowEmpty ? '<option value="">' + escapeHtml(t("none")) + "</option>" : "") + list.map(c => "<option" + (c === v ? " selected" : "") + ">" + escapeHtml(c) + "</option>").join("");
+}
+function fillSelects(){
+  $("#cDelim").value = cfg.delim; $("#cEnc").value = cfg.enc; $("#cMode").value = cfg.mode; $("#cSep").value = cfg.sep;
+  opts($("#cParent"), cfg.parent, true); opts($("#cName"), cfg.name, false); opts($("#cLabel"), cfg.label, false);
+  opts($("#cDesc"), cfg.desc, true); opts($("#cMaster"), cfg.master, true); opts($("#cExt"), cfg.ext, true, cols.slice(0, cols.length - extKeys.length));
+  $("#cLevels").innerHTML = cols.map(c => { const i = cfg.levels.indexOf(c); return "<label><input type='checkbox' value=\"" + escapeHtml(c) + "\"" + (i >= 0 ? " checked" : "") + "> " + escapeHtml(c) + (i >= 0 ? " <b>" + (i+1) + "</b>" : "") + "</label>"; }).join("");
+  document.querySelectorAll("[data-m]").forEach(l => l.hidden = !l.dataset.m.split(" ").includes(cfg.mode));
+}
+function onCfg(key, v, reparse){
+  cfg[key] = v; cfg.user = cfg.user || {}; cfg.user[key] = true;
+  if (key === "ext") cfg.extUser = true;
+  store.set("cfg", {delim: cfg.delim, enc: cfg.enc});
+  if (reparse) reloadText(); else { fillSelects(); build(); }
+}
+$("#cDelim").onchange = e => onCfg("delim", e.target.value, true);
+$("#cEnc").onchange = e => onCfg("enc", e.target.value, true);
+$("#cExt").onchange = e => onCfg("ext", e.target.value, true);
+$("#cMode").onchange = e => onCfg("mode", e.target.value);
+$("#cParent").onchange = e => onCfg("parent", e.target.value);
+$("#cName").onchange = e => onCfg("name", e.target.value);
+$("#cSep").onchange = e => onCfg("sep", e.target.value || ".");
+$("#cLabel").onchange = e => onCfg("label", e.target.value);
+$("#cDesc").onchange = e => onCfg("desc", e.target.value);
+$("#cMaster").onchange = e => onCfg("master", e.target.value);
+$("#cLevels").onchange = e => { const c = e.target.value; cfg.levels = e.target.checked ? cfg.levels.concat([c]) : cfg.levels.filter(x => x !== c); cfg.user = cfg.user || {}; cfg.user.levels = true; onCfg("mode", "levels"); };
+
+/* ---------- Fichiers ---------- */
+let rawBuf = null;
+function resetCfg(){ const keep = store.get("cfg", {}); cfg = {delim: keep.delim || "auto", enc: keep.enc || "auto", levels: [], user: {}}; query = ""; $("#q").value = ""; missingFilter = null; }
+function reloadText(){ if (rawBuf) lastText = decode(rawBuf, cfg.enc); try { load(); } catch(err){ showError(t("readErr", err.message)); console.error(err); } }
+function openFile(f){
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { rawBuf = r.result; fileName = f.name; sourceKind = "file"; setFileName(f.name); resetCfg(); reloadText(); };
+  r.onerror = () => showError(t("readErr", f.name));
+  r.readAsArrayBuffer(f);
+}
+function openText(text, name){ rawBuf = null; lastText = text; fileName = name; sourceKind = "default"; setFileName(name); resetCfg(); try { load(); } catch(err){ showError(t("readErr", err.message)); console.error(err); } }
+function setFileName(n){ $("#fileName").textContent = n; $("#fileName").title = n; }
+function showError(msg){ $("#detail").innerHTML = '<div class="empty" style="color:var(--warn)">' + escapeHtml(msg) + "</div>"; }
+function toast(msg){ const d = document.createElement("div"); d.className = "toast"; d.textContent = msg; document.body.appendChild(d); setTimeout(() => d.remove(), 6000); }
+function download(name, text, type){
+  const blob = new Blob([text], {type: type || "text/csv;charset=utf-8"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function loadDefault(){
+  const loc = Boite.defautLocal && Boite.defautLocal("catalogue");
+  if (loc && typeof loc.csv === "string"){ openText(loc.csv, loc.nom || "catalogue"); return; }
+  const src = CONF.catalogueParDefaut; if (!src) return;
+  window.VISIONNEUSE_CATALOGUE = undefined;
+  const s = document.createElement("script"); s.src = Boite.RACINE + src + (src.includes("?") ? "&" : "?") + "t=" + Date.now();
+  s.onload = () => {
+    const c = window.VISIONNEUSE_CATALOGUE;
+    if (!c || typeof c.csv !== "string"){ showError(t("defaultMissing", src)); return; }
+    openText(c.csv, c.nom || src.split("/").pop());
+  };
+  s.onerror = () => showError(t("defaultMissing", src));
+  document.head.appendChild(s);
+}
+
+/* Modèles CSV au format d'import de glossaire OpenMetadata */
+const OM_COLS = ["parent","name*","displayName","description","synonyms","relatedTerms","references","tags","reviewers","owner","glossaryStatus","extension"];
+function templateProps(){
+  const P = CONF.proprietes || {}, per = P.parLangue || [], com = P.communes || [];
+  const list = []; LANGS.forEach(L => per.forEach(p => list.push(p + L))); com.forEach(p => list.push(p));
+  return list;
+}
+function makeTemplate(withExample){
+  const lines = [OM_COLS.join(",")];
+  if (!withExample){
+    // Ligne-guide : toutes les propriétés personnalisées, valeurs à compléter
+    const ext = templateProps().map(p => p + ":").join(";");
+    lines.push(["", "", "", "", "", "", "", "", "", "", "Draft", ext].map(csvCell).join(","));
+  } else {
+    const ex = {
+      FR:["Personnes","Personne physique","Numéro de Registre national"],
+      NL:["Personen","Natuurlijke persoon","Rijksregisternummer"],
+      EN:["Persons","Natural person","National Register number"],
+      DE:["Personen","Natürliche Person","Nationalregisternummer"]};
+    const descFR = ["Domaine d'exemple.","Exemple de terme : à remplacer.","Exemple de terme : à remplacer."];
+    const names = ["Exemple-Personnes","Exemple-Personne-physique","Exemple-Numero-Registre-national"];
+    const parents = ["", "Glossaire.Exemple-Personnes", "Glossaire.Exemple-Personnes.Exemple-Personne-physique"];
+    const P = CONF.proprietes || {}, per = P.parLangue || [], com = P.communes || [];
+    for (let i = 0; i < 3; i++){
+      const ext = [];
+      LANGS.forEach(L => per.forEach(p => {
+        const b = norm(p); let v = "";
+        if (/^(term|terme|displayname|label|libelle)$/.test(b)) v = (ex[L] || [])[i] || "";
+        else if (/^(description|definition)$/.test(b)) v = L === "FR" ? descFR[i] : "";
+        else if (/statut/.test(b)) v = L === "FR" ? "" : "Proposé";
+        if (v) ext.push(p + L + ":" + v);
+      }));
+      com.forEach(p => { if (/langue|lang/i.test(p)) ext.push(p + ":FR"); });
+      lines.push([parents[i], names[i], ex.FR[i], descFR[i], "", "", "", "", "", "", "Draft", ext.join(";")].map(csvCell).join(","));
+    }
+  }
+  const props = templateProps();
+  return {csv: "﻿" + lines.join("\r\n") + "\r\n", props};
+}
+function exportCurrent(){
+  if (!rows.length){ toast(t("noData")); return; }
+  const d = cfg.delim === "auto" ? guessDelim(lastText) : cfg.delim;
+  const table = parseCSV(lastText, d);
+  const out = table.map(r => r.map(v => { v = String(v ?? ""); return (v.includes(d) || /["\n\r]/.test(v)) ? '"' + v.replace(/"/g,'""') + '"' : v; }).join(d)).join("\r\n");
+  const name = (fileName || "catalogue").replace(/\.(csv|tsv|txt|js)$/i, "") + ".csv";
+  download(name, "﻿" + out + "\r\n"); toast(t("saved", name));
+}
+function saveAsDefault(){
+  if (!lastText){ toast(t("noData")); return; }
+  const base = (fileName || "catalogue").replace(/\.(csv|tsv|txt|js)$/i, "").replace(/[^\w\-]+/g, "-") || "catalogue";
+  const name = base + ".js";
+  const payload = {nom: fileName || base, date: new Date().toISOString().slice(0,10), csv: lastText.charCodeAt(0) === 0xFEFF ? lastText.slice(1) : lastText};
+  const js = "/* Catalogue par défaut pour la visionneuse (généré le " + payload.date + "). Référencer ce fichier dans config.js : catalogueParDefaut. */\n"
+    + "window.VISIONNEUSE_CATALOGUE = " + JSON.stringify(payload).replace(/<\/script/gi, "<\\/script").replace(/[\u2028\u2029]/g, c => "\\u" + c.charCodeAt(0).toString(16)) + ";\n";
+  download(name, js, "text/javascript;charset=utf-8"); toast(t("saveDefaultHelp", name));
+}
+
+/* ---------- Menus et événements ---------- */
+const menu = $("#fileMenu"), btnFile = $("#btnFile");
+function closeMenu(){ menu.hidden = true; btnFile.setAttribute("aria-expanded","false"); }
+btnFile.onclick = e => { e.stopPropagation(); menu.hidden = !menu.hidden; btnFile.setAttribute("aria-expanded", String(!menu.hidden)); if (!menu.hidden) menu.querySelector("button:not([hidden])").focus(); };
+document.addEventListener("click", e => { if (!e.target.closest(".menu")) closeMenu(); });
+menu.addEventListener("keydown", e => {
+  const items = [...menu.querySelectorAll("button:not([hidden])")], i = items.indexOf(document.activeElement);
+  if (e.key === "Escape"){ closeMenu(); btnFile.focus(); }
+  else if (e.key === "ArrowDown"){ e.preventDefault(); items[(i+1) % items.length].focus(); }
+  else if (e.key === "ArrowUp"){ e.preventDefault(); items[(i-1+items.length) % items.length].focus(); }
+});
+menu.addEventListener("click", e => {
+  const b = e.target.closest("[data-act]"); if (!b) return; closeMenu();
+  const a = b.dataset.act;
+  if (a === "open") $("#file").click();
+  else if (a === "default") loadDefault();
+  else if (a === "tplEmpty" || a === "tplExample"){ const r = makeTemplate(a === "tplExample"); const name = a === "tplEmpty" ? "modele-glossaire-vide.csv" : "modele-glossaire-exemple.csv"; download(name, r.csv); toast(t("saved", name)); }
+  else if (a === "exportCsv") exportCurrent();
+  else if (a === "saveDefault") saveAsDefault();
+});
+$("#file").onchange = e => { openFile(e.target.files[0]); e.target.value = ""; };
+["dragenter","dragover"].forEach(x => document.addEventListener(x, e => { e.preventDefault(); $("#drop").classList.add("over"); }));
+["dragleave","drop"].forEach(x => document.addEventListener(x, e => { e.preventDefault(); if (x === "drop" || !e.relatedTarget) $("#drop").classList.remove("over"); }));
+document.addEventListener("drop", e => { const f = e.dataTransfer && e.dataTransfer.files[0]; if (f) openFile(f); });
+let tmr = null;
+$("#q").addEventListener("input", e => { clearTimeout(tmr); tmr = setTimeout(() => { query = e.target.value; applySearch(); renderTree(); if (selected) renderDetail(); }, 150); });
+$("#expAll").onclick = () => { nodes.forEach(n => { if (kids(n).length) expanded.add(n.id); }); if (!visibleSet) store.set("exp:" + fileName, [...expanded]); renderTree(); };
+$("#colAll").onclick = () => { expanded.clear(); if (!visibleSet) store.set("exp:" + fileName, []); renderTree(); };
+$("#btnHelp").onclick = () => { const d = $("#help"); if (d.showModal) d.showModal(); else d.setAttribute("open",""); };
+$("#helpClose").onclick = () => { const d = $("#help"); if (d.close) d.close(); else d.removeAttribute("open"); };
+Boite.init();
+/* Application de bureau : fichier ouvert par double-clic ou par le menu Fichier de l'application. */
+if (window.toolboxBureau){
+  const ouvrirBureau = f => openFile(new File([f.data], f.nom));
+  toolboxBureau.surFichier(ouvrirBureau);
+  toolboxBureau.prendreFichier().then(f => f ? ouvrirBureau(f) : loadDefault());
+} else loadDefault();
+})();
+</script>
+</body>
+</html>

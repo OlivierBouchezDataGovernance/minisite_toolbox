@@ -1,0 +1,85 @@
+{
+  "name": "toolbox-donnees",
+  "productName": "Toolbox données",
+  "version": "1.0.0",
+  "description": "Visionneuse d'ontologie (TTL) et visionneuse de catalogue OpenMetadata (CSV), hors ligne.",
+  "author": "olivier-bouchez.com",
+  "license": "UNLICENSED",
+  "private": true,
+  "main": "bureau/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis portable",
+    "dist:dossier": "electron-builder --win --dir"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.olivier-bouchez.toolbox-donnees",
+    "productName": "Toolbox données",
+    "copyright": "olivier-bouchez.com",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "index.html",
+      "config.js",
+      "manifest.webmanifest",
+      "sw.js",
+      "assets/**",
+      "outils/**",
+      "catalogues/**",
+      "images/**",
+      "bureau/main.js",
+      "bureau/preload.js",
+      "bureau/icone.png",
+      "package.json"
+    ],
+    "fileAssociations": [
+      {
+        "ext": [
+          "ttl",
+          "nt",
+          "trig",
+          "n3"
+        ],
+        "name": "Ontologie RDF",
+        "description": "Ontologie RDF (Turtle)",
+        "role": "Viewer",
+        "icon": "bureau/icone.ico"
+      },
+      {
+        "ext": "csv",
+        "name": "Catalogue CSV",
+        "description": "Catalogue ou glossaire CSV",
+        "role": "Viewer",
+        "icon": "bureau/icone.ico"
+      }
+    ],
+    "win": {
+      "icon": "bureau/icone.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": true,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Toolbox données",
+      "artifactName": "Toolbox-donnees-Setup-${version}.${ext}",
+      "installerIcon": "bureau/icone.ico",
+      "uninstallerIcon": "bureau/icone.ico"
+    },
+    "portable": {
+      "artifactName": "Toolbox-donnees-portable-${version}.${ext}"
+    },
+    "executableName": "Toolbox-donnees"
+  }
+}

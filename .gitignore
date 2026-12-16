@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+.dev.vars
+.env*
+.claude/
+# Local hand-over note (paths of the workstation), not part of the project
+BRIEFING-SITE-WEB.md

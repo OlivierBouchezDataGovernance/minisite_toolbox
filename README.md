@@ -2,7 +2,8 @@
 
 Two offline viewers for data governance, in plain HTML and JavaScript (no build, no server, nothing sent over the network):
 
-- **Ontology viewer**: RDF/Turtle files (OWL, RDFS, SKOS) as a tree and a graph.
+- **Ontology viewer**: RDF/Turtle files (OWL, RDFS, SKOS) as a tree and a graph,
+  with a search for the shortest path between two objects.
 - **Catalogue viewer**: OpenMetadata glossary or catalogue CSV exports as a tree, with translation coverage.
 
 Interface in French, Dutch, English and German. Online: https://olivier-bouchez.com/outils/toolbox/

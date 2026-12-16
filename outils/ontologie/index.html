@@ -74,6 +74,32 @@ main{display:grid;grid-template-columns:380px 1fr 400px;flex:1;min-height:0}
 .vide{color:var(--sec);padding:20px 8px}
 .pred{color:var(--sec);font-size:11px}
 footer{display:none}
+#chemin{flex:none;max-height:45vh;overflow:auto;background:#fffdf6;border-bottom:1px solid var(--bord);padding:8px 12px}
+#chemin[hidden],.ch-liste[hidden]{display:none}
+#chemin:has(.ch-liste:not([hidden])){overflow:visible}
+.ch-form{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.ch-form b{color:var(--bleu2)}
+.ch-champ{position:relative;display:flex;align-items:center;gap:6px;flex:1 1 230px;max-width:420px}
+.ch-champ input{flex:1;min-width:0;font:inherit;padding:5px 8px;border:1px solid var(--bord);border-radius:4px;background:#fff;color:var(--txt)}
+#chemin button{font:inherit;border:1px solid var(--bord);background:#fff;color:var(--txt);border-radius:4px;padding:4px 10px;cursor:pointer}
+#chemin button:hover{background:var(--gris)}
+#chemin button:focus-visible,.ch-champ input:focus-visible,#btnChemin:focus-visible{outline:2px solid var(--or);outline-offset:1px}
+#chemin #chLancer{background:var(--bleu2);color:#fff;border-color:var(--bleu2)}
+.ch-liste{position:absolute;top:100%;left:0;right:0;margin-top:2px;max-height:45vh;overflow:auto;background:#fff;border:1px solid var(--bord);border-radius:4px;box-shadow:0 6px 18px rgba(0,0,0,.18);z-index:25}
+.ch-liste [role=option]{padding:6px 9px;border-bottom:1px solid #eef1f4;cursor:pointer;overflow-wrap:anywhere}
+.ch-liste [role=option]:hover,.ch-liste [aria-selected=true]{background:#dbe8f7}
+.ch-liste small{color:var(--sec)}
+.ch-msg{margin:8px 0 0}
+#chemin .ch-choix button{padding:1px 8px;margin-right:3px}
+#chemin .ch-choix button[aria-pressed=true]{background:var(--or);border-color:var(--or);color:#0d1b33;font-weight:600}
+.ch-faible{margin:6px 0 0;color:#8a5a00}
+.b-faible{background:#fff1cc;color:#8a5a00;border:1px dashed #b8860b;margin:0 0 0 6px}
+.chaine{list-style:none;margin:8px 0 2px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 0}
+.chaine li{display:flex;align-items:center}
+.ch-lien{display:flex;flex-direction:column;align-items:center;padding:0 10px;color:#6b4e00;font-size:12px}
+#chemin .ch-noeud{display:flex;align-items:center;gap:6px;text-align:left;border-color:#b8860b}
+.ch-noeud small{color:var(--sec);font-size:10.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #chargement[hidden]{display:none}
 @media (max-width:1200px){main{grid-template-columns:320px 1fr 330px}}
 /* écrans étroits : arbre, fiche et graphe l'un sous l'autre */
@@ -88,6 +114,15 @@ footer{display:none}
   #droite{order:2;border-left:0;border-bottom:1px solid var(--bord);overflow:visible}
   #centre{order:3;height:70vh;flex:none}
   #aide{display:none}
+  #chemin{max-height:none;overflow:visible}
+  .ch-form b{flex:1 1 100%}
+  .ch-champ{flex:1 1 100%;max-width:none}
+  .ch-champ label{width:34px}
+  #chemin button{min-height:36px}
+  .chaine,.chaine li{flex-direction:column;align-items:flex-start}
+  .chaine{gap:0}
+  .ch-lien{padding:5px 0 5px 18px;align-items:flex-start}
+  .b-faible{margin:4px 0 0}
 }
 </style>
 </head>
@@ -113,12 +148,24 @@ footer{display:none}
   <select id="langue" title="Langue / Taal / Sprache / Language">
     <option value="fr">FR</option><option value="nl">NL</option><option value="de">DE</option><option value="en">EN</option>
   </select>
+  <button id="btnChemin" type="button" aria-expanded="false" aria-controls="chemin" data-t="chBouton">Chemin…</button>
   <div class="recherche">
     <input id="q" type="search" placeholder="Rechercher…" autocomplete="off">
     <div id="resultats"></div>
   </div>
 </header>
 <div id="stats"></div>
+<section id="chemin" aria-labelledby="chTitre" hidden>
+  <div class="ch-form">
+    <b id="chTitre" data-t="chTitre">Chemin entre deux objets</b>
+    <div class="ch-champ"><label for="chDe" data-t="chDe">De</label><input id="chDe" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="chDeListe" autocomplete="off" spellcheck="false"><div id="chDeListe" class="ch-liste" role="listbox" hidden></div></div>
+    <button type="button" id="chInverser">⇄</button>
+    <div class="ch-champ"><label for="chVers" data-t="chVers">À</label><input id="chVers" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="chVersListe" autocomplete="off" spellcheck="false"><div id="chVersListe" class="ch-liste" role="listbox" hidden></div></div>
+    <button type="button" id="chLancer" data-t="chLancer">Chercher</button>
+    <button type="button" id="chFermer">✕</button>
+  </div>
+  <div id="chResultat" aria-live="polite"></div>
+</section>
 <main>
   <section id="gauche">
     <div class="onglets">
@@ -260,6 +307,35 @@ const T = {
  aPropos:{fr:"À propos",nl:"Over",de:"Über",en:"About"},
  aProposTexte:{fr:"Visionneuse d'ontologies RDF (Turtle, N-Triples, TriG) : OWL, RDFS et SKOS. Tout se passe dans votre navigateur : aucun fichier n'est envoyé sur Internet. Le dernier fichier ouvert est mémorisé sur cet appareil seulement (menu : Oublier). Fonctionne hors ligne une fois installée. Outil libre, fourni tel quel, sans support. Lecteur Turtle : N3.js (licence MIT).",nl:"Viewer voor RDF-ontologieën (Turtle, N-Triples, TriG): OWL, RDFS en SKOS. Alles gebeurt in uw browser: er wordt geen enkel bestand naar het internet verstuurd. Het laatst geopende bestand wordt enkel op dit toestel bewaard (menu: Vergeten). Werkt offline na installatie. Vrij hulpmiddel, geleverd zoals het is, zonder ondersteuning. Turtle-lezer: N3.js (MIT-licentie).",de:"Viewer für RDF-Ontologien (Turtle, N-Triples, TriG): OWL, RDFS und SKOS. Alles geschieht in Ihrem Browser: keine Datei wird ins Internet gesendet. Die zuletzt geöffnete Datei wird nur auf diesem Gerät gespeichert (Menü: Vergessen). Funktioniert nach der Installation offline. Freies Werkzeug, ohne Gewähr und ohne Support. Turtle-Leser: N3.js (MIT-Lizenz).",en:"Viewer for RDF ontologies (Turtle, N-Triples, TriG): OWL, RDFS and SKOS. Everything happens in your browser: no file is sent to the Internet. The last file opened is stored on this device only (menu: Forget). Works offline once installed. Free tool, provided as is, without support. Turtle reader: N3.js (MIT licence)."},
  accueil:{fr:"Ouvrez un fichier TTL (bouton ou glisser-déposer), ou chargez l'exemple depuis le menu. Les domaines se définissent dans un fichier CSV (menu).",nl:"Open een TTL-bestand (knop of slepen), of laad het voorbeeld via het menu. Domeinen worden in een CSV-bestand gedefinieerd (menu).",de:"Öffnen Sie eine TTL-Datei (Schaltfläche oder Drag-and-drop) oder laden Sie das Beispiel über das Menü. Domänen werden in einer CSV-Datei definiert (Menü).",en:"Open a TTL file (button or drag and drop), or load the example from the menu. Domains are defined in a CSV file (menu)."},
+ chBouton:{fr:"Chemin…",nl:"Pad…",de:"Pfad…",en:"Path…"},
+ chTitre:{fr:"Chemin entre deux objets",nl:"Pad tussen twee objecten",de:"Pfad zwischen zwei Objekten",en:"Path between two objects"},
+ chDe:{fr:"De",nl:"Van",de:"Von",en:"From"},
+ chVers:{fr:"À",nl:"Naar",de:"Nach",en:"To"},
+ chLancer:{fr:"Chercher",nl:"Zoeken",de:"Suchen",en:"Search"},
+ chInverser:{fr:"Inverser les deux objets",nl:"De twee objecten omwisselen",de:"Die beiden Objekte tauschen",en:"Swap the two objects"},
+ chFermer:{fr:"Fermer",nl:"Sluiten",de:"Schließen",en:"Close"},
+ chPlaceholder:{fr:"Libellé, code ou nom…",nl:"Label, code of naam…",de:"Bezeichnung, Code oder Name…",en:"Label, code or name…"},
+ chDepuis:{fr:"Chemin depuis ici",nl:"Pad vanaf hier",de:"Pfad von hier",en:"Path from here"},
+ chJusqua:{fr:"Chemin jusqu'ici",nl:"Pad naar hier",de:"Pfad bis hier",en:"Path to here"},
+ chDeux:{fr:"Choisissez un objet de départ et un objet d'arrivée.",nl:"Kies een begin- en een eindobject.",de:"Wählen Sie ein Start- und ein Zielobjekt.",en:"Choose a start object and an end object."},
+ chIntrouvable:{fr:"Objet introuvable : « {x} ».",nl:"Object niet gevonden: “{x}”.",de:"Objekt nicht gefunden: „{x}“.",en:"Object not found: “{x}”."},
+ chPrecisez:{fr:"Plusieurs objets correspondent à « {x} » : choisissez dans la liste.",nl:"Meerdere objecten komen overeen met “{x}”: kies in de lijst.",de:"Mehrere Objekte passen zu „{x}“: Wählen Sie in der Liste.",en:"Several objects match “{x}”: choose one in the list."},
+ chMeme:{fr:"Les deux objets sont identiques : choisissez deux objets différents.",nl:"De twee objecten zijn dezelfde: kies twee verschillende objecten.",de:"Beide Objekte sind gleich: Wählen Sie zwei verschiedene Objekte.",en:"Both objects are the same: choose two different objects."},
+ chCherche:{fr:"Recherche du chemin…",nl:"Pad wordt gezocht…",de:"Pfad wird gesucht…",en:"Searching for the path…"},
+ chAucun:{fr:"Aucun chemin entre « {a} » et « {b} » dans ce fichier.",nl:"Geen pad tussen “{a}” en “{b}” in dit bestand.",de:"Kein Pfad zwischen „{a}“ und „{b}“ in dieser Datei.",en:"No path between “{a}” and “{b}” in this file."},
+ chEtape:{fr:"Lien direct",nl:"Directe link",de:"Direkte Verbindung",en:"Direct link"},
+ chEtapes:{fr:"{n} liens",nl:"{n} links",de:"{n} Verbindungen",en:"{n} links"},
+ chPlusieurs:{fr:"· {n} chemins de même longueur :",nl:"· {n} paden van dezelfde lengte:",de:"· {n} gleich lange Pfade:",en:"· {n} paths of the same length:"},
+ chPlusieursMax:{fr:"· plusieurs chemins de même longueur, les {n} premiers :",nl:"· meerdere paden van dezelfde lengte, de eerste {n}:",de:"· mehrere gleich lange Pfade, die ersten {n}:",en:"· several paths of the same length, first {n}:"},
+ chAutres:{fr:"Chemins trouvés",nl:"Gevonden paden",de:"Gefundene Pfade",en:"Paths found"},
+ chGraphe:{fr:"Voir dans le graphe",nl:"Tonen in de graaf",de:"Im Graphen zeigen",en:"Show in graph"},
+ chInverse:{fr:"sens inverse",nl:"omgekeerde richting",de:"Gegenrichtung",en:"reverse direction"},
+ chFaible:{fr:"Lien faible : ces objets ne sont reliés que par un regroupement commun, pas par une relation directe de sens.",nl:"Zwakke link: deze objecten zijn enkel verbonden door een gemeenschappelijke groepering, niet door een inhoudelijke relatie.",de:"Schwache Verbindung: Diese Objekte sind nur über eine gemeinsame Gruppierung verbunden, nicht über eine inhaltliche Beziehung.",en:"Weak link: these objects are connected only through a shared grouping, not through a meaningful relation."},
+ chF_domaine:{fr:"lien faible : même domaine",nl:"zwakke link: zelfde domein",de:"schwach: gleiche Domäne",en:"weak link: same domain"},
+ chF_liste:{fr:"lien faible : même liste",nl:"zwakke link: zelfde lijst",de:"schwach: gleiche Liste",en:"weak link: same list"},
+ chF_type:{fr:"lien faible : même type",nl:"zwakke link: zelfde type",de:"schwach: gleicher Typ",en:"weak link: same type"},
+ chF_externe:{fr:"lien faible : même référence externe",nl:"zwakke link: zelfde externe verwijzing",de:"schwach: gleiche externe Referenz",en:"weak link: same external reference"},
+ dansDomaine:{fr:"dans le domaine",nl:"in het domein",de:"in der Domäne",en:"in domain"},
  suite:{fr:"suite",nl:"vervolg",de:"weiter",en:"more"}
 };
 let L = (() => { try { const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); if (["fr","nl","de","en"].includes(q)) return q; } catch (e) {} return localStorage.getItem("visionneuseTTL.langue") || "fr"; })();
@@ -282,7 +358,7 @@ const LANGS = ["fr", "nl", "de", "en"];
 /* ====================================================================== */
 let M = null; // {out, inc, lit, types, ...}
 function vider() {
-  M = { out: new Map(), inc: new Map(), lit: new Map(), types: new Map(), n: 0,
+  M = { anonymes: new Set(), voisins: null, out: new Map(), inc: new Map(), lit: new Map(), types: new Map(), n: 0,
         classes: new Set(), dataProps: new Set(), objProps: new Set(), schemes: new Set(), concepts: new Set(),
         sub: new Map(), sup: new Map(), attrsOf: new Map(), schemeConcepts: new Map(), narrower: new Map(), broader: new Map(),
         lblCache: new Map(), index: null };
@@ -293,7 +369,7 @@ function charger(texte, nom) {
   afficherChargement(true);
   setTimeout(() => {
     try {
-      vider();
+      vider(); chemin.remettre();
       const parser = new N3.Parser({ format: "text/turtle" });
       const quads = parser.parse(texte, null, (pfx, iri) => { if (pfx && iri) prefixes[pfx] = iri.value || String(iri); });
       for (const q of quads) ajouterTriple(q);
@@ -312,6 +388,8 @@ function charger(texte, nom) {
 function ajouterTriple(q) {
   const s = q.subject.value, p = q.predicate.value, o = q.object;
   M.n++;
+  if (q.subject.termType === "BlankNode") M.anonymes.add(s);
+  if (o.termType === "BlankNode") M.anonymes.add(o.value);
   if (o.termType === "Literal") {
     push(M.lit, s, { p, v: o.value, l: (o.language || "").toLowerCase(), dt: o.datatype ? o.datatype.value : "" });
   } else {
@@ -392,7 +470,7 @@ const CLE_TYPE = { domaine: "tDomaine", classe: "tEntite", attribut: "tAttribut"
 /* ====================================================================== */
 /*  Domaines (déclarés dans le TTL ou dans un CSV chargé)                    */
 /* ====================================================================== */
-let DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), classes: new Set(), source: "" }; // classes : classes qui représentent un domaine
+let DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), classes: new Set(), racines: new Set(), alias: new Map(), iris: new Map(), source: "" }; // classes : classes qui représentent un domaine
 let domainesDef = [];
 let domainesSource = "";
 
@@ -400,16 +478,18 @@ function correspond(cle, s) {
   if (cle.endsWith("*")) return s.startsWith(cle.slice(0, -1));
   return cle === s || cle === localName(s) || cle === notation(s) || cle === court(s);
 }
+const unefois = f => { const m = new Map(); return x => { let r = m.get(x); if (r === undefined) m.set(x, r = f(x)); return r; }; }; // garde la réponse pour chaque valeur
+const predDom = unefois(p => /[#\/](inDomain|domaine|dataDomain|domaineDonnees|dataDomein)$/i.test(p));
 /* un identifiant de domaine du CSV désigne-t-il ce domaine du TTL (IRI ou valeur) ? */
 function memeDomaine(id, v) { return id === v || id === localName(v) || id === notation(v) || id === court(v); }
 function appliquerDomaines() {
-  DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), classes: new Set(), source: domainesSource };
+  DOM = { liste: [], parId: new Map(), classeDom: new Map(), entites: new Map(), classes: new Set(), racines: new Set(), alias: new Map(), iris: new Map(), source: domainesSource };
+  M.voisins = null;
   // 1. domaines déclarés dans le TTL, reconnus par leur nom local quel que soit le préfixe :
   //    - propriété « inDomain », « domaine », « dataDomain »… d'une classe vers son domaine ;
   //    - rdfs:subClassOf vers une classe de domaine. Une classe de domaine est la cible d'une telle propriété,
   //      une instance ou sous-classe de « Domain » / « Domaine » / « Domein », ou une classe qui porte l'identifiant d'un domaine du CSV.
-  const predDom = p => /[#\/](inDomain|domaine|dataDomain|domaineDonnees|dataDomein)$/i.test(p);
-  const racineDom = o => !isBuiltin(o) && /^((data|business)_?domain|domain|domaine(_?de)?(_?donnees)?|(data)?domein|(daten)?dom(ä|ae)ne)$/i.test(localName(o));
+  const racineDom = unefois(o => !isBuiltin(o) && /^((data|business)_?domain|domain|domaine(_?de)?(_?donnees)?|(data)?domein|(daten)?dom(ä|ae)ne)$/i.test(localName(o)));
   const ttlDom = new Map(), classesDom = new Set(), racinesDom = new Set();
   for (const c of M.classes) {
     for (const x of M.lit.get(c) || []) if (predDom(x.p)) ttlDom.set(c, x.v);
@@ -420,7 +500,7 @@ function appliquerDomaines() {
   for (const c of racinesDom) classesDom.delete(c);
   for (const c of M.classes) if (!ttlDom.has(c) && !classesDom.has(c) && !racinesDom.has(c)) { const d = (M.sup.get(c) || []).find(x => classesDom.has(x)); if (d) ttlDom.set(c, d); }
   for (const c of [...classesDom, ...racinesDom]) ttlDom.delete(c);
-  DOM.classes = new Set([...classesDom, ...racinesDom]);
+  DOM.classes = new Set([...classesDom, ...racinesDom]); DOM.racines = racinesDom;
   // Le TTL fait foi : ses libellés et définitions remplacent ceux du CSV, qui ne sert que pour ce que le TTL ne dit pas.
   const defs = domainesDef.map(d => Object.assign({}, d));
   const idDe = new Map(); // domaine du TTL -> identifiant retenu (celui du CSV s'il existe)
@@ -432,6 +512,7 @@ function appliquerDomaines() {
     if (Object.keys(libelles).length) d.libelles = libelles;
     if (Object.keys(definitions).length) d.definitions = definitions;
     idDe.set(v, d.id);
+    if (M.out.has(v) || M.inc.has(v)) { DOM.alias.set(v, "domaine:" + d.id); push(DOM.iris, "domaine:" + d.id, v); }
   }
   for (const d of defs) {
     const id = "domaine:" + d.id;
@@ -670,6 +751,7 @@ function rendreDetail(id) {
     const o = DOM.parId.get(id);
     h += '<div><span class="badge" style="background:' + COULEURS.domaine + ';color:#fff">' + t("tDomaine") + "</span></div>";
     h += "<h2>" + esc(lib(id).txt) + "</h2>";
+    if (chemin.valable(id)) h += '<div class="actions">' + '<button data-act="cheminDe">' + t("chDepuis") + '</button><button data-act="cheminVers">' + t("chJusqua") + "</button>" + "</div>";
     h += "<h3>" + t("terminologie") + "</h3><table><tr><th></th><th>" + t("libelle") + "</th><th>" + t("definition") + "</th></tr>";
     for (const l of LANGS) h += "<tr><th>" + l.toUpperCase() + "</th><td>" + esc(o.libelles[l] || "") + "</td><td>" + esc((o.definitions || {})[l] || "") + "</td></tr>";
     h += "</table>";
@@ -686,7 +768,7 @@ function rendreDetail(id) {
     h += "</div><h2" + (lib(id).repli ? ' class="repli"' : "") + ">" + esc(lib(id).txt) + "</h2>";
     h += '<div class="iri">' + esc(id) + "</div>";
     if (types.length) h += '<div class="pred">' + t("type") + " : " + esc(types.join(", ")) + "</div>";
-    h += '<div class="actions"><button data-act="centrer">' + t("centrer") + '</button><button data-act="ajouter">' + t("ajouter") + '</button><button data-act="arbre">' + t("montrerArbre") + "</button></div>";
+    h += '<div class="actions"><button data-act="centrer">' + t("centrer") + '</button><button data-act="ajouter">' + t("ajouter") + '</button><button data-act="arbre">' + t("montrerArbre") + "</button>" + (chemin.valable(id) ? '<button data-act="cheminDe">' + t("chDepuis") + '</button><button data-act="cheminVers">' + t("chJusqua") + "</button>" : "") + "</div>";
     // terminologie
     const lbs = litteraux(id, LABEL_PREDS.concat([SKOS + "altLabel"])), dfs = litteraux(id, DEF_PREDS);
     if (lbs.length || dfs.length) {
@@ -728,6 +810,7 @@ function rendreDetail(id) {
     if (a === "centrer") { graphe.vider(); graphe.centrerSur(id); }
     if (a === "ajouter") graphe.centrerSur(id, true);
     if (a === "arbre") montrerDansArbre(id);
+    if (a === "cheminDe" || a === "cheminVers") { const depart = a === "cheminDe"; chemin.fixer(depart ? "de" : "vers", id); chemin.ouvrir(); chemin.el(depart ? "chVers" : "chDe").focus(); }
   };
   d.scrollTop = 0;
 }
@@ -748,7 +831,7 @@ function groupesRel(items) {
 const MAX_VOISINS = 25;
 const graphe = {
   noeuds: new Map(), aretes: new Map(), selection: null, survol: null,
-  zoom: 1, ox: 0, oy: 0, alpha: 0, anim: null, filtres: new Map(), typesRdf: false, plus: new Map(),
+  zoom: 1, ox: 0, oy: 0, alpha: 0, anim: null, filtres: new Map(), typesRdf: false, plus: new Map(), chemin: null,
   cv: null, ctx: null,
   init() {
     this.cv = document.getElementById("canvas"); this.ctx = this.cv.getContext("2d");
@@ -772,7 +855,7 @@ const graphe = {
   },
   touche(p) { let best = null, bd = 1e9; for (const n of this.noeuds.values()) { const d = Math.hypot(n.x - p.x, n.y - p.y); if (d < this.rayon(n) + 4 / this.zoom && d < bd) { best = n; bd = d; } } return best; },
   rayon(n) { const c = n.cat; return c === "domaine" ? 16 : c === "classe" ? 11 : c === "liste" ? 10 : c === "plus" ? 9 : 7; },
-  vider() { this.noeuds.clear(); this.aretes.clear(); this.plus.clear(); this.selection = null; this.zoom = 1; this.ox = this.w / 2; this.oy = this.h / 2; this.dessiner(); },
+  vider() { this.chemin = null; this.noeuds.clear(); this.aretes.clear(); this.plus.clear(); this.selection = null; this.zoom = 1; this.ox = this.w / 2; this.oy = this.h / 2; this.dessiner(); },
   ajouterNoeud(id, x, y) {
     let n = this.noeuds.get(id);
     if (!n) { n = { id, cat: categorie(id), x: x + (Math.random() - .5) * 60, y: y + (Math.random() - .5) * 60, vx: 0, vy: 0 }; this.noeuds.set(id, n); }
@@ -825,6 +908,25 @@ const graphe = {
     this.ajouterVoisins(id);
     this.selection = id; this.reveiller();
   },
+  /* affiche un chemin seul, en lignes qui serpentent, et le met en évidence */
+  montrerChemin(ch) {
+    this.vider();
+    const n = ch.length, large = 190, haut = 125, parLigne = Math.max(2, Math.min(n, Math.floor(this.w / 170)));
+    const noeuds = new Set(), aretes = new Set();
+    ch.forEach((x, i) => {
+      const lg = Math.floor(i / parLigne), col = i % parLigne, nd = this.ajouterNoeud(x.n, 0, 0);
+      nd.x = (lg % 2 ? parLigne - 1 - col : col) * large; nd.y = lg * haut + (col % 2) * 40; nd.fixe = true; nd.haut = col === parLigne - 1 && i < n - 1; noeuds.add(x.n); // haut : libellé au-dessus, la flèche part vers le bas
+      if (!i) return;
+      const a = ch[i - 1].n, pas = x.liens[0], d = decrireLien(pas), p = (pas.find(y => y.p !== SUBCLASS) || pas[0]).p, [s, o] = d.sens < 0 ? [x.n, a] : [a, x.n];
+      this.ajouterArete(s, o, p); const k = s + "|" + p + "|" + o; aretes.add(k);
+      Object.assign(this.aretes.get(k), { pas, mixte: !d.sens, faible: !!x.faible || !!(ch[i + 1] && ch[i + 1].faible) });
+    });
+    this.chemin = { noeuds, aretes };
+    const ns = [...this.noeuds.values()], xs = ns.map(q => q.x), ys = ns.map(q => q.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), hautUtile = Math.max(80, this.h - 150);
+    this.zoom = Math.max(.35, Math.min(1.25, (this.w - Math.max(150, Math.min(240, this.w * .38))) / Math.max(1, x1 - x0), hautUtile / Math.max(1, y1 - y0 + 40)));
+    this.ox = this.w / 2 - (x0 + x1) / 2 * this.zoom; this.oy = 60 + hautUtile / 2 - (y0 + y1) / 2 * this.zoom;
+    this.alpha = 0; this.dessiner(); majFiltres();
+  },
   etendre() {
     const avant = this.noeuds.size, sel = this.selection;
     if (sel) {
@@ -873,29 +975,34 @@ const graphe = {
     for (const e of this.aretes.values()) {
       const a = this.noeuds.get(e.s), b = this.noeuds.get(e.o); if (!a || !b) continue;
       const fort = e.s === sel || e.o === sel || e.s === sv || e.o === sv;
-      c.strokeStyle = fort ? "#33475b" : "#b8c2cc"; c.lineWidth = (fort ? 1.6 : 1) / this.zoom;
-      if (e.p === "domaine") c.setLineDash([5 / this.zoom, 4 / this.zoom]); else c.setLineDash([]);
+      const surChemin = !!this.chemin && this.chemin.aretes.has(e.s + "|" + e.p + "|" + e.o);
+      c.strokeStyle = surChemin ? "#b8860b" : fort ? "#33475b" : "#b8c2cc"; c.lineWidth = (surChemin ? 4 : fort ? 1.6 : 1) / this.zoom;
+      if (surChemin ? e.faible : e.p === "domaine") c.setLineDash([5 / this.zoom, 4 / this.zoom]); else c.setLineDash([]);
       c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
       // flèche
       const dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, r = this.rayon(b) + 2;
-      const px = b.x - dx / d * r, py = b.y - dy / d * r, s = 6 / this.zoom;
-      c.fillStyle = c.strokeStyle; c.beginPath(); c.moveTo(px, py); c.lineTo(px - dx / d * s - dy / d * s * .5, py - dy / d * s + dx / d * s * .5); c.lineTo(px - dx / d * s + dy / d * s * .5, py - dy / d * s - dx / d * s * .5); c.fill();
-      if ((e.s === sv || e.o === sv) || this.zoom > 1.6) { c.fillStyle = "#5b6776"; c.font = (10 / this.zoom) + "px Helvetica,Arial"; c.textAlign = "center"; c.fillText(e.p === "domaine" ? t("domaine").toLowerCase() : localName(e.p), (a.x + b.x) / 2, (a.y + b.y) / 2 - 3 / this.zoom); }
+      const px = b.x - dx / d * r, py = b.y - dy / d * r, s = (surChemin ? 13 : 6) / this.zoom;
+      c.setLineDash([]);
+      if (!(surChemin && e.mixte)) { c.fillStyle = c.strokeStyle; c.beginPath(); c.moveTo(px, py); c.lineTo(px - dx / d * s - dy / d * s * .5, py - dy / d * s + dx / d * s * .5); c.lineTo(px - dx / d * s + dy / d * s * .5, py - dy / d * s - dx / d * s * .5); c.fill(); }
+      if (surChemin) {
+        const tx = decrireLien(e.pas).txt, mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2 - 9 / this.zoom;
+        c.font = "600 " + 11 / Math.max(this.zoom, .6) + "px Helvetica,Arial"; c.textAlign = "center"; c.lineWidth = 4 / this.zoom; c.strokeStyle = "rgba(255,255,255,.95)"; c.strokeText(tx, mx, my); c.fillStyle = "#6b4e00"; c.fillText(tx, mx, my);
+      } else if ((e.s === sv || e.o === sv) || this.zoom > 1.6) { c.fillStyle = "#5b6776"; c.font = (10 / this.zoom) + "px Helvetica,Arial"; c.textAlign = "center"; c.fillText(e.p === "domaine" ? t("domaine").toLowerCase() : localName(e.p), (a.x + b.x) / 2, (a.y + b.y) / 2 - 3 / this.zoom); }
     }
     c.setLineDash([]);
     // nœuds
     for (const n of this.noeuds.values()) {
-      const r = this.rayon(n), estSel = n.id === sel;
+      const r = this.rayon(n), estSel = n.id === sel, surChemin = !!this.chemin && this.chemin.noeuds.has(n.id);
       c.beginPath(); c.arc(n.x, n.y, r, 0, Math.PI * 2);
-      c.fillStyle = COULEURS[n.cat] || "#999"; c.globalAlpha = (sel && !voisinsSel.has(n.id) && !estSel && voisinsSel.size) ? 0.55 : 1; c.fill();
-      c.lineWidth = (estSel ? 3 : 1.2) / this.zoom; c.strokeStyle = estSel ? "#c2410c" : "#fff"; c.stroke();
+      c.fillStyle = COULEURS[n.cat] || "#999"; c.globalAlpha = (sel && !surChemin && !voisinsSel.has(n.id) && !estSel && voisinsSel.size) ? 0.55 : 1; c.fill();
+      c.lineWidth = (estSel || surChemin ? 3 : 1.2) / this.zoom; c.strokeStyle = estSel ? "#c2410c" : surChemin ? "#b8860b" : "#fff"; c.stroke();
       let txt = n.id.startsWith("plus:") ? "+" + n.nb + " " + localName(n.p) : lib(n.id).txt;
       if (txt.length > 38) txt = txt.slice(0, 36) + "…";
       const no = (!n.id.startsWith("plus:") && !n.id.startsWith("domaine:")) ? notation(n.id) : "";
       c.font = (n.cat === "domaine" ? "bold " : "") + (11 / Math.max(this.zoom, .6)) + "px Helvetica,Arial"; c.textAlign = "center";
-      c.lineWidth = 3 / this.zoom; c.strokeStyle = "rgba(255,255,255,.9)"; c.strokeText(txt, n.x, n.y + r + 12 / Math.max(this.zoom, .6));
-      c.fillStyle = "#1d2733"; c.fillText(txt, n.x, n.y + r + 12 / Math.max(this.zoom, .6));
-      if (no && (estSel || n.id === sv || this.zoom > 1.2) && no !== txt) { c.fillStyle = "#5b6776"; c.font = (9 / Math.max(this.zoom, .6)) + "px Consolas,monospace"; c.fillText(no, n.x, n.y + r + 23 / Math.max(this.zoom, .6)); }
+      c.lineWidth = 3 / this.zoom; c.strokeStyle = "rgba(255,255,255,.9)"; const ty = n.haut ? n.y - r - 6 / Math.max(this.zoom, .6) : n.y + r + 12 / Math.max(this.zoom, .6); c.strokeText(txt, n.x, ty);
+      c.fillStyle = "#1d2733"; c.fillText(txt, n.x, ty);
+      if (no && !n.haut && (estSel || n.id === sv || this.zoom > 1.2) && no !== txt) { c.fillStyle = "#5b6776"; c.font = (9 / Math.max(this.zoom, .6)) + "px Consolas,monospace"; c.fillText(no, n.x, n.y + r + 23 / Math.max(this.zoom, .6)); }
       c.globalAlpha = 1;
     }
   },
@@ -938,8 +1045,9 @@ function rendreLegende() {
 function norm(s) { return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
 function construireIndex() {
   const idx = [];
-  const ids = new Set([...M.classes, ...M.dataProps, ...M.objProps, ...M.schemes, ...M.concepts, ...M.lit.keys()]);
+  const ids = new Set([...M.classes, ...M.dataProps, ...M.objProps, ...M.schemes, ...M.concepts, ...M.lit.keys(), ...M.out.keys()]);
   for (const id of ids) {
+    if (M.anonymes.has(id)) continue;
     const parts = [localName(id)];
     for (const x of M.lit.get(id) || []) if (LABEL_PREDS.includes(x.p) || x.p === SKOS + "altLabel" || x.p === SKOS + "notation") parts.push(x.v);
     idx.push([id, norm(parts.join(" | "))]);
@@ -947,15 +1055,15 @@ function construireIndex() {
   for (const d of DOM.liste) idx.push([d.id, norm(Object.values(d.libelles).join(" | "))]);
   M.index = idx;
 }
+const ORDRE = { domaine: 0, classe: 1, attribut: 2, relation: 3, liste: 4, valeur: 5, autre: 6 };
 function rechercher(q) {
   const r = document.getElementById("resultats");
   q = norm(q.trim());
   if (q.length < 2) { r.style.display = "none"; return; }
   if (!M.index) construireIndex();
   const mots = q.split(/\s+/);
-  const ordre = { domaine: 0, classe: 1, attribut: 2, relation: 3, liste: 4, valeur: 5, autre: 6 };
   const res = M.index.filter(([, s]) => mots.every(m => s.includes(m))).map(([id]) => id)
-    .sort((a, b) => (ordre[categorie(a)] - ordre[categorie(b)]) || triLib(a, b)).slice(0, 200);
+    .sort((a, b) => (ORDRE[categorie(a)] - ORDRE[categorie(b)]) || triLib(a, b)).slice(0, 200);
   r.innerHTML = res.length ? res.map(id => {
     const c = categorie(id), d = domaineDe(id);
     let ctx = "";
@@ -966,6 +1074,254 @@ function rechercher(q) {
   r.style.display = "block";
   r.querySelectorAll("[data-id]").forEach(e => e.onclick = () => { r.style.display = "none"; choisir(e.dataset.id); montrerDansArbre(e.dataset.id); });
 }
+
+/* ====================================================================== */
+/*  Chemin entre deux objets                                                */
+/* ====================================================================== */
+/* Le plus court chemin dans les liens du fichier, suivis dans les deux sens.
+   - Les nœuds anonymes (restrictions OWL, listes) sont traversés sans compter comme étape.
+   - Les nœuds génériques (owl:Class, types XSD, l'ontologie elle-même…) ne sont jamais traversés.
+   - Passer d'un membre à l'autre d'un même domaine, d'une même liste SKOS ou d'un même type, ou par une adresse que le fichier
+     ne décrit pas, est un lien faible : accepté seulement s'il n'existe aucun chemin sans lien faible. */
+const MAX_CHEMINS = 5;
+const SANS_CHEMIN = new Set(["AllDisjointClasses", "AllDisjointProperties", "AllDifferent", "Axiom", "Annotation", "Ontology"].map(x => OWL + x).concat(RDF + "Statement"));
+const APPARTENANCE = new Set([INSCHEME, SKOS + "topConceptOf", TYPE]); // l'objet du lien est le conteneur
+const alias = id => DOM.alias.get(id) || id; // un domaine décrit dans le TTL et son nœud « domaine: » ne font qu'un
+function horsChemin(n) {
+  if (n.startsWith("domaine:")) return n === "domaine:_nc";
+  return isBuiltin(n) || n.startsWith(SKOS) || DOM.racines.has(n) || (M.types.get(n) || []).some(x => SANS_CHEMIN.has(x));
+}
+function decrit(n) { return n.startsWith("domaine:") || M.out.has(n) || M.lit.has(n) || M.classes.has(n) || M.concepts.has(n) || M.schemes.has(n); }
+/* liens directs d'un nœud (anonyme ou non) : [{p, n, sens, cs, cn}] ; cs / cn : la source / la cible est le conteneur d'une appartenance */
+function liensDirects(id) {
+  const r = [], dom = id.startsWith("domaine:");
+  const iris = dom ? DOM.iris.get(id) || [] : [id];
+  for (const iri of iris) for (const [map, sens] of [[M.out, 1], [M.inc, -1]]) for (const x of map.get(iri) || []) {
+    const n = alias(sens > 0 ? x.o : x.s);
+    if (n === id || horsChemin(n)) continue;
+    const s = sens > 0 ? id : n, o = sens > 0 ? n : id; // sujet et objet réels
+    const parObjet = APPARTENANCE.has(x.p) || (o.startsWith("domaine:") && (x.p === SUBCLASS || predDom(x.p))), parSujet = x.p === SKOS + "hasTopConcept";
+    const cont = parObjet ? o : parSujet ? s : null;
+    r.push({ p: x.p, n, sens, cs: cont === id, cn: cont === n });
+  }
+  // appartenance à un domaine défini hors du TTL (CSV) ou par une valeur
+  const deja = new Set(r.map(x => x.n));
+  if (dom) { for (const c of DOM.entites.get(id) || []) if (!deja.has(c)) r.push({ p: "domaine", n: c, sens: -1, cs: true, cn: false }); }
+  else { const d = M.classes.has(id) && DOM.classeDom.get(id); if (d && !deja.has(d) && !horsChemin(d) && (DOM.entites.get(d) || []).includes(id)) r.push({ p: "domaine", n: d, sens: 1, cs: false, cn: true }); }
+  return r;
+}
+/* voisins nommés : [{n, cs, cn, liens: [[{p, sens}…]…]}] ; les nœuds anonymes sont traversés */
+function voisinsChemin(id) {
+  if (!M.voisins) M.voisins = new Map();
+  if (M.voisins.has(id)) return M.voisins.get(id);
+  const r = new Map(), vus = new Set([id]);
+  let file = [{ n: id, pas: [] }];
+  while (file.length) {
+    const suite = [];
+    for (const e of file) for (const x of liensDirects(e.n)) {
+      if (x.n === id) continue;
+      const pas = [...e.pas, { p: x.p, sens: x.sens }];
+      if (M.anonymes.has(x.n)) { if (!vus.has(x.n)) { vus.add(x.n); suite.push({ n: x.n, pas }); } continue; }
+      if (pas.every(y => y.p === RDF + "first" || y.p === RDF + "rest")) continue; // deux membres d'une même liste RDF : pas un lien de sens
+      const simple = pas.length === 1, cs = simple && x.cs, cn = simple && x.cn, k = x.n + "|" + cs + cn;
+      if (!r.has(k)) r.set(k, { n: x.n, cs, cn, liens: [] });
+      const g = r.get(k); if (!g.liens.length || g.liens[0].length === pas.length) g.liens.push(pas);
+    }
+    file = suite;
+  }
+  const v = [...r.values()]; M.voisins.set(id, v); return v;
+}
+/* renvoie {chemins: [[{n, liens, faible}…]…], etapes, faibles, plus} ; chemins est vide s'il n'y en a pas */
+function chercherChemin(de, vers) {
+  de = alias(de); vers = alias(vers);
+  const rien = { chemins: [], etapes: 0, faibles: 0, plus: false };
+  if (horsChemin(de) || horsChemin(vers)) return rien;
+  // état = nœud + « atteint comme conteneur » ; files[faibles][étapes] = états à traiter
+  const cle = (n, c) => (c ? "1" : "0") + n, etats = new Map(), files = [[[]]];
+  const passePar = (e, n) => { for (; e; e = e.avant.length ? e.avant[0].e : null) if (e.n === n) return true; return false; };
+  const debut = { n: de, c: false, w: 0, d: 0, avant: [] }; etats.set(cle(de, false), debut); files[0][0].push(debut);
+  let but = null;
+  for (let w = 0; w < files.length && !but; w++) for (let d = 0; d < files[w].length && !but; d++) {
+    for (const e of files[w][d] || []) {
+      if (e.n === vers) { but = { w, d }; continue; }
+      if (but || etats.get(cle(e.n, e.c)) !== e) continue; // but trouvé, ou état remplacé par un meilleur
+      const externe = e !== debut && !decrit(e.n);
+      for (const v of voisinsChemin(e.n)) {
+        const faible = externe || (e.c && v.cs), w2 = w + (faible ? 1 : 0), d2 = d + 1, k = cle(v.n, v.cn), x = etats.get(k);
+        if (x && (x.w < w2 || (x.w === w2 && x.d < d2))) continue;
+        if (v.n === de || (etats.has(cle(v.n, !v.cn)) && passePar(e, v.n))) continue;
+        const lien = { e, liens: v.liens, faible: !faible ? "" : externe ? "externe" : e.n.startsWith("domaine:") ? "domaine" : M.schemes.has(e.n) ? "liste" : "type" };
+        if (x && x.w === w2 && x.d === d2) { x.avant.push(lien); continue; }
+        const y = { n: v.n, c: v.cn, w: w2, d: d2, avant: [lien] }; etats.set(k, y);
+        while (files.length <= w2) files.push([]);
+        (files[w2][d2] || (files[w2][d2] = [])).push(y);
+      }
+    }
+  }
+  if (!but) return rien;
+  const chemins = [], vus = new Set(); let essais = 0;
+  const remonter = (e, suite) => {
+    if (chemins.length > MAX_CHEMINS || essais++ > 2000) return;
+    if (!e.avant.length) {
+      const ch = [{ n: e.n }, ...suite], k = ch.map(x => x.n).join(" ");
+      if (!vus.has(k)) { vus.add(k); chemins.push(ch); }
+      return;
+    }
+    for (const a of e.avant) if (!suite.some(x => x.n === a.e.n)) remonter(a.e, [{ n: e.n, liens: a.liens, faible: a.faible }, ...suite]);
+  };
+  for (const c of [false, true]) { const e = etats.get(cle(vers, c)); if (e && e.w === but.w && e.d === but.d) remonter(e, []); }
+  return { chemins: chemins.slice(0, MAX_CHEMINS), etapes: but.d, faibles: but.w, plus: chemins.length > MAX_CHEMINS };
+}
+
+/* ---------- noms des liens ---------- */
+const NOMS_LIENS = { // FR, NL, DE, EN (ordre de LANGS) ; les autres liens portent leur libellé dans le fichier ou leur nom
+  subClassOf: ["sous-classe de", "subklasse van", "Unterklasse von", "subclass of"], subPropertyOf: ["sous-propriété de", "subeigenschap van", "Untereigenschaft von", "subproperty of"],
+  domain: ["s'applique à", "geldt voor", "gilt für", "applies to"], range: ["a pour valeur", "heeft als waarde", "hat als Wert", "has value type"], type: ["est un", "is een", "ist ein", "is a"],
+  broader: ["plus spécifique que", "specifieker dan", "spezifischer als", "narrower than"], narrower: ["plus général que", "algemener dan", "allgemeiner als", "broader than"], related: ["associé à", "verwant met", "verwandt mit", "related to"],
+  inScheme: ["dans la liste", "in de lijst", "in der Liste", "in list"], topConceptOf: ["premier niveau de", "topniveau van", "oberste Ebene von", "top level of"], hasTopConcept: ["a pour premier niveau", "heeft als topniveau", "hat als oberste Ebene", "has top level"],
+  equivalentClass: ["équivaut à", "gelijk aan", "gleichwertig mit", "equivalent to"], disjointWith: ["disjoint de", "disjunct met", "disjunkt mit", "disjoint with"], inverseOf: ["inverse de", "inverse van", "invers zu", "inverse of"],
+  onProperty: ["restriction sur", "beperking op", "Einschränkung auf", "restriction on"], someValuesFrom: ["au moins un", "minstens één", "mindestens ein", "at least one"], allValuesFrom: ["uniquement", "uitsluitend", "ausschließlich", "only"],
+  onClass: ["nombre limité de", "beperkt aantal", "begrenzte Anzahl von", "limited number of"], hasValue: ["valeur fixe", "vaste waarde", "fester Wert", "fixed value"], unionOf: ["union avec", "unie met", "Vereinigung mit", "union with"], intersectionOf: ["intersection avec", "doorsnede met", "Schnittmenge mit", "intersection with"]
+};
+function nomLien(p) {
+  if (p === "domaine") return t("dansDomaine");
+  const x = NOMS_LIENS[localName(p)];
+  if (x && [RDF, RDFS, OWL, SKOS].some(ns => p.startsWith(ns))) return x[LANGS.indexOf(L)];
+  return lib(p).txt;
+}
+/* {txt, code, sens} d'un lien ; sens 1 : dans le sens du chemin, -1 : en sens inverse, 0 : sens mêlés (nœud anonyme traversé) */
+function decrireLien(pas) {
+  const utiles = pas.filter(x => x.p !== RDF + "first" && x.p !== RDF + "rest"), l = utiles.length ? utiles : pas;
+  const sens = l.every(x => x.sens > 0) ? 1 : l.every(x => x.sens < 0) ? -1 : 0, ordre = sens < 0 ? l.slice().reverse() : l;
+  return { txt: ordre.map(x => nomLien(x.p)).join(" · "), code: ordre.map(x => x.p === "domaine" ? t("domaine") : court(x.p)).join(" · "), sens };
+}
+
+/* ---------- panneau ---------- */
+const chemin = {
+  bouts: { de: null, vers: null }, res: null, actif: 0, message: "", jeton: null,
+  el: id => document.getElementById(id),
+  ouvrir(b = true) {
+    this.el("chemin").hidden = !b; this.el("btnChemin").setAttribute("aria-expanded", b);
+    if (b && !this.bouts.de && !this.bouts.vers && selection && this.valable(selection)) this.fixer("de", selection);
+    dispatchEvent(new Event("resize"));
+    if (b) this.el(this.bouts.de ? "chVers" : "chDe").focus();
+    else { graphe.chemin = null; graphe.dessiner(); }
+  },
+  valable(id) { return !horsChemin(alias(id)) && !M.anonymes.has(id); },
+  remettre() { this.bouts = { de: null, vers: null }; for (const k of ["chDe", "chVers"]) this.el(k).value = ""; this.effacer(); },
+  effacer() { this.jeton = null; this.res = null; this.message = ""; this.actif = 0; graphe.chemin = null; this.rendre(); },
+  fixer(bout, id) {
+    this.bouts[bout] = alias(id); this.el(bout === "de" ? "chDe" : "chVers").value = lib(alias(id)).txt;
+    if (this.bouts.de && this.bouts.vers) this.lancer(); else this.effacer();
+  },
+  inverser() {
+    const { de, vers } = this.bouts, a = this.el("chDe"), b = this.el("chVers");
+    this.bouts = { de: vers, vers: de }; [a.value, b.value] = [b.value, a.value];
+    if (de && vers) this.lancer(); else this.effacer();
+  },
+  /* texte tapé sans choisir dans la liste : accepté s'il désigne un seul objet */
+  resoudre(bout) {
+    if (this.bouts[bout]) return true;
+    const champ = this.el(bout === "de" ? "chDe" : "chVers"), q = champ.value.trim();
+    if (!q) { this.message = t("chDeux"); return false; }
+    const r = this.suggestions(q);
+    if (!r.length) { this.message = t("chIntrouvable", { x: q }); return false; }
+    if (r.length > 1 && !(r[0].score === 0 && r[1].score > 0)) { this.message = t("chPrecisez", { x: q }); return false; }
+    this.bouts[bout] = r[0].id; champ.value = lib(r[0].id).txt; return true;
+  },
+  lancer() {
+    this.jeton = null; this.res = null; this.actif = 0; this.message = ""; graphe.chemin = null;
+    if (!M.n) { this.message = t("aucunFichier"); return this.rendre(); }
+    if (!this.resoudre("de") || !this.resoudre("vers")) return this.rendre();
+    const { de, vers } = this.bouts;
+    if (de === vers) { this.message = t("chMeme"); return this.rendre(); }
+    this.message = t("chCherche"); this.rendre();
+    const jeton = this.jeton = {};
+    setTimeout(() => {
+      if (this.jeton !== jeton) return;
+      const r = chercherChemin(de, vers);
+      this.message = r.chemins.length ? "" : t("chAucun", { a: lib(de).txt, b: lib(vers).txt }); this.res = r.chemins.length ? r : null;
+      this.rendre(); this.montrer();
+    }, 20);
+  },
+  suggestions(q) {
+    q = norm(q.trim()); if (!q) return [];
+    if (!M.index) construireIndex();
+    const mots = q.split(/\s+/), r = [], rang = x => ORDRE[categorie(x.id)];
+    for (const [id, s] of M.index) {
+      if (!mots.every(m => s.includes(m)) || DOM.alias.has(id) || !this.valable(id)) continue;
+      const b = " | " + s + " | ";
+      r.push({ id, score: b.includes(" | " + q + " | ") ? 0 : b.includes(" | " + q) ? 1 : b.includes(" " + q) ? 2 : 3 });
+    }
+    r.sort((a, b) => a.score - b.score || rang(a) - rang(b));
+    return r.slice(0, 300).sort((a, b) => a.score - b.score || rang(a) - rang(b) || triLib(a.id, b.id)).slice(0, 40);
+  },
+  rendre() {
+    const z = this.el("chResultat"), r = this.res;
+    if (!r) { z.innerHTML = this.message ? '<p class="ch-msg">' + esc(this.message) + "</p>" : ""; dispatchEvent(new Event("resize")); return; }
+    const ch = r.chemins[this.actif];
+    let h = '<p class="ch-msg"><b>' + esc(t(r.etapes > 1 ? "chEtapes" : "chEtape", { n: r.etapes })) + "</b>";
+    if (r.chemins.length > 1) h += ' <span class="ch-choix" role="group" aria-label="' + esc(t("chAutres")) + '">' + esc(t(r.plus ? "chPlusieursMax" : "chPlusieurs", { n: r.chemins.length })) + " " +
+      r.chemins.map((x, i) => '<button type="button" data-i="' + i + '" aria-pressed="' + (i === this.actif) + '">' + (i + 1) + "</button>").join("") + "</span>";
+    h += ' <button type="button" id="chGraphe">' + esc(t("chGraphe")) + "</button></p>";
+    if (r.faibles) h += '<p class="ch-faible">' + esc(t("chFaible")) + "</p>";
+    h += '<ol class="chaine">' + ch.map((x, i) => {
+      const c = categorie(x.n), suivant = ch[i + 1]; let lien = "";
+      if (i) {
+        const ds = new Map(); for (const l of x.liens) { const d = decrireLien(l); ds.set(d.code + d.sens, d); }
+        lien = '<span class="ch-lien">' + [...ds.values()].slice(0, 3).map(d => '<span title="' + esc(d.code) + '">' + (d.sens < 0 ? "← " : d.sens ? "— " : "— ") + "<i>" + esc(d.txt) + "</i>" + (d.sens > 0 ? " →" : " —") + (d.sens < 0 ? '<span class="sr"> (' + esc(t("chInverse")) + ")</span>" : "") + "</span>").join("") + "</span>";
+      }
+      return "<li>" + lien + '<button type="button" class="ch-noeud" data-id="' + esc(x.n) + '"><span class="ic" style="background:' + COULEURS[c] + '"></span><span' + (lib(x.n).repli ? ' class="repli"' : "") + ">" + esc(lib(x.n).txt) + "</span><small>" + esc(t(CLE_TYPE[c])) + "</small></button>" +
+        (suivant && suivant.faible ? '<span class="badge b-faible">' + esc(t("chF_" + suivant.faible)) + "</span>" : "") + "</li>";
+    }).join("") + "</ol>";
+    z.innerHTML = h;
+    z.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { this.actif = +b.dataset.i; this.rendre(); this.montrer(); z.querySelector('[data-i="' + this.actif + '"]').focus(); });
+    z.querySelectorAll("[data-id]").forEach(b => b.onclick = () => { if (!graphe.chemin) this.montrer(); choisir(b.dataset.id); });
+    this.el("chGraphe").onclick = () => { this.montrer(); if (matchMedia("(max-width:860px)").matches) this.el("centre").scrollIntoView({ behavior: "smooth" }); };
+    dispatchEvent(new Event("resize"));
+  },
+  montrer() { if (this.res) graphe.montrerChemin(this.res.chemins[this.actif]); },
+  traduire() {
+    for (const [k, b] of [["chDe", "de"], ["chVers", "vers"]]) { this.el(k).placeholder = t("chPlaceholder"); if (this.bouts[b]) this.el(k).value = lib(this.bouts[b]).txt; }
+    for (const k of ["chInverser", "chFermer"]) { this.el(k).title = t(k); this.el(k).setAttribute("aria-label", t(k)); }
+    if (this.res) this.rendre();
+  },
+  champ(idChamp, bout) {
+    const i = this.el(idChamp), l = this.el(idChamp + "Liste"); let sel = -1, m = null;
+    const fermer = () => { l.hidden = true; i.setAttribute("aria-expanded", "false"); i.removeAttribute("aria-activedescendant"); sel = -1; };
+    const marquer = n => { const o = l.querySelectorAll("[role=option]"); if (!o.length) return; sel = (n + o.length) % o.length; o.forEach((e, j) => e.setAttribute("aria-selected", j === sel)); o[sel].scrollIntoView({ block: "nearest" }); i.setAttribute("aria-activedescendant", o[sel].id); };
+    const prendre = id => { fermer(); this.fixer(bout, id); if (!this.bouts.vers) this.el("chVers").focus(); else if (!this.bouts.de) this.el("chDe").focus(); };
+    const proposer = () => {
+      if (!i.value.trim()) return fermer();
+      const r = this.suggestions(i.value);
+      l.innerHTML = r.length ? r.map((x, j) => {
+        const c = categorie(x.id), d = domaineDe(x.id);
+        return '<div role="option" aria-selected="false" id="' + idChamp + "_" + j + '" data-id="' + esc(x.id) + '"><span class="ic" style="display:inline-block;background:' + COULEURS[c] + '"></span> ' + esc(lib(x.id).txt) +
+          "<small> " + esc(t(CLE_TYPE[c]) + (d ? " · " + lib(d).txt : "") + (x.id.startsWith("domaine:") ? "" : " · " + court(x.id))) + "</small></div>";
+      }).join("") : '<div class="vide">' + esc(t("aucun")) + "</div>";
+      l.hidden = false; i.setAttribute("aria-expanded", "true"); sel = -1; l.scrollTop = 0;
+    };
+    i.addEventListener("input", () => { this.bouts[bout] = null; if (this.res || this.message) this.effacer(); clearTimeout(m); m = setTimeout(proposer, 150); });
+    i.addEventListener("keydown", e => {
+      const bas = e.key === "ArrowDown";
+      if (bas || e.key === "ArrowUp") { e.preventDefault(); if (l.hidden) { clearTimeout(m); proposer(); } marquer(sel < 0 ? (bas ? 0 : -1) : sel + (bas ? 1 : -1)); }
+      else if (e.key === "Enter") { e.preventDefault(); clearTimeout(m); const o = l.hidden ? null : l.querySelectorAll("[role=option]")[sel]; if (o) prendre(o.dataset.id); else { fermer(); this.lancer(); } }
+      else if (e.key === "Escape" && !l.hidden) { e.preventDefault(); e.stopPropagation(); fermer(); }
+    });
+    i.addEventListener("focus", () => i.select());
+    i.addEventListener("blur", () => { clearTimeout(m); fermer(); });
+    l.addEventListener("mousedown", e => { e.preventDefault(); const o = e.target.closest("[data-id]"); if (o) prendre(o.dataset.id); });
+  },
+  init() {
+    this.champ("chDe", "de"); this.champ("chVers", "vers");
+    const fermer = () => { this.ouvrir(false); this.el("btnChemin").focus(); };
+    this.el("btnChemin").onclick = () => this.ouvrir(this.el("chemin").hidden);
+    this.el("chFermer").onclick = fermer;
+    this.el("chInverser").onclick = () => this.inverser();
+    this.el("chLancer").onclick = () => this.lancer();
+    this.el("chemin").addEventListener("keydown", e => { if (e.key === "Escape") fermer(); });
+  }
+};
 
 /* ====================================================================== */
 /*  Domaines : import / export CSV                                          */
@@ -994,7 +1350,7 @@ function importerDomaines(txt, nom, sansMemoire) {
   domainesDef = rows.map(r => ({ id: g(r, "id"), libelles: Object.fromEntries(LANGS.map(l => [l, g(r, "libelle_" + l)])), definitions: Object.fromEntries(LANGS.map(l => [l, g(r, "definition_" + l)])), listes: /^(oui|ja|yes|1|x|true)$/i.test(g(r, "listes")), entites: g(r, "entites").split(/[\s,]+/).filter(Boolean) })).filter(d => d.id);
   domainesSource = nom;
   if (!sansMemoire) try { localStorage.setItem("visionneuseTTL.domainesCSV", JSON.stringify({ nom, txt })); } catch (e) {}
-  appliquerDomaines(); M.index = null; rendreTout(); vueDomaines();
+  chemin.remettre(); appliquerDomaines(); M.index = null; rendreTout(); vueDomaines();
 }
 function telecharger(nom, contenu, type) { const a = document.createElement("a"); a.download = nom; a.href = URL.createObjectURL(new Blob([contenu], { type })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
 
@@ -1009,6 +1365,7 @@ function traduireUI() {
   document.querySelectorAll("[data-t]").forEach(e => e.textContent = t(e.dataset.t));
   document.getElementById("q").placeholder = t("rechercher");
   document.title = t("titre");
+  chemin.traduire();
 }
 function rendreStats() {
   const s = document.getElementById("stats");
@@ -1055,6 +1412,7 @@ document.addEventListener("drop", e => {
 
 graphe.init();
 vider();
+chemin.init();
 traduireUI();
 
 /* ---------- mémorisation locale (IndexedDB, cet appareil seulement) ---------- */

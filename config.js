@@ -24,7 +24,11 @@ window.BOITE_CONFIG = {
   portailNom: "olivier-bouchez.com",
 
   /* Installateur Windows proposé sur l'accueil (jamais dans l'application de bureau). url "" = rien n'est proposé. */
-  installateur: { url: "", version: "", mo: 0, sha256: "" },
+  installateur: {
+    url: "https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases/download/v1.2.0/Toolbox-donnees-Setup-1.2.0.exe",
+    version: "1.2.0", mo: 116,
+    sha256: "994a9df37890c775607f84fecbaf2cad673c50746b49b5ca5322b24966f16f68"
+  },
 
   /* Langue de l'interface au démarrage : "auto" (langue du navigateur), "FR", "NL", "EN" ou "DE". */
   langueInterface: "auto",

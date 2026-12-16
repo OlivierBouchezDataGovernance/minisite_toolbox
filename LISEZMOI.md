@@ -1,10 +1,10 @@
-# Toolbox données (v1.0.0, 16/12/2026)
+# Toolbox données (v1.1.0, 16/12/2026)
 
 Deux visionneuses hors ligne pour la gouvernance des données, disponibles sous trois formes :
 
-1. **Application Windows** (comme draw.io) : installer `dist\Toolbox-donnees-Setup-1.0.0.exe`. Menu Démarrer, icône sur le Bureau, menu Fichier › Ouvrir, ouverture des fichiers `.ttl` et `.csv` par « Ouvrir avec » ou double-clic.
+1. **Application Windows** (comme draw.io) : installer `Toolbox-donnees-Setup-1.1.0.exe`, à télécharger sur https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases. Menu Démarrer, icône sur le Bureau, menu Fichier › Ouvrir, ouverture des fichiers `.ttl` et `.csv` par « Ouvrir avec » ou double-clic.
 2. **Dossier statique** : **double-cliquer sur `index.html`** (Edge, Chrome ou Firefox). Aucune installation, aucun serveur.
-3. **Application web installable (PWA)** : une fois le dossier publié en https, bouton « ⤓ Installer l'app » sur l'accueil. Voir `BRIEFING-SITE-WEB.md`.
+3. **Application web installable (PWA)** : une fois le dossier publié en https, bouton « ⤓ Installer l'app » sur l'accueil. En ligne : https://olivier-bouchez.com/outils/toolbox/
 
 Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoyés nulle part.
 
@@ -16,7 +16,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 | Visionneuse de catalogue (CSV) | `outils/catalogue/index.html` | Export CSV de glossaire ou catalogue OpenMetadata (ou tout CSV hiérarchique) | FR, NL, EN, DE |
 
 ### Visionneuse d'ontologie (TTL)
-- Menu ▸ *Ouvrir un fichier TTL…* ; *Menu ▸ Charger l'exemple* ouvre l'ontologie fictive « bibliothèque de prêt ».
+- Menu ▸ *Ouvrir un fichier TTL…* ; *Menu ▸ Exemple…* ouvre l'ontologie fictive « bibliothèque de prêt » ou l'exemple réel « données ouvertes Statbel » (aussi par l'adresse : `?exemple=statbel`).
 - Onglets Domaines / Classes / Listes SKOS / Propriétés, graphe des relations (filtres, export PNG), recherche, fiche détaillée.
 - Les domaines ne font pas partie d'un TTL standard : les charger par *Menu ▸ Charger un fichier de domaines (CSV)* (modèle : `catalogues/exemple-bibliotheque_domaines.csv`).
 - Le dernier fichier ouvert est mémorisé dans ce navigateur (*Menu ▸ Oublier* pour l'effacer).
@@ -25,6 +25,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 
 ### Visionneuse de catalogue (CSV)
 - Ouvre au démarrage le catalogue indiqué dans `config.js` (`catalogue.catalogueParDefaut`), par défaut l'exemple fictif `catalogues/exemple-bibliotheque.js`.
+- *Fichier ▸ Exemple…* : bibliothèque de prêt (fictif) ou données ouvertes Statbel (aussi par l'adresse : `?exemple=statbel`).
 - *Fichier ▸ Ouvrir un fichier CSV…* (ou glisser-déposer) pour un export OpenMetadata : colonnes `parent`, `name*`, `displayName`, `description`, `extension`…
 - Multilingue via les propriétés personnalisées dans `extension` : `TermFR`, `DisplayNameNL`, `DescriptionEN`, `StatutTraductionDE`, `LangueMaitre`… Si une langue manque, la langue maîtresse est affichée avec un badge.
 - Couverture des traductions par langue, recherche toutes langues, export du catalogue affiché, modèles CSV vides ou avec exemple.
@@ -32,7 +33,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 
 ## Application Windows
 
-- **Installer** : lancer `Toolbox-donnees-Setup-1.0.0.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
+- **Installer** : lancer `Toolbox-donnees-Setup-1.1.0.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
 - **Windows SmartScreen** : l'installateur n'est pas signé. Au premier lancement, cliquer « Informations complémentaires » › « Exécuter quand même ».
 - **Utiliser** : Fichier › Ouvrir (Ctrl+O) choisit l'outil selon l'extension (`.ttl .nt .trig .n3` → ontologie ; `.csv .tsv .txt` → catalogue). Un fichier ouvert pendant que l'application tourne arrive dans la même fenêtre.
 - **Désinstaller** : Paramètres › Applications › Toolbox données (ou `Desinstaller.exe` dans le dossier d'installation).
@@ -42,7 +43,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
   npm start                  # lancer l'application sans l'installer
   npm run dist               # sous Windows : installateur + version portable dans dist\ (electron-builder)
   ```
-  Sous Linux, sans Wine : `npx electron-builder --win --dir` puis `makensis -DVERSION=1.0.0 bureau/installateur.nsi` (installateur NSIS du dossier `bureau/`).
+  L'installateur publié vient de `bureau/installateur.nsi` (NSIS 3, sous Windows ou Linux) : `npx electron-builder --win --x64 --dir`, puis dans `bureau/` `makensis -DVERSION=1.1.0 installateur.nsi`. Après publication : adresse, taille et empreinte SHA-256 dans `config.js` (`installateur`), et nouveau nom de `CACHE` dans `sw.js`.
 - Technique : Electron 45 (`bureau/main.js`, `bureau/preload.js`), sans accès Node.js pour les pages, liens Internet ouverts dans le navigateur par défaut.
 
 ## Dossiers
@@ -53,12 +54,12 @@ config.js               titre, logo, langue, catalogue par défaut, lecture de l
 assets/                 style et script communs, liste des outils (outils.js)
 outils/ontologie/       visionneuse TTL (+ lib/, exemples/, icones/)
 outils/catalogue/       visionneuse de catalogue CSV
-catalogues/             exemples fictifs : glossaire (.csv et .js), ontologie (.ttl), domaines (.csv)
-images/                 emplacement d'un logo éventuel (config.js › logo)
+catalogues/             exemples : glossaire (.csv et .js), ontologie (.ttl), domaines (.csv)
+images/                 logo (config.js › logo)
 manifest.webmanifest, sw.js   version web installable (PWA, https uniquement)
 package.json, bureau/   application Windows (Electron, icône, installateur NSIS)
 dist/                   installateur Windows produit
-sources/                script Python qui régénère l'exemple de glossaire
+sources/                scripts Python qui régénèrent les exemples
 ```
 
 ## Personnaliser
@@ -67,9 +68,19 @@ sources/                script Python qui régénère l'exemple de glossaire
 
 ## Exemples et droits
 - Electron et Chromium : licences dans le dossier d'installation (`LICENSE.electron.txt`, `LICENSES.chromium.html`).
-- Les exemples (bibliothèque de prêt) sont **fictifs** et placés dans le domaine public (CC0 1.0). Ils ne contiennent aucune donnée réelle.
+- L'exemple « bibliothèque de prêt » est **fictif** et placé dans le domaine public (CC0 1.0).
+- L'exemple « Statbel » (`exemple-statbel.*`) décrit 14 jeux de données ouvertes réels : titres, descriptions, variables et 4 listes de valeurs (métadonnées seulement, aucune donnée chiffrée).
+  **Source : Statbel (Direction générale Statistique - Statistics Belgium)**, https://statbel.fgov.be/fr/open-data, licence CC BY 4.0 (https://statbel.fgov.be/fr/cc-40).
+  Modifications : sélection, descriptions abrégées, mise en forme, regroupement en domaines. Les libellés sont repris tels quels, dans les langues que Statbel publie ; rien n'est traduit.
+  Les domaines et les quatre dimensions partagées (territoire, période, activité, groupe de population) sont rédigés par olivier-bouchez.com et marqués comme tels. Statbel n'a ni validé ni approuvé cet exemple.
 - Outils fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée.
 
+## Publier une nouvelle version
+1. Modifier les fichiers ; un fichier ajouté au site va aussi dans la liste `FICHIERS` de `sw.js` (et de `outils/ontologie/sw.js` s'il sert à l'ontologie).
+2. Changer `CACHE` dans `sw.js`, `VERSION` dans `outils/ontologie/sw.js` et dans `assets/commun.js`, `version` dans `package.json`.
+3. Dans le dépôt du site : `python scripts/import_toolbox.py`, puis `python build.py`, vérifier et publier.
+
 ## Limites connues
+- L'installateur Windows déjà produit est en version 1.0.0 : il ne contient pas l'exemple Statbel. `npm run dist` produit la 1.1.0.
 - Le stockage local (dernier fichier, langue, thème) dépend du navigateur ; certains navigateurs le désactivent pour les pages `file://`.
 - Très gros fichiers (plusieurs dizaines de milliers de lignes ou triplets) : chargement plus lent, graphe à limiter par les filtres.

@@ -5,15 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visionneuse d'ontologie</title>
 <meta name="description" content="Visionneuse d'ontologies RDF/Turtle (OWL, SKOS) : graphe, hiérarchie par domaine, entité et attribut, FR/NL/DE/EN. Fonctionne hors ligne, les fichiers restent dans le navigateur.">
-<meta name="theme-color" content="#0f4c5c">
+<meta name="theme-color" content="#0d1b33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
 <style>
-:root{--bleu:#0f6b7d;--bleu2:#0f3b47;--rouge:#c2410c;--gris:#f3f5f8;--bord:#d6dce4;--txt:#1d2733;--sec:#5b6776}
+:root{--bleu:#2a4a7a;--bleu2:#0d1b33;--or:#d4af5c;--rouge:#c2410c;--gris:#f5f7fb;--bord:#d9dfea;--txt:#16213e;--sec:#5c6b82}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;font:13px/1.4 Helvetica,Arial,sans-serif;color:var(--txt);background:#fff}
-header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,var(--bleu),var(--bleu2));color:#fff;flex-wrap:wrap}
+html,body{margin:0;height:100%;font:13px/1.4 'Segoe UI','Calibri',system-ui,-apple-system,Arial,sans-serif;color:var(--txt);background:#fff}
+header{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bleu2);border-bottom:3px solid var(--or);color:#fff;flex-wrap:wrap}
+header img{display:block;height:36px;width:auto}
 header h1{font-size:16px;margin:0 8px 0 0;font-weight:600}
 header .fic{font-size:12px;opacity:.85;max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header button,header select,header label.btn{font:inherit;border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.12);color:#fff;border-radius:4px;padding:4px 9px;cursor:pointer}
@@ -27,12 +28,13 @@ header button:hover,header label.btn:hover{background:rgba(255,255,255,.25)}
 #resultats div:hover{background:var(--gris)}
 #resultats small{color:var(--sec)}
 #stats{padding:4px 12px;background:var(--gris);border-bottom:1px solid var(--bord);font-size:12px;color:var(--sec);display:flex;gap:16px;flex-wrap:wrap}
-main{display:grid;grid-template-columns:380px 1fr 400px;height:calc(100% - 78px)}
+body{display:flex;flex-direction:column}
+main{display:grid;grid-template-columns:380px 1fr 400px;flex:1;min-height:0}
 #gauche,#droite{overflow:auto;border-right:1px solid var(--bord)}
 #droite{border-right:0;border-left:1px solid var(--bord);padding:10px 14px}
 .onglets{display:flex;border-bottom:1px solid var(--bord);position:sticky;top:0;background:#fff;z-index:2}
 .onglets button{flex:1;border:0;background:#fff;padding:8px 4px;cursor:pointer;font:inherit;border-bottom:3px solid transparent;color:var(--sec)}
-.onglets button.actif{border-bottom-color:var(--bleu);color:var(--bleu);font-weight:600}
+.onglets button.actif{border-bottom-color:var(--or);color:var(--bleu);font-weight:600}
 #arbre{padding:6px 4px 30px}
 .noeud{white-space:nowrap}
 .ligne{display:flex;align-items:center;gap:4px;padding:2px 4px;border-radius:3px;cursor:pointer}
@@ -74,11 +76,25 @@ main{display:grid;grid-template-columns:380px 1fr 400px;height:calc(100% - 78px)
 footer{display:none}
 #chargement[hidden]{display:none}
 @media (max-width:1200px){main{grid-template-columns:320px 1fr 330px}}
+/* écrans étroits : arbre, fiche et graphe l'un sous l'autre */
+@media (max-width:860px){
+  html,body{height:auto}
+  .recherche{margin-left:0;flex:1 1 100%}
+  .recherche input{width:100%}
+  #resultats{left:0;right:0;width:auto}
+  header .fic{max-width:100%}
+  main{display:flex;flex-direction:column}
+  #gauche{max-height:50vh;border-right:0;border-bottom:1px solid var(--bord)}
+  #droite{order:2;border-left:0;border-bottom:1px solid var(--bord);overflow:visible}
+  #centre{order:3;height:70vh;flex:none}
+  #aide{display:none}
+}
 </style>
 </head>
 <body>
 <header>
   <a href="../../index.html" id="retourToolbox" title="Toolbox" style="color:inherit;text-decoration:none;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:4px 9px;white-space:nowrap">⌂ Toolbox</a>
+  <img src="../../images/logo-olivier-bouchez.svg" alt="Olivier Bouchez" width="132" height="36">
   <h1 data-t="titre">Visionneuse d'ontologie</h1>
   <span class="fic" id="nomFichier"></span>
     <label class="btn"><span data-t="ouvrir">Ouvrir un fichier TTL…</span><input type="file" id="fichier" accept=".ttl,.nt,.n3,.trig,.txt" hidden></label>
@@ -87,7 +103,8 @@ footer{display:none}
     <div style="position:absolute;top:30px;left:0;background:#fff;color:#000;border:1px solid #ccc;border-radius:4px;padding:6px;z-index:30;min-width:260px;box-shadow:0 6px 18px rgba(0,0,0,.18)">
       <label class="lien" style="display:block;padding:3px"><span data-t="chargerDomaines">Charger un fichier de domaines (CSV)…</span><input type="file" id="fichierDomaines" accept=".csv,.txt" hidden></label>
       <div class="lien" style="padding:3px" id="exportDomaines" data-t="exporterDomaines">Télécharger les domaines (CSV)</div>
-      <div class="lien" style="padding:3px" id="exemple" data-t="exemple">Charger l'exemple</div>
+      <div class="lien" style="padding:3px" id="exemple" data-t="exemple">Exemple : bibliothèque de prêt (fictif)</div>
+      <div class="lien" style="padding:3px" id="exempleStatbel" data-t="exempleStatbel">Exemple : données ouvertes Statbel</div>
       <div class="lien" style="padding:3px" id="oublier" data-t="oublier">Oublier le fichier mémorisé sur cet appareil</div>
       <div class="lien" style="padding:3px" id="aPropos" data-t="aPropos">À propos</div>
     </div>
@@ -234,7 +251,8 @@ const T = {
  typesRdf:{fr:"Afficher les liens rdf:type",nl:"rdf:type-links tonen",de:"rdf:type-Verknüpfungen anzeigen",en:"Show rdf:type links"},
  nbVoisins:{fr:"{n} autres",nl:"{n} andere",de:"{n} weitere",en:"{n} more"},
  menu:{fr:"Menu ▾",nl:"Menu ▾",de:"Menü ▾",en:"Menu ▾"},
- exemple:{fr:"Charger l'exemple",nl:"Voorbeeld laden",de:"Beispiel laden",en:"Load the example"},
+ exemple:{fr:"Exemple : bibliothèque de prêt (fictif)",nl:"Voorbeeld: uitleenbibliotheek (fictief)",de:"Beispiel: Leihbibliothek (fiktiv)",en:"Example: lending library (fictitious)"},
+ exempleStatbel:{fr:"Exemple : données ouvertes Statbel",nl:"Voorbeeld: open data van Statbel",de:"Beispiel: offene Daten von Statbel",en:"Example: Statbel open data"},
  oublier:{fr:"Oublier le fichier mémorisé sur cet appareil",nl:"Bewaard bestand op dit toestel vergeten",de:"Gespeicherte Datei auf diesem Gerät vergessen",en:"Forget the file stored on this device"},
  oublie:{fr:"Le fichier mémorisé a été effacé de cet appareil.",nl:"Het bewaarde bestand werd van dit toestel gewist.",de:"Die gespeicherte Datei wurde von diesem Gerät gelöscht.",en:"The stored file was removed from this device."},
  installer:{fr:"Installer l'app",nl:"App installeren",de:"App installieren",en:"Install the app"},
@@ -368,7 +386,7 @@ function categorie(s) {
   if (M.concepts.has(s)) return "valeur";
   return "autre";
 }
-const COULEURS = { domaine: "#c2410c", classe: "#0f6b7d", attribut: "#2e8b57", relation: "#8e44ad", liste: "#e67e22", valeur: "#c9a227", autre: "#7f8c8d", plus: "#bdc3c7" };
+const COULEURS = { domaine: "#c2410c", classe: "#2a4a7a", attribut: "#2e8b57", relation: "#8e44ad", liste: "#e67e22", valeur: "#c9a227", autre: "#7f8c8d", plus: "#bdc3c7" };
 const CLE_TYPE = { domaine: "tDomaine", classe: "tEntite", attribut: "tAttribut", relation: "tRelation", liste: "tListe", valeur: "tValeur", autre: "tAutre", plus: "tPlus" };
 
 /* ====================================================================== */
@@ -943,13 +961,13 @@ function lireCSV(txt) {
   if (cur || row.length) { row.push(cur); rows.push(row); }
   return rows.filter(r => r.some(x => x.trim()));
 }
-function importerDomaines(txt, nom) {
+function importerDomaines(txt, nom, sansMemoire) {
   const rows = lireCSV(txt.replace(/^﻿/, ""));
   const h = rows.shift().map(x => x.trim().toLowerCase());
   const g = (r, c) => { const i = h.indexOf(c); return i >= 0 ? (r[i] || "").trim() : ""; };
   domainesDef = rows.map(r => ({ id: g(r, "id"), libelles: Object.fromEntries(LANGS.map(l => [l, g(r, "libelle_" + l)])), definitions: Object.fromEntries(LANGS.map(l => [l, g(r, "definition_" + l)])), listes: /^(oui|ja|yes|1|x|true)$/i.test(g(r, "listes")), entites: g(r, "entites").split(/[\s,]+/).filter(Boolean) })).filter(d => d.id);
   domainesSource = nom;
-  try { localStorage.setItem("visionneuseTTL.domainesCSV", JSON.stringify({ nom, txt })); } catch (e) {}
+  if (!sansMemoire) try { localStorage.setItem("visionneuseTTL.domainesCSV", JSON.stringify({ nom, txt })); } catch (e) {}
   appliquerDomaines(); M.index = null; rendreTout(); vueDomaines();
 }
 function telecharger(nom, contenu, type) { const a = document.createElement("a"); a.download = nom; a.href = URL.createObjectURL(new Blob([contenu], { type })); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
@@ -1015,21 +1033,26 @@ traduireUI();
 
 /* ---------- mémorisation locale (IndexedDB, cet appareil seulement) ---------- */
 function bd() { return new Promise((ok, ko) => { const r = indexedDB.open("visionneuse-ontologie", 1); r.onupgradeneeded = () => r.result.createObjectStore("fichiers"); r.onsuccess = () => ok(r.result); r.onerror = () => ko(r.error); }); }
-async function memoriser(f) { try { const b = await bd(); b.transaction("fichiers", "readwrite").objectStore("fichiers").put(f, "dernier"); } catch (e) {} }
+async function memoriser(f) { try { if (exempleDemande()) history.replaceState(null, "", location.pathname); } catch (e) {} try { const b = await bd(); b.transaction("fichiers", "readwrite").objectStore("fichiers").put(f, "dernier"); } catch (e) {} }
 async function relire() { try { const b = await bd(); return await new Promise(ok => { const r = b.transaction("fichiers").objectStore("fichiers").get("dernier"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); } catch (e) { return null; } }
 async function oublier() { try { const b = await bd(); b.transaction("fichiers", "readwrite").objectStore("fichiers").delete("dernier"); } catch (e) {} localStorage.removeItem("visionneuseTTL.domainesCSV"); }
 document.getElementById("oublier").onclick = async () => { await oublier(); document.getElementById("droite").innerHTML = '<div class="vide">' + t("oublie") + "</div>"; };
-document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p class="pred">v1.0.0</p>'; };
+document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p class="pred">v1.1.0</p>'; };
 
 /* ---------- exemple (exemples/*.js, chargé à la demande, marche aussi en file://) ---------- */
 function chargerScript(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
-document.getElementById("exemple").onclick = async () => {
-  if (!window.VISIONNEUSE_EXEMPLE) await chargerScript("exemples/exemple-data.js");
+const EXEMPLES = { bibliotheque: "exemples/exemple-data.js", statbel: "exemples/exemple-statbel-data.js" };
+/* Exemple demandé par l'adresse (?exemple=statbel), depuis l'accueil : affiché sans remplacer le fichier mémorisé. */
+function exempleDemande() { const e = new URLSearchParams(location.search).get("exemple"); return Object.hasOwn(EXEMPLES, e) ? e : ""; }
+async function chargerExemple(cle, sansMemoire) {
+  await chargerScript(EXEMPLES[cle]);
   const x = window.VISIONNEUSE_EXEMPLE;
-  importerDomaines(x.domainesCSV, x.nomDomaines);
+  importerDomaines(x.domainesCSV, x.nomDomaines, sansMemoire);
   texteCourant = x.ttl; nomCourant = x.nom; ouverts.clear(); selection = null;
-  charger(x.ttl, x.nom); memoriser({ nom: x.nom, ttl: x.ttl });
-};
+  charger(x.ttl, x.nom); if (!sansMemoire) memoriser({ nom: x.nom, ttl: x.ttl });
+}
+document.getElementById("exemple").onclick = () => chargerExemple("bibliotheque");
+document.getElementById("exempleStatbel").onclick = () => chargerExemple("statbel");
 
 /* ---------- installation (PWA) ---------- */
 let invite = null;
@@ -1059,6 +1082,7 @@ document.querySelectorAll("header details .lien").forEach(e => e.addEventListene
     const fb = await toolboxBureau.prendreFichier();
     if (fb) { ouvrirBureau(fb); return; }
   }
+  if (exempleDemande()) { rendreTout(); await chargerExemple(exempleDemande(), true); return; }
   const f = await relire();
   if (f && f.ttl) { texteCourant = f.ttl; nomCourant = f.nom; charger(f.ttl, f.nom); }
   else { rendreTout(); document.getElementById("droite").innerHTML = '<div class="vide">' + t("accueil") + "</div>"; }

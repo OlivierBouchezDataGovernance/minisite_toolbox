@@ -1,13 +1,13 @@
 ; Installateur Windows de « Toolbox données » (NSIS 3, compilable sous Windows ou Linux : makensis).
 ; Installation par utilisateur, sans droits administrateur, dans %LOCALAPPDATA%\Programs.
-; Usage : makensis -DVERSION=1.0.0 -DSOURCE=..\dist\win-unpacked -DSORTIE=..\dist\Toolbox-donnees-Setup-1.0.0.exe installateur.nsi
+; Usage : makensis -DVERSION=1.1.0 -DSOURCE=..\dist\win-unpacked -DSORTIE=..\dist\Toolbox-donnees-Setup-1.1.0.exe installateur.nsi
 Unicode true
 SetCompressor /SOLID lzma
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 
 !ifndef VERSION
-  !define VERSION "1.0.0"
+  !define VERSION "1.1.0"
 !endif
 !ifndef SOURCE
   !define SOURCE "..\dist\win-unpacked"

@@ -17,11 +17,14 @@ window.BOITE_CONFIG = {
   },
 
   /* Logo en haut à gauche : image locale (PNG, SVG, JPG), ex. "images/logo.png". "" = pas de logo. */
-  logo: "",   /* ex. "images/logo.png" après y avoir déposé l'image */
+  logo: "images/logo-olivier-bouchez.svg",
 
   /* Site d'accueil éventuel (bouton « ← … » en haut). "" = pas de bouton. */
-  portail: "",
-  portailNom: "",
+  portail: "https://olivier-bouchez.com/",
+  portailNom: "olivier-bouchez.com",
+
+  /* Installateur Windows proposé sur l'accueil (jamais dans l'application de bureau). url "" = rien n'est proposé. */
+  installateur: { url: "", version: "", mo: 0, sha256: "" },
 
   /* Langue de l'interface au démarrage : "auto" (langue du navigateur), "FR", "NL", "EN" ou "DE". */
   langueInterface: "auto",

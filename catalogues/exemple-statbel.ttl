@@ -1,0 +1,1983 @@
+# Source: Statbel (Directorate-General Statistics - Statistics Belgium), open data, licence CC BY 4.0. Changes: selection of 14 datasets, shortened descriptions, layout, grouping into domains. Labels are copied as is, in the languages published by Statbel. Texts marked “olivier-bouchez.com” do not come from Statbel. Statbel has neither validated nor endorsed this example.
+# https://statbel.fgov.be/en/open-data  -  https://statbel.fgov.be/en/cc-40
+
+@prefix sb: <https://olivier-bouchez.com/outils/toolbox/exemples/statbel#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel> a owl:Ontology ;
+    rdfs:label "Données ouvertes Statbel (exemple)"@fr,
+        "Open data van Statbel (voorbeeld)"@nl,
+        "Statbel open data (example)"@en,
+        "Offene Daten von Statbel (Beispiel)"@de ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dct:source <https://statbel.fgov.be/en/open-data> ;
+    rdfs:comment "Source : Statbel (Direction générale Statistique - Statistics Belgium), données ouvertes, licence CC BY 4.0. Modifications : sélection de 14 jeux de données, descriptions abrégées, mise en forme, regroupement en domaines. Libellés repris tels quels dans les langues publiées par Statbel. Les textes marqués « olivier-bouchez.com » ne viennent pas de Statbel. Statbel n'a ni validé ni approuvé cet exemple."@fr,
+        "Bron: Statbel (Algemene Directie Statistiek - Statistics Belgium), open data, licentie CC BY 4.0. Wijzigingen: selectie van 14 datasets, ingekorte beschrijvingen, opmaak, groepering in domeinen. Labels letterlijk overgenomen in de door Statbel gepubliceerde talen. De teksten met vermelding « olivier-bouchez.com » komen niet van Statbel. Statbel heeft dit voorbeeld niet gevalideerd of goedgekeurd."@nl,
+        "Source: Statbel (Directorate-General Statistics - Statistics Belgium), open data, licence CC BY 4.0. Changes: selection of 14 datasets, shortened descriptions, layout, grouping into domains. Labels are copied as is, in the languages published by Statbel. Texts marked “olivier-bouchez.com” do not come from Statbel. Statbel has neither validated nor endorsed this example."@en,
+        "Quelle: Statbel (Generaldirektion Statistik - Statistics Belgium), offene Daten, Lizenz CC BY 4.0. Änderungen: Auswahl von 14 Datensätzen, gekürzte Beschreibungen, Aufbereitung, Gruppierung in Domänen. Bezeichnungen unverändert in den von Statbel veröffentlichten Sprachen. Texte mit dem Vermerk „olivier-bouchez.com“ stammen nicht von Statbel. Statbel hat dieses Beispiel weder geprüft noch gebilligt."@de .
+
+sb:redaction a owl:AnnotationProperty ;
+    rdfs:label "rédaction"@fr,
+        "redactie"@nl,
+        "written by"@en,
+        "Redaktion"@de .
+
+sb:listeDeValeurs a owl:AnnotationProperty ;
+    rdfs:label "liste de valeurs"@fr,
+        "waardelijst"@nl,
+        "value list"@en,
+        "Werteliste"@de .
+
+sb:traductionMachine a owl:AnnotationProperty ;
+    rdfs:label "traduction machine"@fr,
+        "machinevertaling"@nl,
+        "machine translation"@en,
+        "maschinelle Übersetzung"@de .
+
+sb:Territoire a owl:Class ;
+    rdfs:label "Territoire"@fr,
+        "Grondgebied"@nl,
+        "Territory"@en,
+        "Gebiet"@de ;
+    skos:definition "Unité géographique identifiée par un code Refnis ou NUTS : pays, région, province, arrondissement ou commune. (Rédaction olivier-bouchez.com, pas un texte de Statbel.)"@fr,
+        "Geografische eenheid met een Refnis- of NUTS-code: land, gewest, provincie, arrondissement of gemeente. (Tekst van olivier-bouchez.com, niet van Statbel.)"@nl,
+        "Geographical unit identified by a Refnis or NUTS code: country, region, province, district or municipality. (Written by olivier-bouchez.com, not a Statbel text.)"@en,
+        "Geografische Einheit mit Refnis- oder NUTS-Code: Land, Region, Provinz, Bezirk oder Gemeinde. (Text von olivier-bouchez.com, nicht von Statbel.)"@de ;
+    sb:redaction "olivier-bouchez.com" ;
+    sb:traductionMachine "NL EN DE" .
+
+sb:Periode a owl:Class ;
+    rdfs:label "Période de référence"@fr,
+        "Referentieperiode"@nl,
+        "Reference period"@en,
+        "Bezugszeitraum"@de ;
+    skos:definition "Année, trimestre ou mois auquel se rapporte la mesure. (Rédaction olivier-bouchez.com, pas un texte de Statbel.)"@fr,
+        "Jaar, kwartaal of maand waarop de meting betrekking heeft. (Tekst van olivier-bouchez.com, niet van Statbel.)"@nl,
+        "Year, quarter or month to which the measure relates. (Written by olivier-bouchez.com, not a Statbel text.)"@en,
+        "Jahr, Quartal oder Monat, auf das sich die Messung bezieht. (Text von olivier-bouchez.com, nicht von Statbel.)"@de ;
+    sb:redaction "olivier-bouchez.com" ;
+    sb:traductionMachine "NL EN DE" .
+
+sb:ActiviteEconomique a owl:Class ;
+    rdfs:label "Activité économique (NACE)"@fr,
+        "Economische activiteit (NACE)"@nl,
+        "Economic activity (NACE)"@en,
+        "Wirtschaftszweig (NACE)"@de ;
+    skos:definition "Branche d'activité selon la nomenclature NACE, de la section à la classe. (Rédaction olivier-bouchez.com, pas un texte de Statbel.)"@fr,
+        "Bedrijfstak volgens de NACE-nomenclatuur, van sectie tot klasse. (Tekst van olivier-bouchez.com, niet van Statbel.)"@nl,
+        "Branch of activity in the NACE classification, from section to class. (Written by olivier-bouchez.com, not a Statbel text.)"@en,
+        "Wirtschaftszweig nach der NACE-Klassifikation, vom Abschnitt bis zur Klasse. (Text von olivier-bouchez.com, nicht von Statbel.)"@de ;
+    sb:redaction "olivier-bouchez.com" ;
+    sb:traductionMachine "NL EN DE" .
+
+sb:GroupePopulation a owl:Class ;
+    rdfs:label "Groupe de population"@fr,
+        "Bevolkingsgroep"@nl,
+        "Population group"@en,
+        "Bevölkerungsgruppe"@de ;
+    skos:definition "Ensemble de personnes défini par le sexe, l'âge, la nationalité, le pays de naissance ou le niveau d'instruction. (Rédaction olivier-bouchez.com, pas un texte de Statbel.)"@fr,
+        "Groep personen bepaald door geslacht, leeftijd, nationaliteit, geboorteland of onderwijsniveau. (Tekst van olivier-bouchez.com, niet van Statbel.)"@nl,
+        "Set of persons defined by sex, age, nationality, country of birth or level of education. (Written by olivier-bouchez.com, not a Statbel text.)"@en,
+        "Personengruppe nach Geschlecht, Alter, Staatsangehörigkeit, Geburtsland oder Bildungsstand. (Text von olivier-bouchez.com, nicht von Statbel.)"@de ;
+    sb:redaction "olivier-bouchez.com" ;
+    sb:traductionMachine "NL EN DE" .
+
+sb:jeu_5718 a owl:Class ;
+    rdfs:label "HVD – Population, âge médian et rapport de dépendance"@fr,
+        "HVD - Bevolking, mediaanleeftijd en afhankelijkheidsratio"@nl,
+        "HVD – Population, median age and dependency ratio"@en,
+        "HVD - Bevölkerung, Medianalter und Abhängigkeitsrate"@de ;
+    skos:definition "Population au 1er janvier, âge médian et rapport de dépendance des personnes âgées (Proportion de personnes de plus de 65 ans par rapport aux personnes de 20 à 64 ans)."@fr,
+        "Bevolking op 1 januari, mediaanleeftijd en afhankelijkheidsratio van ouderen (aandeel van 65-plussers ten opzichte van 20-64-jarigen)."@nl,
+        "Population on 1 January, median age and old age dependency ratio (proportion of people 65+ to people 20-64)."@en,
+        "Bevölkerung am 1. Januar, Medianalter und Abhängigkeitsrate (Anteil der Personen über 65 Jahre an den Personen zwischen 20 und 64 Jahren)."@de ;
+    skos:notation "5718" ;
+    dct:source <https://statbel.fgov.be/de/open-data/hvd-bevoelkerung-medianalter-und-abhaengigkeitsrate>,
+        <https://statbel.fgov.be/en/open-data/hvd-population-median-age-and-dependency-ratio>,
+        <https://statbel.fgov.be/fr/open-data/hvd-population-age-median-et-rapport-de-dependance>,
+        <https://statbel.fgov.be/nl/open-data/hvd-bevolking-mediaanleeftijd-en-afhankelijkheidsratio> ;
+    dct:temporal "2013-01-01 / 2023-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/ID_CUBE> a owl:DatatypeProperty ;
+    rdfs:label "ID Cube"@fr,
+        "Kubus ID"@nl,
+        "Cube ID"@en,
+        "Würfel ID"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range xsd:string ;
+    skos:notation "ID_CUBE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année de référence"@fr,
+        "Referentiejaar"@nl,
+        "Reference year"@en,
+        "Bezugsjahr"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/CD_SEX> a owl:ObjectProperty ;
+    rdfs:label "Sexe"@fr,
+        "Geslacht"@nl,
+        "Gender"@en,
+        "Geschlecht"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_SEX" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/CD_AGE> a owl:ObjectProperty ;
+    rdfs:label "Age"@fr,
+        "Leeftijd"@nl,
+        "Age"@en,
+        "Alter"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_AGE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/CD_CNTRY_BTH> a owl:ObjectProperty ;
+    rdfs:label "Code du pays de naissance"@fr,
+        "Geboorteplaatscode"@nl,
+        "Country of birth code"@en,
+        "Geburtsland-Code"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_CNTRY_BTH" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/CD_NATLTY> a owl:ObjectProperty ;
+    rdfs:label "Code de nationalité"@fr,
+        "Nationaliteitscode"@nl,
+        "Nationality code"@en,
+        "Nationalitätencode"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_NATLTY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/CD_NUTS_LVL3> a owl:ObjectProperty ;
+    rdfs:label "Code NUTS niveau 3"@fr,
+        "NUTS code niveau 3"@nl,
+        "NUTS code level 3"@en,
+        "NUTS Code Ebene 3"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_NUTS_LVL3" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/CD_PROPERTY> a owl:DatatypeProperty ;
+    rdfs:label "Nom de la variable mesurée"@fr,
+        "Berekenede variabele naam"@nl,
+        "Measured variable name"@en,
+        "Name der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_PROPERTY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5718/MS_VALUE> a owl:DatatypeProperty ;
+    rdfs:label "Valeur de la variable mesurée"@fr,
+        "Waarde van de berekenede variabele"@nl,
+        "Measured variable value"@en,
+        "Wert der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5718 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_VALUE" .
+
+sb:jeu_5716 a owl:Class ;
+    rdfs:label "HVD – Taux brut de natalité"@fr,
+        "HVD - Brutogeboortecijfer"@nl,
+        "HVD - Crude birth rate"@en,
+        "HVD - Bruttogeburtenziffer"@de ;
+    skos:definition "Taux brut de natalité selon l’âge de la mère."@fr,
+        "Brutogeboortecijfer volgens leeftijd van de moeder."@nl,
+        "Crude birth rate by mother’s age"@en,
+        "Bruttogeburtenziffer nach dem Alter der Mutter."@de ;
+    skos:notation "5716" ;
+    dct:source <https://statbel.fgov.be/de/open-data/hvd-bruttogeburtenziffer>,
+        <https://statbel.fgov.be/en/open-data/hvd-crude-birth-rate>,
+        <https://statbel.fgov.be/fr/open-data/hvd-taux-brut-de-natalite>,
+        <https://statbel.fgov.be/nl/open-data/hvd-brutogeboortecijfer> ;
+    dct:temporal "1992-01-01 / 2022-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/ID_CUBE> a owl:DatatypeProperty ;
+    rdfs:label "ID Cube"@fr,
+        "Kubus ID"@nl,
+        "Cube ID"@en,
+        "Würfel ID"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range xsd:string ;
+    skos:notation "ID_CUBE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année de référence"@fr,
+        "Referentiejaar"@nl,
+        "Reference year"@en,
+        "Bezugsjahr"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/CD_AGE> a owl:ObjectProperty ;
+    rdfs:label "Age"@fr,
+        "Leeftijd"@nl,
+        "Age"@en,
+        "Alter"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_AGE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/CD_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis de la commune"@fr,
+        "Refnis-code van de gemeente"@nl,
+        "Refnis code of the municipality"@en,
+        "Refnis-Code der Gemeinde"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/CD_NUTS> a owl:ObjectProperty ;
+    rdfs:label "Code NUTS"@fr,
+        "NUTS code"@nl,
+        "NUTS code"@en,
+        "NUTS Code"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_NUTS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/CD_NUTS_LEVEL> a owl:ObjectProperty ;
+    rdfs:label "Niveau du code NUTS"@fr,
+        "NUTS code niveau"@nl,
+        "NUTS code level"@en,
+        "NUTS Code Ebene"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_NUTS_LEVEL" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/CD_PROPERTY> a owl:DatatypeProperty ;
+    rdfs:label "Nom de la variable mesurée"@fr,
+        "Berekenede variabele naam"@nl,
+        "Measured variable name"@en,
+        "Name der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_PROPERTY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5716/MS_VALUE> a owl:DatatypeProperty ;
+    rdfs:label "Valeur de la variable mesurée"@fr,
+        "Waarde van de berekenede variabele"@nl,
+        "Measured variable value"@en,
+        "Wert der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5716 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_VALUE" .
+
+sb:jeu_4239 a owl:Class ;
+    rdfs:label "Population en situation de cohabitation légale"@fr,
+        "Wettelijk samenwonende bevolking"@nl,
+        "Population in legal cohabitation"@en ;
+    skos:definition "Nombre de personnes en situation de cohabitation légale au 1er janvier"@fr,
+        "Aantal personen die wettelijk samenwonen op 1 januari"@nl,
+        "Number of persons in legal cohabitation on January 1"@en ;
+    skos:notation "4239" ;
+    dct:source <https://statbel.fgov.be/en/open-data/population-legal-cohabitation>,
+        <https://statbel.fgov.be/fr/open-data/population-en-situation-de-cohabitation-legale>,
+        <https://statbel.fgov.be/nl/open-data/wettelijk-samenwonende-bevolking> ;
+    dct:temporal "2001-01-01 / 2024-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4239/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année"@fr,
+        "Jaar"@nl,
+        "Year"@en ;
+    rdfs:domain sb:jeu_4239 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4239/CD_RGN_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Région (code)"@fr,
+        "Gewest (code)"@nl,
+        "Region (code)"@en ;
+    rdfs:domain sb:jeu_4239 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_RGN_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4239/CD_SEX> a owl:ObjectProperty ;
+    rdfs:label "Sexe"@fr,
+        "Geslacht"@nl,
+        "Gender"@en ;
+    rdfs:domain sb:jeu_4239 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_SEX" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4239/CD_AGE> a owl:ObjectProperty ;
+    rdfs:label "Age (code)"@fr,
+        "Leeftijd (code)"@nl,
+        "Age (code)"@en ;
+    rdfs:domain sb:jeu_4239 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_AGE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4239/CD_NATLTY> a owl:ObjectProperty ;
+    rdfs:label "Nationalité (code)"@fr,
+        "Nationaliteits (code)"@nl,
+        "Nationality (code)"@en ;
+    rdfs:domain sb:jeu_4239 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_NATLTY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4239/FL_COHAB> a owl:DatatypeProperty ;
+    rdfs:label "Cohabitant légal (flag)"@fr,
+        "Wettelijk samenwonend (flag)"@nl,
+        "Legal cohabitation (flag)"@en ;
+    rdfs:domain sb:jeu_4239 ;
+    skos:notation "FL_COHAB" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4239/MS_COUNT> a owl:DatatypeProperty ;
+    rdfs:label "Nombre d'individus"@fr,
+        "Aantal personen"@nl,
+        "Number of individuals"@en ;
+    rdfs:domain sb:jeu_4239 ;
+    skos:notation "MS_COUNT" .
+
+sb:jeu_2680 a owl:Class ;
+    rdfs:label "Causes de décès par mois, sexe, groupe d'âge et région"@fr,
+        "Doodsoorzaken per maand, geslacht, leeftijdsgroep en gewest"@nl,
+        "Causes of death by month, sex, age group and region"@en,
+        "Todesursachen nach Monat, Geschlecht, Altersgruppe und Region"@de ;
+    skos:definition "Causes de décès par mois, sexe, groupe d'âge et région"@fr,
+        "Doodsoorzaken per maand, geslacht, leeftijdsgroep en gewest"@nl,
+        "Number of deaths per month by place of death"@en,
+        "Todesursachen nach Monat, Geschlecht, Altersgruppe und Region"@de ;
+    skos:notation "2680" ;
+    dct:source <https://statbel.fgov.be/de/open-data/todesursachen-nach-monat-geschlecht-altersgruppe-und-region>,
+        <https://statbel.fgov.be/en/open-data/causes-death-month-sex-age-group-and-region>,
+        <https://statbel.fgov.be/fr/open-data/causes-de-deces-par-mois-sexe-groupe-dage-et-region>,
+        <https://statbel.fgov.be/nl/open-data/doodsoorzaken-maand-geslacht-leeftijdsgroep-en-gewest> ;
+    dct:temporal "2009-01-01 / 2023-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_2680/CD_RGN_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Région"@fr,
+        "Gewest"@nl,
+        "Region"@en ;
+    rdfs:domain sb:jeu_2680 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_RGN_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_2680/MM> a owl:ObjectProperty ;
+    rdfs:label "Mois"@fr,
+        "Maand"@nl,
+        "Month"@en ;
+    rdfs:domain sb:jeu_2680 ;
+    rdfs:range sb:Periode ;
+    skos:notation "MM" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_2680/YYYY> a owl:ObjectProperty ;
+    rdfs:label "Année"@fr,
+        "Jaar"@nl,
+        "Year"@en ;
+    rdfs:domain sb:jeu_2680 ;
+    rdfs:range sb:Periode ;
+    skos:notation "YYYY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_2680/CD_AGE> a owl:ObjectProperty ;
+    rdfs:label "Groupe d'âge"@fr,
+        "Leeftijdsgroep"@nl,
+        "Age group"@en ;
+    rdfs:domain sb:jeu_2680 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_AGE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_2680/MS_SEX_> a owl:ObjectProperty ;
+    rdfs:label "Sexe M=homme F=femme"@fr,
+        "Geslacht M=man F=vrouw"@nl,
+        "Sex (M=male F=female)"@en ;
+    rdfs:domain sb:jeu_2680 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "MS_SEX_" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_2680/CHAP_COD> a owl:ObjectProperty ;
+    rdfs:label "Cause de décès"@fr,
+        "Doodsoorzaak"@nl,
+        "Cause of death"@en ;
+    rdfs:domain sb:jeu_2680 ;
+    rdfs:range skos:Concept ;
+    sb:listeDeValeurs sb:ChapitresCIM10 ;
+    skos:notation "CHAP_COD" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_2680/COUNT> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de décès"@fr,
+        "Aantal sterftes"@nl,
+        "Number of deaths"@en ;
+    rdfs:domain sb:jeu_2680 ;
+    skos:notation "COUNT" .
+
+sb:ChapitresCIM10 a skos:ConceptScheme ;
+    skos:prefLabel "Cause de décès"@fr,
+        "Doodsoorzaak"@nl,
+        "Cause of death"@en ;
+    skos:notation "ChapitresCIM10" ;
+    dct:source <https://statbel.fgov.be/fr/open-data/causes-de-deces-par-mois-sexe-groupe-dage-et-region> .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/A00_B99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "A00-B99" ;
+    skos:prefLabel "Maladies infectieuses et parasitaires"@fr,
+        "Bepaalde infectieziekten en parasitaire aandoeningen"@nl,
+        "Certain infectious and parasitic diseases"@en,
+        "Bestimmte infektiöse und parasitäre Krankheiten"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/C00_D48> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "C00-D48" ;
+    skos:prefLabel "Tumeurs"@fr,
+        "Nieuwvormingen"@nl,
+        "Neoplasms"@en,
+        "Neubildungen"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/D50_D89> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "D50-D89" ;
+    skos:prefLabel "Maladies du sang et des organes hématopoïétiques et certains troubles du système immunitaire"@fr,
+        "Ziekten van bloed en bloedvormende organen en bepaalde aandoeningen van immuunsysteem"@nl,
+        "Diseases of the blood and blood-forming organs and certain disorders involving the immune mechanism"@en,
+        "Krankheiten des Blutes und der blutbildenden Organe sowie bestimmte Störungen mit Beteiligung des Immunsystems"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/E00_E90> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "E00-E90" ;
+    skos:prefLabel "Maladies endocriniennes, nutritionnelles et métaboliques"@fr,
+        "Endocriene ziekten en voedings-en stofwisselingsstoornissen"@nl,
+        "Endocrine, nutritional and metabolic diseases"@en,
+        "Endokrine, Ernährungs- und Stoffwechselkrankheiten"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/F00_F99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "F00-F99" ;
+    skos:prefLabel "Troubles mentaux et du comportement"@fr,
+        "Psychische stoornissen en gedragsstoornissen"@nl,
+        "Mental and behavioural disorders"@en,
+        "Psychische und Verhaltensstörungen"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/G00_G99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "G00-G99" ;
+    skos:prefLabel "Maladies du système nerveux et des organes des sens"@fr,
+        "Ziekten van zenuwstelsel"@nl,
+        "Diseases of the nervous system"@en,
+        "Krankheiten des Nervensystems"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/H00_H59> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "H00-H59" ;
+    skos:prefLabel "Maladies de l'oeil et de ses annexes"@fr,
+        "Ziekten van oog en annexen"@nl,
+        "Diseases of the eye and adnexa"@en,
+        "Krankheiten des Auges und der Augenanhangsgebilde"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/H60_H95> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "H60-H95" ;
+    skos:prefLabel "Maladies de l'oreille et de l'apophyse mastoïde"@fr,
+        "Ziekten van oor en processusmastoideus"@nl,
+        "Diseases of the ear and mastoid process"@en,
+        "Krankheiten des Ohres und des Warzenfortsatzes"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/I00_I99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "I00-I99" ;
+    skos:prefLabel "Maladies de l'appareil circulatoire"@fr,
+        "Ziekten van hart- en vaatstelsel"@nl,
+        "Diseases of the circulatory system"@en,
+        "Krankheiten des Kreislaufsystems"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/J00_J99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "J00-J99" ;
+    skos:prefLabel "Maladies de l'appareil respiratoire"@fr,
+        "Ziekten van ademhalingsstelsel"@nl,
+        "Diseases of the respiratory system"@en,
+        "Krankheiten des Atmungssystems"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/K00_K93> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "K00-K93" ;
+    skos:prefLabel "Maladies de l'appareil digestif"@fr,
+        "Ziekten van spijsverteringsstelsel"@nl,
+        "Diseases of the digestive system"@en,
+        "Krankheiten des Verdauungssystems"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/L00_L99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "L00-L99" ;
+    skos:prefLabel "Maladies de la peau et du tissu cellulaire sous-cutané"@fr,
+        "Ziekten van huid en subcutis"@nl,
+        "Diseases of the skin and subcutaneous tissue"@en,
+        "Krankheiten der Haut und der Unterhaut"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/M00_M99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "M00-M99" ;
+    skos:prefLabel "Maladies du système ostéo-articulaire. des muscles et du tissu conjonctif"@fr,
+        "Ziekten van botspierstelsel en bindweefsel"@nl,
+        "Diseases of the musculoskeletal system and connective tissue"@en,
+        "Krankheiten des Muskel-Skelett-Systems und des Bindegewebes"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/N00_N99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "N00-N99" ;
+    skos:prefLabel "Maladies de l'appareil génito-urinaire"@fr,
+        "Ziekten van urogenitaal stelsel"@nl,
+        "Diseases of the genitourinary system"@en,
+        "Krankheiten des Urogenitalsystems"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/O00_O99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "O00-O99" ;
+    skos:prefLabel "Grossesse. accouchement et puerpéralité"@fr,
+        "Zwangerschap, bevalling en kraambed"@nl,
+        "Pregnancy, childbirth and the puerperium"@en,
+        "Schwangerschaft, Geburt und Wochenbett"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/P00_P96> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "P00-P96" ;
+    skos:prefLabel "Certaines affections dont l'origine se situe dans la période périnatale"@fr,
+        "Bepaalde aandoeningen die hun oorsprong hebben in perinatale periode"@nl,
+        "Certain conditions originating in the perinatal period"@en,
+        "Bestimmte Zustände, die ihren Ursprung in der Perinatalperiode haben"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/Q00_Q99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "Q00-Q99" ;
+    skos:prefLabel "Malformations congénitales et anomalies chromosomiques"@fr,
+        "Congenitale afwijkingen, misvormingen en chromosoomafwijkingen"@nl,
+        "Congenital malformations, deformations and chromosomal abnormalities"@en,
+        "Angeborene Fehlbildungen, Deformitäten und Chromosomenanomalien"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/R00_R99> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "R00-R99" ;
+    skos:prefLabel "Symptômes. signes et résultats anormaux d'examens cliniques et de laboratoire. non classés ailleurs"@fr,
+        "Symptomen, afwijkende klinische bevindingen en laboratoriumuitslagen, niet elders geclassificeerd"@nl,
+        "Symptoms, signs and abnormal clinical and laboratory findings, not elsewhere classified"@en,
+        "Symptome und abnorme klinische und Laborbefunde, die anderenorts nicht klassifiziert sind"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/U071_U072> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "U071-U072" ;
+    skos:prefLabel "COVID-19"@fr,
+        "COVID-19"@nl,
+        "COVID-19"@en,
+        "COVID-19"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/U00_U49> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "U00-U49" ;
+    skos:prefLabel "Codes d'utilisation particulière (excl. COVID-19)"@fr,
+        "Codes voor speciaal gebruik (excl. COVID-19)"@nl,
+        "Codes for special purposes (Excl. COVID-19)"@en,
+        "Codes für besondere Zwecke (excl. COVID-19)"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#ChapitresCIM10/V01_Y98> a skos:Concept ;
+    skos:inScheme sb:ChapitresCIM10 ;
+    skos:topConceptOf sb:ChapitresCIM10 ;
+    skos:notation "V01-Y98" ;
+    skos:prefLabel "Causes externes de morbidité et de mortalité"@fr,
+        "Uitwendige oorzaken van ziekte en sterfte"@nl,
+        "External causes of morbidity and mortality"@en,
+        "Äußere Ursachen von Morbidität und Mortalität"@de .
+
+sb:jeu_6890 a owl:Class ;
+    rdfs:label "Evolution mensuelle des entreprises assujetties à la TVA selon la NACE 2025"@fr,
+        "Maandevolutie van de btw-plichtige ondernemingen volgens NACE 2025"@nl ;
+    skos:definition "Evolution mensuelle des entreprises assujetties à la TVA selon la NACE 2025 – 45 jours après la période de référence"@fr,
+        "Maandevolutie van de btw-plichtige ondernemingen volgens NACE 2025 – 45 dagen na de referentieperiode"@nl ;
+    skos:notation "6890" ;
+    dct:source <https://statbel.fgov.be/fr/open-data/evolution-mensuelle-des-entreprises-assujetties-la-tva-selon-la-nace-2025>,
+        <https://statbel.fgov.be/nl/open-data/maandevolutie-van-de-btw-plichtige-ondernemingen-volgens-nace-2025> ;
+    dct:temporal "2025-01-01 / 2026-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année"@fr,
+        "Jaar"@nl,
+        "Year"@en,
+        "Jahr"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    rdfs:range sb:Periode ;
+    skos:notation "YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/MONTH> a owl:ObjectProperty ;
+    rdfs:label "Mois"@fr,
+        "Maand"@nl,
+        "Month"@en,
+        "Monat"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    rdfs:range sb:Periode ;
+    skos:notation "MONTH" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/NACE1> a owl:ObjectProperty ;
+    rdfs:label "Section Nace"@fr,
+        "NACE-sectie"@nl,
+        "NACE section"@en,
+        "NACE-Abschnitt"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "NACE1" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/NACE2> a owl:ObjectProperty ;
+    rdfs:label "Nace (2 digits)"@fr,
+        "NACE (2 cijfers)"@nl,
+        "NACE (2 digits)"@en,
+        "NACE (2 Zahlen)"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "NACE2" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/CD_REGION> a owl:ObjectProperty ;
+    rdfs:label "Code Région"@fr,
+        "Code gewest"@nl,
+        "Region code"@en,
+        "Code der Region"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REGION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/REGISTRATIONS_BOP> a owl:DatatypeProperty ;
+    rdfs:label "Nombre d’entreprises Assujetties en début de période pour la section, Nace 2 digits, la région, le type et la période considérées (mois et année)"@fr,
+        "Aantal btw-plichtige ondernemingen aan het begin van de periode voor de sectie, NACE (2 cijfers), het gewest, het type en de beschouwde periode (maand en jaar)"@nl,
+        "Number of registered units at the beginning of the period for the section, NACE 2 digits, the region, the type and the considered period (month and year)"@en,
+        "Anzahl der mehrwertsteuerpflichtigen Unternehmen zu Beginn des Zeitraums für den Abschnitt, die NACE (2 Ziffern), die Region, die Art des Unternehmens und den betrachteten Zeitraum (Monat und Jahr)"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    skos:notation "REGISTRATIONS_BOP" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/FIRST_REGISTRATIONS> a owl:DatatypeProperty ;
+    rdfs:label "Nombre d’assujettis en fin de mois"@fr,
+        "Aantal btw-plichtigen aan het einde van de maand"@nl,
+        "Number of registered units at the end of the month"@en,
+        "Anzahl der Mehrwertsteuerpflichtigen am Ende des Monats"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    skos:notation "FIRST_REGISTRATIONS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/RE_REGISTRATIONS> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de ré-assujettissements au cours du mois"@fr,
+        "Aantal wederonderwerpingen in de loop van de maand"@nl,
+        "Number of re-registrations during the month"@en,
+        "Anzahl der erneuten Eintragungen als Mehrwertsteuerpflichtige während des Monats"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    skos:notation "RE_REGISTRATIONS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/DEREGISTRATIONS> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de radiations au cours du mois"@fr,
+        "Aantal schrappingen in de loop van de maand"@nl,
+        "Number of de-registrations during the month"@en,
+        "Anzahl der Streichungen während des Monats"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    skos:notation "DEREGISTRATIONS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/EMIGRATIONS> a owl:DatatypeProperty ;
+    rdfs:label "Nombre d’entreprises ayant quitté la Nace (2 digits), la section ou la région"@fr,
+        "Aantal ondernemingen die de NACE (2 cijfers), de sectie of het gewest hebben verlaten"@nl,
+        "Number of enterprises that left the NACE (2 digits), the section or the region"@en,
+        "Anzahl der Unternehmen, die die NACE (2 Ziffern), den Abschnitt oder die Region verlassen haben"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    skos:notation "EMIGRATIONS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/IMMIGRATIONS> a owl:DatatypeProperty ;
+    rdfs:label "Nombre d’entreprises arrivant dans la Nace (2 digits), la section ou la région"@fr,
+        "Aantal ondernemingen die in de NACE (2 cijfers), de sectie of het gewest zijn gekomen"@nl,
+        "Number of enterprises entering the NACE (2 digits), the section or the region"@en,
+        "Anzahl der Unternehmen, die in die NACE (2 Ziffern), den Abschnitt oder die Region eingetreten sind"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    skos:notation "IMMIGRATIONS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6890/REGISTRATIONS_EOP> a owl:DatatypeProperty ;
+    rdfs:label "Nombre d’entreprises Assujetties en fin de période pour la section, Nace 2 digits,la région, le type et la période considérées (mois et année)"@fr,
+        "Aantal btw-plichtige ondernemingen aan het einde van de periode voor de sectie, NACE (2 cijfers), het gewest, het type en de beschouwde periode (maand en jaar)"@nl,
+        "Number of registered units at the end of the period for the section, NACE 2 digits, the region, the type and the considered period (month and year)"@en,
+        "Anzahl der mehrwertsteuerpflichtigen Unternehmen am Ende des Zeitraums für den Abschnitt, die NACE (2 Ziffern), die Region, die Art des Unternehmens und den betrachteten Zeitraum (Monat und Jahr)"@de ;
+    rdfs:domain sb:jeu_6890 ;
+    skos:notation "REGISTRATIONS_EOP" .
+
+sb:jeu_4027 a owl:Class ;
+    rdfs:label "Évolution mensuelle des faillites par NACE"@fr,
+        "Maandevolutie van de faillissementen volgens NACE"@nl,
+        "Monthly evolution of bankruptcies according to NACE"@en,
+        "Monatliche Entwicklung der Konkurse nach NACE"@de ;
+    skos:definition "Évolution mensuelle des faillites par NACE - 15 jours après la période de référence"@fr,
+        "Maandevolutie van de faillissementen volgens NACE - 15 dagen na de referentieperiode"@nl,
+        "Monthly evolution of bankruptcies according to NACE - 15 days after the reference period"@en,
+        "Monatliche Entwicklung der Konkurse nach NACE - 15 Tage nach dem Bezugszeitraum"@de ;
+    skos:notation "4027" ;
+    dct:source <https://statbel.fgov.be/de/open-data/monatliche-entwicklung-der-konkurse-nach-nace>,
+        <https://statbel.fgov.be/en/open-data/monthly-evolution-bankruptcies-according-nace>,
+        <https://statbel.fgov.be/fr/open-data/evolution-mensuelle-des-faillites-par-nace>,
+        <https://statbel.fgov.be/nl/open-data/maandevolutie-van-de-faillissementen-volgens-nace> ;
+    dct:temporal "2005-01-01 / 2026-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/MS_COUNTOF_BANKRUPTCIES> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de faillites"@fr,
+        "Aantal faillissementen"@nl,
+        "Number of bankruptcies"@en,
+        "Zahl der Konkurse"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_COUNTOF_BANKRUPTCIES" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/MS_COUNTOF_FULL_TIME_WORKERS> a owl:DatatypeProperty ;
+    rdfs:label "Pertes emploi à temps plein"@fr,
+        "Verlies van fulltime banen"@nl,
+        "Losses of full-time jobs"@en,
+        "Verlust von Vollzeitarbeitsplätzen"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_COUNTOF_FULL_TIME_WORKERS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/MS_COUNTOF_PART_TIME_WORKERS> a owl:DatatypeProperty ;
+    rdfs:label "Pertes emploi à temps partiel"@fr,
+        "Verlies van parttime banen"@nl,
+        "Losses of part-time jobs"@en,
+        "Verlust von Teilzeitarbeitsplätzen"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_COUNTOF_PART_TIME_WORKERS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/MS_COUNTOF_SELF_EMPLOYED_WORKERS> a owl:DatatypeProperty ;
+    rdfs:label "Pertes d'emploi employeurs salariés"@fr,
+        "Banenverlies van loontrekkende werkgevers"@nl,
+        "Job losses of salaried employers"@en,
+        "Verlust von Arbeitsplätzen von Arbeitgebern, die ein Gehalt beziehen"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_COUNTOF_SELF_EMPLOYED_WORKERS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/MS_COUNTOF_WORKERS> a owl:DatatypeProperty ;
+    rdfs:label "Pertes d'emploi total"@fr,
+        "Totaal banenverlies"@nl,
+        "Total job losses"@en,
+        "Gesamtverlust von Arbeitsplätzen"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_COUNTOF_WORKERS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_MONTH> a owl:ObjectProperty ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_MONTH" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_EMPLOYMENT_CLASS> a owl:DatatypeProperty ;
+    rdfs:label "Classe de taille des salariés (code)"@fr,
+        "Grootteklasse werknemers (code)"@nl,
+        "Size class number of employees (code)"@en,
+        "Größenklasse der Beschäftigtenzahl (code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "CD_EMPLOYMENT_CLASS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_LEGAL_FORM> a owl:DatatypeProperty ;
+    rdfs:label "Type d’entreprise/forme jurid. (code)"@fr,
+        "Type onderneming/rechtsvorm (code)"@nl,
+        "Type of enterprise / legal form (code)"@en,
+        "Art des Unternehmens/ Rechtsform (code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "CD_LEGAL_FORM" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_MUNTY_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Commune (code)"@fr,
+        "Gemeente (code)"@nl,
+        "Municipality (code)"@en,
+        "Gemeinde (code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_MUNTY_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_DSTR_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Arrondissement (code)"@fr,
+        "Arrondissement (code)"@nl,
+        "Administrative district (code)"@en,
+        "Bezirk (code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_DSTR_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_PROV_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Province (code)"@fr,
+        "Province (code)"@nl,
+        "Province (code)"@en,
+        "Provinz (code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_PROV_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_RGN_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Région (code)"@fr,
+        "Gewest (code)"@nl,
+        "Region (code)"@en,
+        "Region (code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_RGN_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_NACE_REV2_CLASS> a owl:ObjectProperty ;
+    rdfs:label "Activité écon. NACE 2008 - Classe (Code)"@fr,
+        "Econ. activiteit NACE 2008 - Klasse (Code)"@nl,
+        "Economic activity NACE 2008 - Class (Code)"@en,
+        "Wirtschaftliche Tätigkeit NACE 2008 - Klasse (Code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "CD_NACE_REV2_CLASS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/TX_NACE_REV2_CLASS> a owl:ObjectProperty ;
+    rdfs:label "Activité écon. NACE 2008 - Classe (Code)"@fr,
+        "Econ. activiteit NACE 2008 - Klasse (Code)"@nl,
+        "Economic activity NACE 2008 - Class (Code)"@en,
+        "Wirtschaftliche Tätigkeit NACE 2008 - Klasse (Code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "TX_NACE_REV2_CLASS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/TX_NACE_REV2_GROUP> a owl:ObjectProperty ;
+    rdfs:label "Activité écon. NACE 2008 - Groupe (Code)"@fr,
+        "Econ. activiteit NACE 2008 - Groep (Code)"@nl,
+        "Economic activity NACE 2008 - Group (Code)"@en,
+        "Wirtschaftliche Tätigkeit NACE 2008 - Gruppe (Code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "TX_NACE_REV2_GROUP" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/TX_NACE_REV2_DIVISION> a owl:ObjectProperty ;
+    rdfs:label "Activité écon. NACE 2008 - Division (Code)"@fr,
+        "Econ. activiteit NACE 2008 - Afdeling (Code)"@nl,
+        "Economic activity NACE 2008 - Division (Code)"@en,
+        "Wirtschaftliche Tätigkeit NACE 2008 - Abteilung (Code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "TX_NACE_REV2_DIVISION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/TX_NACE_REV2_SECTION> a owl:ObjectProperty ;
+    rdfs:label "Activité écon. NACE 2008 - Section (Code)"@fr,
+        "Econ. activiteit NACE 2008 - Sectie (Code)"@nl,
+        "Economic activity NACE 2008 - Section (Code)"@en,
+        "Wirtschaftliche Tätigkeit NACE 2008 - Sektion (Code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "TX_NACE_REV2_SECTION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4027/CD_COMPANY_DURATION> a owl:DatatypeProperty ;
+    rdfs:label "La durée de vie de l'entreprise (code)"@fr,
+        "Levensduur onderneming (code)"@nl,
+        "Enterprise’s lifespan (code)"@en,
+        "Bestandsdauer des Unternehmens (code)"@de ;
+    rdfs:domain sb:jeu_4027 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_COMPANY_DURATION" .
+
+sb:jeu_5726 a owl:Class ;
+    rdfs:label "HVD - Commerce de détail selon le secteur d’activité (NACE)"@fr,
+        "HVD - Detailhandel volgens activiteitssector (NACE)"@nl,
+        "HVD - Retail trade by activity sector (NACE)"@en,
+        "HVD - Einzelhandel nach Wirtschaftszweig (NACE)"@de ;
+    skos:definition "Informations sur le volume et la valeur du chiffre d'affaires dans le secteur global (= tout le commerce de détail, à l’exception des véhicules automobiles et des motocycles) et 14 sous-secteurs."@fr,
+        "Informatie over het volume en de waarde van de omzet in de totale sector (= alle detailhandel, met uitzondering van de handel in motorvoertuigen en motorfietsen) en 14 subsectoren."@nl,
+        "Information on the volume and value of sales in the overall sector (= all retail trade, excluding motor vehicles and motorcycles) and 14 sub-sectors."@en,
+        "Aufschluss über Volumen und Wert des Umsatzes im Gesamtsektor (= gesamter Einzelhandel, ohne Kraftfahrzeuge und Krafträdern) und in 14 Teilsektoren"@de ;
+    skos:notation "5726" ;
+    dct:source <https://statbel.fgov.be/de/open-data/hvd-einzelhandel-nach-wirtschaftszweig-nace>,
+        <https://statbel.fgov.be/en/open-data/hvd-retail-trade-activity-sector-nace>,
+        <https://statbel.fgov.be/fr/open-data/hvd-commerce-de-detail-selon-le-secteur-dactivite-nace>,
+        <https://statbel.fgov.be/nl/open-data/hvd-detailhandel-volgens-activiteitssector-nace> ;
+    dct:temporal "2006-01-01 / 2024-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/CD_FREQ> a owl:DatatypeProperty ;
+    rdfs:label "Fréquence de calcul"@fr,
+        "Berekeningsfrequentie"@nl,
+        "Calculation frequency"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_FREQ" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/CD_REF_AREA> a owl:ObjectProperty ;
+    rdfs:label "Zone géographique de référence"@fr,
+        "Geografisch referentiegebied"@nl,
+        "Geographic reference area"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REF_AREA" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/CD_SEASONAL_ADJUST> a owl:DatatypeProperty ;
+    rdfs:label "Code d'ajustement des effets de calendrier/saisonniers"@fr,
+        "Aanpassingscode voor kalender-/seizoeneffecten"@nl,
+        "Adjustment code for calendar/seasonal effects"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_SEASONAL_ADJUST" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/CD_INDICATOR> a owl:DatatypeProperty ;
+    rdfs:label "Code d'indice de chiffre d'affaire calculé"@fr,
+        "Berekende omzetindexcode"@nl,
+        "Calculated turnover index code"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_INDICATOR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/CD_ACTIVITY> a owl:ObjectProperty ;
+    rdfs:label "Code d'activité"@fr,
+        "Activiteitscode"@nl,
+        "Activity code"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range sb:ActiviteEconomique ;
+    skos:notation "CD_ACTIVITY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/CD_BASE_PER> a owl:DatatypeProperty ;
+    rdfs:label "Année de base"@fr,
+        "Basisjaar"@nl,
+        "Reference year"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_BASE_PER" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/DT_TIME_PERIOD> a owl:ObjectProperty ;
+    rdfs:label "Période de référence"@fr,
+        "Referentieperiode"@nl,
+        "Time period"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range sb:Periode ;
+    skos:notation "DT_TIME_PERIOD" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5726/MS_OBS_VALUE> a owl:DatatypeProperty ;
+    rdfs:label "Valeur calculée"@fr,
+        "Berekende waarde"@nl,
+        "Calculated value"@en ;
+    rdfs:domain sb:jeu_5726 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_OBS_VALUE" .
+
+sb:jeu_5719 a owl:Class ;
+    rdfs:label "HVD – Indice des prix à la consommation harmonisé (IPCH) des prix des biens et services achetés par les ménages"@fr,
+        "HVD - Geharmoniseerde consumptieprijsindex (HICP) voor goederen en diensten gekocht door huishoudens"@nl,
+        "HVD – Harmonised Index of Consumer Prices (HICP) for goods and services purchased by households"@en,
+        "HVD - Harmonisierter Verbraucherpreisindex (HVPI) für die von privaten Haushalten gekauften Waren und Dienstleistungen"@de ;
+    skos:definition "L’indice des prix à la consommation harmonisé (IPCH) est un indicateur économique qui a pour objectif de mesurer l’évolution au fil du temps des prix des biens et services achetés par les ménages. L’IPCH permet une mesure comparable de l’inflation à travers les différents pays européens ainsi que les pays candidats à l’accession à l’Union Européenne."@fr,
+        "De geharmoniseerde consumptieprijsindex (HICP) is een economische indicator die als doel heeft de prijsevolutie doorheen de tijd te meten van consumptieve goederen en diensten die door de Belgische huishoudens worden gekocht. De HICP biedt een vergelijkbare meting voor de inflatie tussen verschillende Europese landen en de landen die kandidaat zijn voor toetreding tot de Europese Unie."@nl,
+        "The Harmonised Index of Consumer Prices (HICP) is an economic indicator that measures changes over time in the prices of goods and services purchased by households. The HICP provides a comparable measure of inflation across the various European countries and the candidate countries for accession to the European Union."@en,
+        "Der Harmonisierte Verbraucherpreisindex (HVPI) ist ein Wirtschaftsindikator, der die Preisentwicklung von Waren und Dienstleistungen, die von privaten Haushalten gekauft werden, im Laufe der Zeit messen soll. Der HVPI ermöglicht eine vergleichbare Messung der Inflation in den verschiedenen europäischen Ländern sowie in den Ländern, die sich um den Beitritt zur Europäischen Union bewerben."@de ;
+    skos:notation "5719" ;
+    dct:source <https://statbel.fgov.be/de/open-data/hvd-harmonisierter-verbraucherpreisindex-hvpi-fuer-die-von-privaten-haushalten-gekauften>,
+        <https://statbel.fgov.be/en/open-data/hvd-harmonised-index-consumer-prices-hicp-goods-and-services-purchased-households>,
+        <https://statbel.fgov.be/fr/open-data/hvd-indice-des-prix-la-consommation-harmonise-ipch-des-prix-des-biens-et-services-achetes>,
+        <https://statbel.fgov.be/nl/open-data/hvd-geharmoniseerde-consumptieprijsindex-hicp-voor-goederen-en-diensten-gekocht-door> ;
+    dct:temporal "1996-01-01 / 2026-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5719/NM_YR> a owl:ObjectProperty ;
+    rdfs:label "Année"@fr,
+        "Jaar"@nl,
+        "Year"@en ;
+    rdfs:domain sb:jeu_5719 ;
+    rdfs:range sb:Periode ;
+    skos:notation "NM_YR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5719/NM_MTH> a owl:ObjectProperty ;
+    rdfs:label "Mois"@fr,
+        "Maand"@nl,
+        "Month"@en ;
+    rdfs:domain sb:jeu_5719 ;
+    rdfs:range sb:Periode ;
+    skos:notation "NM_MTH" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5719/CD_COICOP> a owl:DatatypeProperty ;
+    rdfs:label "Groupe COICOP"@fr,
+        "COICOP groep"@nl,
+        "COICOP group"@en ;
+    rdfs:domain sb:jeu_5719 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_COICOP" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5719/NM_CD_COICOP_LVL> a owl:DatatypeProperty ;
+    rdfs:label "Niveau COICOP de la mesure"@fr,
+        "COICOP-niveau van de consumptieprijsindex"@nl,
+        "COICOP level of the measure"@en ;
+    rdfs:domain sb:jeu_5719 ;
+    rdfs:range xsd:string ;
+    skos:notation "NM_CD_COICOP_LVL" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5719/MS_WT_HICP> a owl:DatatypeProperty ;
+    rdfs:label "Pondération"@fr,
+        "Weging"@nl,
+        "Weight"@en ;
+    rdfs:domain sb:jeu_5719 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_WT_HICP" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5719/MS_IDX_HICP> a owl:DatatypeProperty ;
+    rdfs:label "Indice des prix à la consommation harmonisé"@fr,
+        "Geharmoniseerde consumptieprijsindex"@nl,
+        "Harmonised Index of Consumer Prices"@en ;
+    rdfs:domain sb:jeu_5719 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_IDX_HICP" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5719/MS_IDX_HICP_CT> a owl:DatatypeProperty ;
+    rdfs:label "Indice des prix à la consommation harmonisé à taux de taxation constants"@fr,
+        "Geharmoniseerde consumptieprijsindex met constante belastingvoet"@nl,
+        "Harmonised Index of Consumer Prices at constant tax rates"@en ;
+    rdfs:domain sb:jeu_5719 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_IDX_HICP_CT" .
+
+sb:jeu_5720 a owl:Class ;
+    rdfs:label "HVD - Taux d’emploi de la population âgées de 20 à 64 ans"@fr,
+        "HVD - Werkgelegenheidsgraad van de bevolking van 20 tot 64 jaar"@nl,
+        "HVD - Employment rate of people aged 20 to 64"@en,
+        "HVD - Beschäftigungsquote der Bevölkerung im Alter von 20 bis 64 Jahren"@de ;
+    skos:definition "Taux d’emploi des personnes âgées de 20 à 64 ans et pourcentage de travail à temps partiel des personnes âgées de 20 à 64 ans."@fr,
+        "Werkgelegenheidsgraad van personen van 20 tot 64 jaar en percentage deeltijdwerk van personen van 20 tot 64 jaar."@nl,
+        "Employment rate of people aged 20 to 64 and percentage of part-time work of people aged 20 to 64"@en,
+        "Beschäftigungsquote der 20- bis 64-Jährigen und Anteil der Teilzeitbeschäftigten an der Bevölkerung im Alter von 20 bis 64 Jahren."@de ;
+    skos:notation "5720" ;
+    dct:source <https://statbel.fgov.be/de/open-data/hvd-beschaeftigungsquote-der-bevoelkerung-im-alter-von-20-bis-64-jahren>,
+        <https://statbel.fgov.be/en/open-data/hvd-employment-rate-people-aged-20-64>,
+        <https://statbel.fgov.be/fr/open-data/hvd-taux-demploi-de-la-population-agees-de-20-64-ans>,
+        <https://statbel.fgov.be/nl/open-data/hvd-werkgelegenheidsgraad-van-de-bevolking-van-20-tot-64-jaar> ;
+    dct:temporal "2021-01-01 / 2025-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/ID_CUBE> a owl:DatatypeProperty ;
+    rdfs:label "ID Cube"@fr,
+        "Kubus ID"@nl,
+        "Cube ID"@en,
+        "Würfel ID"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range xsd:string ;
+    skos:notation "ID_CUBE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année de référence"@fr,
+        "Referentiejaar"@nl,
+        "Reference year"@en,
+        "Bezugsjahr"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/CD_SEX> a owl:ObjectProperty ;
+    rdfs:label "Sexe"@fr,
+        "Geslacht"@nl,
+        "Gender"@en,
+        "Geslecht"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_SEX" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/CD_EMPMT_AGE> a owl:ObjectProperty ;
+    rdfs:label "Age"@fr,
+        "Leeftijd"@nl,
+        "Age"@en,
+        "Alter"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_EMPMT_AGE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/CD_NUTS_LVL2> a owl:ObjectProperty ;
+    rdfs:label "Code NUTS niveau 2*"@fr,
+        "NUTS code niveau 2*"@nl,
+        "NUTS code level 2*"@en,
+        "NUTS Code Ebene 2*"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_NUTS_LVL2" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/CD_QUARTER> a owl:ObjectProperty ;
+    rdfs:label "Trimestre"@fr,
+        "Kwartaal"@nl,
+        "Quarter"@en,
+        "Quartal"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_QUARTER" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/CD_ISCED_2011> a owl:ObjectProperty ;
+    rdfs:label "Code de la classification Internationale Type de l'Education 2011 (ISCED)"@fr,
+        "Internationale standaardclassificatie van het onderwijs 2011 (ISCED) code"@nl,
+        "International Standard Classification of Education 2011 (ISCED) code"@en,
+        "International Standard Classification of Education 2011 (ISCED) code"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_ISCED_2011" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/CD_PROPERTY> a owl:DatatypeProperty ;
+    rdfs:label "Nom de la variable mesurée"@fr,
+        "Berekenede variabele naam"@nl,
+        "Measured variable name"@en,
+        "Name der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_PROPERTY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5720/MS_VALUE> a owl:DatatypeProperty ;
+    rdfs:label "Valeur de la variable mesurée"@fr,
+        "Waarde van de berekenede variabele"@nl,
+        "Measured variable value"@en,
+        "Wert der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5720 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_VALUE" .
+
+sb:jeu_5759 a owl:Class ;
+    rdfs:label "HVD – Taux de chômage des personnes âgées de 15 à 74 ans"@fr,
+        "HVD - Werkloosheidsgraad van de bevolking van 15 tot 74 jaar"@nl,
+        "HVD – Unemployment rate of people aged 15 to 74"@en,
+        "HVD – Erwerbslosenquote der 15- bis 74-Jährigen"@de ;
+    skos:definition "Taux de chômage des personnes âgées de 15 à 74 ans et taux de chômage de longue durée des personnes âgées de 15 à 74 ans."@fr,
+        "Werkloosheidsgraad van personen van 15 tot 74 jaar en langdurende werkloosheidsgraad van 15 tot 74 jaar."@nl,
+        "Unemployment rate of people aged 15 to 74 and long term unemployment rate of people aged 15 to 74"@en,
+        "Erwerbslosenquote der 15- bis 74-Jährigen und Langzeiterwerbslosenquote der 15- bis 74-Jährigen"@de ;
+    skos:notation "5759" ;
+    dct:source <https://statbel.fgov.be/de/open-data/hvd-erwerbslosenquote-der-15-bis-74-jaehrigen>,
+        <https://statbel.fgov.be/en/open-data/hvd-unemployment-rate-people-aged-15-74>,
+        <https://statbel.fgov.be/fr/open-data/hvd-taux-de-chomage-des-personnes-agees-de-15-74-ans>,
+        <https://statbel.fgov.be/nl/open-data/hvd-werkloosheidsgraad-van-de-bevolking-van-15-tot-74-jaar> ;
+    dct:temporal "2021-01-01 / 2025-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/ID_CUBE> a owl:DatatypeProperty ;
+    rdfs:label "ID Cube"@fr,
+        "Kubus ID"@nl,
+        "Cube ID"@en,
+        "Würfel ID"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range xsd:string ;
+    skos:notation "ID_CUBE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année de référence"@fr,
+        "Referentiejaar"@nl,
+        "Reference year"@en,
+        "Bezugsjahr"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/CD_QUARTER> a owl:ObjectProperty ;
+    rdfs:label "Trimestre"@fr,
+        "Kwartaal"@nl,
+        "Quarter"@en,
+        "Quartal"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_QUARTER" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/CD_SEX> a owl:ObjectProperty ;
+    rdfs:label "Sexe"@fr,
+        "Geslacht"@nl,
+        "Gender"@en,
+        "Geslecht"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_SEX" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/CD_EMPMT_AGE> a owl:ObjectProperty ;
+    rdfs:label "Age"@fr,
+        "Leeftijd"@nl,
+        "Age"@en,
+        "Alter"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_EMPMT_AGE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/CD_NUTS_LVL2> a owl:ObjectProperty ;
+    rdfs:label "Code NUTS niveau 2*"@fr,
+        "NUTS code niveau 2*"@nl,
+        "NUTS code level 2*"@en,
+        "NUTS Code Ebene 2*"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_NUTS_LVL2" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/CD_ISCED_2011> a owl:ObjectProperty ;
+    rdfs:label "Code de la classification Internationale Type de l'Education 2011 (ISCED)"@fr,
+        "Internationale standaardclassificatie van het onderwijs 2011 (ISCED) code"@nl,
+        "International Standard Classification of Education 2011 (ISCED) code"@en,
+        "International Standard Classification of Education 2011 (ISCED) code"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range sb:GroupePopulation ;
+    skos:notation "CD_ISCED_2011" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/CD_PROPERTY> a owl:DatatypeProperty ;
+    rdfs:label "Nom de la variable mesurée"@fr,
+        "Berekenede variabele naam"@nl,
+        "Measured variable name"@en,
+        "Name der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_PROPERTY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5759/MS_VALUE> a owl:DatatypeProperty ;
+    rdfs:label "Valeur de la variable mesurée"@fr,
+        "Waarde van de berekenede variabele"@nl,
+        "Measured variable value"@en,
+        "Wert der berechneten Variable"@de ;
+    rdfs:domain sb:jeu_5759 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_VALUE" .
+
+sb:jeu_5748 a owl:Class ;
+    rdfs:label "Statistique cadastrale du parc de bâtiments"@fr,
+        "Kadastrale statistiek van het bestand van de gebouwen"@nl,
+        "Cadastral statistics of the building stock"@en ;
+    skos:definition "Statistique cadastrale du parc de bâtiments – Situation Géographique - Type de construction - Caractéristiques"@fr,
+        "Kadastrale statistiek van het bestand van de gebouwen – Geografische ligging - Type bebouwing - Karakteristieken"@nl,
+        "Cadastral statistics of the building stock – Geographic location - Type of Building - Building features"@en ;
+    skos:notation "5748" ;
+    dct:source <https://statbel.fgov.be/en/open-data/cadastral-statistics-building-stock-24>,
+        <https://statbel.fgov.be/fr/open-data/statistique-cadastrale-du-parc-de-batiments-24>,
+        <https://statbel.fgov.be/nl/open-data/kadastrale-statistiek-van-het-bestand-van-de-gebouwen-24> ;
+    dct:temporal "2025-01-01 / 2025-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5748/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année de référence"@fr,
+        "Referentiejaar"@nl,
+        "Reference year"@en ;
+    rdfs:domain sb:jeu_5748 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5748/CD_REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis"@fr,
+        "Refnis code"@nl,
+        "Refnis code"@en ;
+    rdfs:domain sb:jeu_5748 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5748/CD_REFNIS_LVL> a owl:ObjectProperty ;
+    rdfs:label "Niveau géographique"@fr,
+        "Geografisch niveau"@nl,
+        "Geographical level"@en ;
+    rdfs:domain sb:jeu_5748 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS_LVL" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5748/CD_STAT_TYPE> a owl:DatatypeProperty ;
+    rdfs:label "Caractéristiques du bâtiment"@fr,
+        "Kenmerken van het gebouw"@nl,
+        "Building features"@en ;
+    rdfs:domain sb:jeu_5748 ;
+    skos:notation "CD_STAT_TYPE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5748/CD_BUILDING_TYPE> a owl:DatatypeProperty ;
+    rdfs:label "Type de bâtiment"@fr,
+        "Type gebouw"@nl,
+        "Building type"@en ;
+    rdfs:domain sb:jeu_5748 ;
+    skos:notation "CD_BUILDING_TYPE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_5748/MS_VALUE> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de bâtiments"@fr,
+        "Aantal gebouwen"@nl,
+        "Number of buildings"@en ;
+    rdfs:domain sb:jeu_5748 ;
+    skos:notation "MS_VALUE" .
+
+sb:jeu_3461 a owl:Class ;
+    rdfs:label "Permis de bâtir par mois, région, province arrondissement et commune"@fr,
+        "Bouwvergunningen per maand, gewest, provincie, arrondissement en gemeente"@nl,
+        "Building permits per month, region, province, district and municipality"@en ;
+    skos:definition "Permis de bâtir par mois, région, province arrondissement et commune"@fr,
+        "Bouwvergunningen per maand, gewest, provincie, arrondissement en gemeente"@nl,
+        "Building permits per month, region, province, district and municipality"@en ;
+    skos:notation "3461" ;
+    dct:source <https://statbel.fgov.be/en/open-data/building-permits-month-region-province-district-and-municipality>,
+        <https://statbel.fgov.be/fr/open-data/permis-de-batir-par-mois-region-province-arrondissement-et-commune>,
+        <https://statbel.fgov.be/nl/open-data/bouwvergunningen-maand-gewest-provincie-arrondissement-en-gemeente> ;
+    dct:temporal "1996-01-01 / 2026-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/REFNIS> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis"@fr,
+        "Refnis-code"@nl,
+        "Refnis code"@en,
+        "Refnis-Code"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "REFNIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_YEAR> a owl:ObjectProperty ;
+    rdfs:label "Année"@fr,
+        "Jaar"@nl,
+        "Year"@en,
+        "Jahr"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_YEAR" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_PERIOD> a owl:ObjectProperty ;
+    rdfs:label "Mois"@fr,
+        "Maand"@nl,
+        "Month"@en,
+        "Monat"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Periode ;
+    skos:notation "CD_PERIOD" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_BUILDING_RES_NEW> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de bâtiments - Résidentiel - Nouvelles constructions"@fr,
+        "Aantal gebouwen - Residentieel - Nieuwbouw"@nl,
+        "Number of buildings - Residential - New constructions"@en,
+        "Anzahl der Gebäude - Wohngebäude - Neubau"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_BUILDING_RES_NEW" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_DWELLING_RES_NEW> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de logements - Résidentiel - Nouvelles constructions"@fr,
+        "Aantal woningen - Residentieel - Nieuwbouw"@nl,
+        "Number of dwellings - Residential - New constructions"@en,
+        "Anzahl der Wohnungen - Wohngebäude - Neubau"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_DWELLING_RES_NEW" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_APARTMENT_RES_NEW> a owl:DatatypeProperty ;
+    rdfs:label "Nombre d'appartements - Résidentiel - Nouvelles constructions"@fr,
+        "Aantal flats - Residentieel - Nieuwbouw"@nl,
+        "Number of apartments - Residential - New constructions"@en,
+        "Anzahl der Appartements - Wohngebäude - Neubau"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_APARTMENT_RES_NEW" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_SINGLE_HOUSE_RES_NEW> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de bâtiments avec un seul logement - Résidentiel - Nouvelles constructions"@fr,
+        "Aantal gebouwen met één woning - Residentieel - Nieuwbouw"@nl,
+        "Number of one-dwelling buildings - Residential - New constructions"@en,
+        "Anzahl der Gebäude mit einer Wohnung - Wohngebäude - Neubau"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_SINGLE_HOUSE_RES_NEW" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_TOTAL_SURFACE_RES_NEW> a owl:DatatypeProperty ;
+    rdfs:label "Surface totale (m²) - Résidentiel - Nouvelles constructions"@fr,
+        "Totale oppervlakte (m²) - Residentieel - Nieuwbouw"@nl,
+        "Total surface area (m²) - Residential - New constructions"@en,
+        "Gesamtfläche (m²) - Wohngebäude - Neubau"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_TOTAL_SURFACE_RES_NEW" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_BUILDING_RES_RENOVATION> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de bâtiments - Résidentiel - Rénovations"@fr,
+        "Aantal gebouwen - Residentieel - Renovatie"@nl,
+        "Number of buildings - Residential - Renovations"@en,
+        "Anzahl der Gebäude - Wohngebäude - Renoverung"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_BUILDING_RES_RENOVATION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_BUILDING_NONRES_NEW> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de bâtiments - Non-Résidentiel - Nouvelles constructions"@fr,
+        "Aantal gebouwen - Niet-Residentieel - Nieuwbouw"@nl,
+        "Number of buildings - Non-Residential - New constructions"@en,
+        "Anzahl der Gebäude - Nichtwohngebäude - Neubau"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_BUILDING_NONRES_NEW" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_VOLUME_NONRES_NEW> a owl:DatatypeProperty ;
+    rdfs:label "Volume(m³) - Non-Résidentiel - Nouvelles constructions"@fr,
+        "Volume (m³) - Niet-Residentieel - Nieuwbouw"@nl,
+        "Volume(m³) - Non-Residential - New constructions"@en,
+        "Volumen(m³) - Nichtwohngebäude - Neubau"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_VOLUME_NONRES_NEW" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/MS_BUILDING_NONRES_RENOVATION> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de bâtiments - Non-Résidentiel - Rénovations"@fr,
+        "Aantal gebouwen - Niet-Residentieel - Renovatie"@nl,
+        "Number of buildings - Non-Residential - Renovations"@en,
+        "Anzahl der Gebäude - Nichtwohngebäude - Renoverung"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    skos:notation "MS_BUILDING_NONRES_RENOVATION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_REFNIS_NATION> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis Pays"@fr,
+        "Refnis-code Land"@nl,
+        "Refnis code Country"@en,
+        "Refnis-Code Land"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS_NATION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_REFNIS_REGION> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis Région"@fr,
+        "Refnis-code Gewest"@nl,
+        "Refnis code Region"@en,
+        "Refnis-Code Region"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS_REGION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_REFNIS_PROVINCE> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis Province"@fr,
+        "Refnis-code Provincie"@nl,
+        "Refnis code Province"@en,
+        "Refnis-Code Provinz"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS_PROVINCE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_REFNIS_DISTRICT> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis Arrondissement"@fr,
+        "Refnis-code Arrondissement"@nl,
+        "Refnis code District"@en,
+        "Refnis-Code Bezirk"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS_DISTRICT" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_REFNIS_MUNICIPALITY> a owl:ObjectProperty ;
+    rdfs:label "Code Refnis Commune"@fr,
+        "Refnis-code Gemeente"@nl,
+        "Refnis code Municipality"@en,
+        "Refnis-Code Gemeinde"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS_MUNICIPALITY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_3461/CD_REFNIS_LEVEL> a owl:ObjectProperty ;
+    rdfs:label "Niveau Code Refnis"@fr,
+        "Niveau Refnis-code"@nl,
+        "Level Refnis code"@en,
+        "Level Refnis-Code"@de ;
+    rdfs:domain sb:jeu_3461 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_REFNIS_LEVEL" .
+
+sb:jeu_6608 a owl:Class ;
+    rdfs:label "Transport par bassin maritime"@fr,
+        "Transport per zeebassin"@nl,
+        "Transport per sea basin"@en,
+        "Transport pro Meeresbecken"@de ;
+    skos:definition "visualiser les flux de marchandises par bassin maritime et par économie, ainsi que par type de cargaison."@fr,
+        "goederenstromen per zeebekken en per economie, net als per type vracht"@nl,
+        "view the flows of goods by sea basin and economy, as well as by type of cargo."@en,
+        "visualisieren die Warenströme nach Seebecken und Volkswirtschaften sowie nach Ladungsarten"@de ;
+    skos:notation "6608" ;
+    dct:source <https://statbel.fgov.be/de/open-data/transport-pro-meeresbecken>,
+        <https://statbel.fgov.be/en/open-data/transport-sea-basin>,
+        <https://statbel.fgov.be/fr/open-data/transport-par-bassin-maritime>,
+        <https://statbel.fgov.be/nl/open-data/transport-zeebassin> ;
+    dct:temporal "2024-01-01 / 2024-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/global_sea> a owl:DatatypeProperty ;
+    rdfs:label "Bassin maritime"@fr,
+        "Zeebassin"@nl,
+        "Sea basin"@en,
+        "Seebecken"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    skos:notation "global_sea" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/SubCat> a owl:DatatypeProperty ;
+    rdfs:label "Espace économique"@fr,
+        "Economische Ruimte"@nl,
+        "Economic Area"@en,
+        "Wirtschaftsraum"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    skos:notation "SubCat" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/cd_goods> a owl:ObjectProperty ;
+    rdfs:label "Système de classification des statistiques des transports"@fr,
+        "Uniforme goederennomenclatuur voor de vervoersstatistiek"@nl,
+        "Standard goods classification for transport statistics"@en,
+        "Einheitliches Güterverzeichnis für die Verkehrsstatistik"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    rdfs:range skos:Concept ;
+    sb:listeDeValeurs sb:MarchandisesNST2007 ;
+    skos:notation "cd_goods" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/cd_lod_type> a owl:ObjectProperty ;
+    rdfs:label "Type de fret"@fr,
+        "Vrachttype"@nl,
+        "Type of cargo"@en,
+        "Frachtart"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    rdfs:range skos:Concept ;
+    sb:listeDeValeurs sb:TypesDeFret ;
+    skos:notation "cd_lod_type" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/EEA> a owl:ObjectProperty ;
+    rdfs:label "Espace économique européen"@fr,
+        "Europese Economische Ruimte"@nl,
+        "European Economic Area"@en,
+        "Europäischer Wirtschaftsraum"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    rdfs:range skos:Concept ;
+    sb:listeDeValeurs sb:MembreEEE ;
+    skos:notation "EEA" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/Tot_ms_wt_arriv> a owl:DatatypeProperty ;
+    rdfs:label "Déchargements en 1000 tonnes"@fr,
+        "Lossingen in 1000 ton"@nl,
+        "Unloading in 1000 tons"@en,
+        "Löschungen in 1000 Tonnen"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    skos:notation "Tot_ms_wt_arriv" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/Tot_ms_nb_arriv> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de conteneurs ou unités RoRo déchargés"@fr,
+        "Aantal geloste containers of RORO-eenheden"@nl,
+        "Number of unloaded containers or RoRo units"@en,
+        "Anzahl gelöschter Container oder RoRo-Einheiten"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    skos:notation "Tot_ms_nb_arriv" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/Tot_ms_wt_depart> a owl:DatatypeProperty ;
+    rdfs:label "Chargements en 1000 tonnes"@fr,
+        "Ladingen in 1000 ton"@nl,
+        "Loading in 1000 tons"@en,
+        "Ladungen in 1000 Tonnen"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    skos:notation "Tot_ms_wt_depart" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_6608/Tot_ms_nb_depart> a owl:DatatypeProperty ;
+    rdfs:label "Nombre de conteneurs ou unités RoRo chargés"@fr,
+        "Aantal geladen containers of RORO-eenheden"@nl,
+        "Number of loaded containers or RoRo units"@en,
+        "Anzahl geladener Container oder RoRo-Einheiten"@de ;
+    rdfs:domain sb:jeu_6608 ;
+    skos:notation "Tot_ms_nb_depart" .
+
+sb:MarchandisesNST2007 a skos:ConceptScheme ;
+    skos:prefLabel "Système de classification des statistiques des transports"@fr,
+        "Uniforme goederennomenclatuur voor de vervoersstatistiek"@nl,
+        "Standard goods classification for transport statistics"@en,
+        "Einheitliches Güterverzeichnis für die Verkehrsstatistik"@de ;
+    skos:notation "MarchandisesNST2007" ;
+    dct:source <https://statbel.fgov.be/fr/open-data/transport-par-bassin-maritime> .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/01> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "01" ;
+    skos:prefLabel "Produits de l’agriculture, de la chasse et de la forêt; poissons et autres produits de la pêche"@fr,
+        "Producten van de landbouw, de jacht en de bosbouw; vis en visserijproducten"@nl,
+        "Products of agriculture, hunting, and forestry; fish and other fishing products"@en,
+        "Erzeugnisse der Landwirtschaft, Jagd und Forstwirtschaft; Fische und Fischereierzeugnisse"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/02> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "02" ;
+    skos:prefLabel "Houille et lignite; pétrole brut et gaz naturel"@fr,
+        "Steenkool en bruinkool; ruwe aardolie en aardgas"@nl,
+        "Coal and lignite; crude petroleum and natural gas"@en,
+        "Kohle; rohes Erdöl und Erdgas"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/03> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "03" ;
+    skos:prefLabel "Minérais métalliques et autres produits d’extraction; tourbe; minerais d'uranium et thorium"@fr,
+        "Metaalertsen en andere delfstoffen; turf; uranium en thorium"@nl,
+        "Metal ores and other mining and quarrying products; peat; uranium and thorium"@en,
+        "Erze, Steine und Erden, sonstige Bergbauerzeugnisse; Torf; Uran- und Thoriumerze"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/04> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "04" ;
+    skos:prefLabel "Produits alimentaires, boissons et tabac"@fr,
+        "Voedings- en genotmiddelen"@nl,
+        "Food products, beverages and tobacco"@en,
+        "Nahrungs- und Genussmittel"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/05> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "05" ;
+    skos:prefLabel "Textiles et produits textiles, cuir et articles en cuir"@fr,
+        "Textiel en textielproducten; leder en lederwaren"@nl,
+        "Textiles and textile products; leather and leather products"@en,
+        "Textilien und Bekleidung; Leder und Lederwaren"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/06> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "06" ;
+    skos:prefLabel "Bois et produits du bois et du liège (hormis les meubles); vannerie et sparterie; pâte à papier; papier et articles en papier, produits imprimés ou supports enregistrés"@fr,
+        "Hout, hout- en kurkwaren (exclusief meubelen); vlecht- en mandenmakerswerk; pulp, papier en papierwaren; drukwerk en opgenomen media"@nl,
+        "Wood and products of wood and cork (except furniture); articles of straw and plaiting materials; pulp, paper and paper products; printed matter and recorded media"@en,
+        "Holz sowie Holz-, Kork- und Flechtwaren (ohne Möbel); Papier, Pappe und Waren daraus; Verlags- und Druckerzeugnisse, bespielte Ton-, Bild- und Datenträger"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/07> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "07" ;
+    skos:prefLabel "Coke et produits pétroliers raffinés"@fr,
+        "Cokes en geraffineerde aardolieproducten"@nl,
+        "Coke and refined petroleum products"@en,
+        "Kokereierzeugnisse und Mineralölerzeugnisse"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/08> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "08" ;
+    skos:prefLabel "Produits chimiques et fibres synthétiques; produits en caoutchouc ou en plastique; produits des industries nucléaires"@fr,
+        "Chemische producten en synthetische of kunstmatige vezels; producten van rubber of kunststof; splijt- en kweekstoffen"@nl,
+        "Chemicals, chemical products, and man-made fibres; rubber and plastic products; nuclear fuel"@en,
+        "Chemische Erzeugnisse und Chemiefasern; Gummi- und Kunststoffwaren; Spalt- und Brutstoffe"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/09> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "09" ;
+    skos:prefLabel "Autres produits minéraux non métalliques"@fr,
+        "Overige niet-metaalhoudende minerale producten"@nl,
+        "Other nonmetallic mineral products"@en,
+        "Sonstige Mineralerzeugnisse"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/10> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "10" ;
+    skos:prefLabel "Métaux de base; produits du travail des métaux, sauf machines et matériels"@fr,
+        "Metalen in primaire vorm; producten van metaal, andere dan machines en apparaten"@nl,
+        "Basic metals; fabricated metal products, except machinery and equipment"@en,
+        "Metalle und Halbzeug daraus; Metallerzeugnisse, ohne Maschinen und Geräte"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/11> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "11" ;
+    skos:prefLabel "Machines et matériel, n.c.a.; machines de bureau et matériel informatique; machines et appareils électriques, n.c.a.; équipements de radio, télévision et communication; instruments médicaux, de précision et d’optique, montres, pendules et horloges"@fr,
+        "Machines, apparaten en werktuigen, n.e.g.; kantoormachines en computers; elektrische machines en apparaten, n.e.g.; radio-, televisie- en telecommunicatieapparatuur; medische apparatuur en instrumenten, precisie- en optische instrumenten; uurwerken"@nl,
+        "Machinery and equipment n.e.c.; office machinery and computers; electrical machinery and apparatus n.e.c.; radio, television and communication equipment and apparatus; medical, precision and optical instruments; watches and clocks"@en,
+        "Maschinen und Ausrüstungen a.n.g.; Büromaschinen, Datenverarbeitungsgeräte und -einrichtungen; Geräte der Elektrizitätserzeugung und -verteilung u. Ä.; Nachrichtentechnik, Rundfunk- und Fernsehgeräte sowie elektronische Bauelemente; Medizin-, Mess-, steuerungs- und regelungstechnische Erzeugnisse; optische Erzeugnisse; Uhren"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/12> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "12" ;
+    skos:prefLabel "Matériel de transport"@fr,
+        "Transportmiddelen"@nl,
+        "Transport equipment"@en,
+        "Fahrzeuge"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/13> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "13" ;
+    skos:prefLabel "Meubles; autres produits manufacturés n.c.a."@fr,
+        "Meubelen; overige goederen en producten, n.e.g."@nl,
+        "Furniture; other manufactured goods n.e.c."@en,
+        "Möbel, Schmuck, Musikinstrumente, Sportgeräte, Spielwaren und sonstige Erzeugnisse"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/14> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "14" ;
+    skos:prefLabel "Matières premières secondaires; déchets de voirie et autres déchets"@fr,
+        "Secundaire grondstoffen; gemeentelijk afval en overig afval"@nl,
+        "Secondary raw materials; municipal wastes and other wastes"@en,
+        "Sekundärrohstoffe; kommunale Abfälle und sonstige Abfälle"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/15> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "15" ;
+    skos:prefLabel "Courrier, colis"@fr,
+        "Brieven, pakketten"@nl,
+        "Mail, parcels"@en,
+        "Post, Pakete"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/16> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "16" ;
+    skos:prefLabel "Équipement et matériel utilisés dans le transport de marchandises"@fr,
+        "Uitrusting en materiaal voor het vervoer van goederen"@nl,
+        "Equipment and material utilised in the transport of goods"@en,
+        "Geräte und Material für die Güterbeförderung"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/17> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "17" ;
+    skos:prefLabel "Marchandises transportées dans le cadre de déménagements (biens d’équipement ménager et mobilier de bureau); bagages et biens d'accompagnement des voyageurs; véhicules automobiles transportés pour réparation; autres biens non marchands, n.c.a."@fr,
+        "Vervoerde goederen in het kader van particuliere of bedrijfsverhuizingen; door reizigers begeleide bagage en artikelen; voor reparatiedoeleinden vervoerde voertuigen; overige niet voor de markt bestemde goederen, n.e.g."@nl,
+        "Goods moved in the course of household and office removals; baggage and articles accompanying travellers; motor vehicles being moved for repair; other non market goods n.e.c."@en,
+        "Im Rahmen von privaten und gewerblichen Umzügen beförderte Güter; Gepäckstücke und Gegenstände, die von Reisenden mitgenommen werden; zum Zwecke der Reparatur bewegte Fahrzeuge; sonstige nichtmarktbestimmte Güter a.n.g."@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/18> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "18" ;
+    skos:prefLabel "Marchandises groupées: mélange de types de marchandises qui sont transportées ensemble"@fr,
+        "Gegroepeerde goederen: diverse soorten goederen die gezamenlijk worden vervoerd"@nl,
+        "Grouped goods: a mixture of types of goods which are transported together"@en,
+        "Sammelgut: eine Mischung verschiedener Arten von Gütern, die zusammen befördert werden"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/19> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "19" ;
+    skos:prefLabel "Marchandises non identifiables; marchandises qui, pour une raison et pour une autre, ne peuvent pas être identifiées et ne peuvent donc pas être classées dans l’un des groupes 01 à 16"@fr,
+        "Niet-identificeerbare goederen: goederen die om de een of andere reden niet te identificeren zijn en daarom ook niet in de groepen 01-16 kunnen worden ingedeeld"@nl,
+        "Unidentifiable goods: goods which for any reason cannot be identified and therefore cannot be assigned to groups 01-16."@en,
+        "Nicht identifizierbare Güter: Güter, die sich aus irgendeinem Grund nicht genau bestimmen lassen und daher nicht den Gruppen 01‑16 zugeordnet werden können"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MarchandisesNST2007/20> a skos:Concept ;
+    skos:inScheme sb:MarchandisesNST2007 ;
+    skos:topConceptOf sb:MarchandisesNST2007 ;
+    skos:notation "20" ;
+    skos:prefLabel "Autres marchandises, n.c.a."@fr,
+        "Overige goederen, n.e.g."@nl,
+        "Other goods n.e.c."@en,
+        "Sonstige Güter a.n.g."@de .
+
+sb:TypesDeFret a skos:ConceptScheme ;
+    skos:prefLabel "Type de fret"@fr,
+        "Vrachttype"@nl,
+        "Type of cargo"@en,
+        "Frachtart"@de ;
+    skos:notation "TypesDeFret" ;
+    dct:source <https://statbel.fgov.be/fr/open-data/transport-par-bassin-maritime> .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#TypesDeFret/1> a skos:Concept ;
+    skos:inScheme sb:TypesDeFret ;
+    skos:topConceptOf sb:TypesDeFret ;
+    skos:notation "1" ;
+    skos:prefLabel "Marchandises en vrac liquides"@fr,
+        "Vloeibare bulkgoederen"@nl,
+        "Liquid bulk goods"@en,
+        "Flüssige Massengüter"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#TypesDeFret/2> a skos:Concept ;
+    skos:inScheme sb:TypesDeFret ;
+    skos:topConceptOf sb:TypesDeFret ;
+    skos:notation "2" ;
+    skos:prefLabel "Marchandises en vrac sèches"@fr,
+        "Droge bulkgoederen"@nl,
+        "Dry bulk goods"@en,
+        "Schüttgüter"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#TypesDeFret/3> a skos:Concept ;
+    skos:inScheme sb:TypesDeFret ;
+    skos:topConceptOf sb:TypesDeFret ;
+    skos:notation "3" ;
+    skos:prefLabel "Conteneurs et caisses mobiles"@fr,
+        "Containers en wissellaadbakken"@nl,
+        "Containers and swap bodies"@en,
+        "Container und Wechselbehälter"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#TypesDeFret/5> a skos:Concept ;
+    skos:inScheme sb:TypesDeFret ;
+    skos:topConceptOf sb:TypesDeFret ;
+    skos:notation "5" ;
+    skos:prefLabel "Unités mobiles, autopropulsées"@fr,
+        "Mobiele eenheden met eigen aandrijving"@nl,
+        "Mobile, self-propelled units"@en,
+        "Fahrzeuge mit eigenem Antrieb"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#TypesDeFret/6> a skos:Concept ;
+    skos:inScheme sb:TypesDeFret ;
+    skos:topConceptOf sb:TypesDeFret ;
+    skos:notation "6" ;
+    skos:prefLabel "Unités mobiles, non autopropulsées"@fr,
+        "Mobiele eenheden zonder eigen aandrijving"@nl,
+        "Mobile, non self-propelled units"@en,
+        "Fahrzeuge ohne eigenen Antrieb"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#TypesDeFret/9> a skos:Concept ;
+    skos:inScheme sb:TypesDeFret ;
+    skos:topConceptOf sb:TypesDeFret ;
+    skos:notation "9" ;
+    skos:prefLabel "Autres types de fret, non spécifié ailleurs"@fr,
+        "Andere vrachtsoort - niet nader omschreven"@nl,
+        "Other cargo not elsewhere specified"@en,
+        "Sonstige Ladung, anderweitig nicht spezifiziert"@de .
+
+sb:MembreEEE a skos:ConceptScheme ;
+    skos:prefLabel "Espace économique européen"@fr,
+        "Europese Economische Ruimte"@nl,
+        "European Economic Area"@en,
+        "Europäischer Wirtschaftsraum"@de ;
+    skos:notation "MembreEEE" ;
+    dct:source <https://statbel.fgov.be/fr/open-data/transport-par-bassin-maritime> .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MembreEEE/0> a skos:Concept ;
+    skos:inScheme sb:MembreEEE ;
+    skos:topConceptOf sb:MembreEEE ;
+    skos:notation "0" ;
+    skos:prefLabel "Pas membre"@fr,
+        "Geen lid"@nl,
+        "No member"@en,
+        "Kein mitglied"@de .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#MembreEEE/1> a skos:Concept ;
+    skos:inScheme sb:MembreEEE ;
+    skos:topConceptOf sb:MembreEEE ;
+    skos:notation "1" ;
+    skos:prefLabel "Membre"@fr,
+        "Lid"@nl,
+        "Member"@en,
+        "Mitglied"@de .
+
+sb:jeu_4713 a owl:Class ;
+    rdfs:label "Géolocalisation des accidents de la circulation 2017-2024"@fr,
+        "Geolocalisatie van de verkeersongevallen 2017-2024"@nl ;
+    skos:definition "La géolocalisation des accidents devient de plus en plus une question récurrente pour nos services. Ces datasets ont pour but de vous aider à localiser sur le territoire belge les accidents de la route avec lésions corporelles entre 2017-2024."@fr,
+        "De vraag naar de geolokalisatie van ongevallen wordt meer en meer gesteld aan onze diensten. Deze datasets laten toe om het lokaliseren van verkeersongevallen met lichamelijke letsels op het Belgische grondgebied tussen 2017-2024 te vergemakkelijken."@nl ;
+    skos:notation "4713" ;
+    dct:source <https://statbel.fgov.be/fr/open-data/geolocalisation-des-accidents-de-la-circulation-2017-2024>,
+        <https://statbel.fgov.be/nl/open-data/geolocalisatie-van-de-verkeersongevallen-2017-2024> ;
+    dct:temporal "2017-01-01 / 2024-12-31" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/DT_YEAR_COLLISION> a owl:ObjectProperty ;
+    rdfs:label "Année"@fr,
+        "Jaar"@nl,
+        "Year"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range sb:Periode ;
+    skos:notation "DT_YEAR_COLLISION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/DT_MONTH_COLLISION> a owl:ObjectProperty ;
+    rdfs:label "Mois"@fr,
+        "Maand"@nl,
+        "Month"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range sb:Periode ;
+    skos:notation "DT_MONTH_COLLISION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/DT_TIME> a owl:DatatypeProperty ;
+    rdfs:label "Heure"@fr,
+        "Uur"@nl,
+        "Hour"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "DT_TIME" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_NIS> a owl:ObjectProperty ;
+    rdfs:label "REFNIS"@fr,
+        "REFNIS"@nl,
+        "REFNIS"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range sb:Territoire ;
+    skos:notation "CD_NIS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/MS_X_COORD> a owl:DatatypeProperty ;
+    rdfs:label "Coordonnées X"@fr,
+        "X coördinaat"@nl,
+        "X coordinate"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_X_COORD" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/MS_Y_COORD> a owl:DatatypeProperty ;
+    rdfs:label "Coordonnées Y"@fr,
+        "Y coördinaat"@nl,
+        "Y coordinate"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:decimal ;
+    skos:notation "MS_Y_COORD" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_CROSSWAY> a owl:DatatypeProperty ;
+    rdfs:label "Carrefour"@fr,
+        "Kruispunt"@nl,
+        "Crossway"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_CROSSWAY" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_WEATHER> a owl:DatatypeProperty ;
+    rdfs:label "Conditions atmosphériques"@fr,
+        "Weersomstandigheden"@nl,
+        "Atmospheric conditions"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_WEATHER" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_ROAD_CONDITION> a owl:DatatypeProperty ;
+    rdfs:label "Conditions de la route"@fr,
+        "wegcondities code"@nl,
+        "Road conditions"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_ROAD_CONDITION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_BUILD_UP_AREA> a owl:DatatypeProperty ;
+    rdfs:label "Agglomération"@fr,
+        "Bebouwde kom"@nl,
+        "Build up area"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_BUILD_UP_AREA" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_LIGHT_CONDITION> a owl:DatatypeProperty ;
+    rdfs:label "Luminosité"@fr,
+        "Lichtgesteldheid"@nl,
+        "Light condition"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_LIGHT_CONDITION" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_ROAD_TYPE> a owl:DatatypeProperty ;
+    rdfs:label "Type de route"@fr,
+        "Type weg"@nl,
+        "Road type"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_ROAD_TYPE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_CLASS_ACCIDENTS> a owl:DatatypeProperty ;
+    rdfs:label "Type accident"@fr,
+        "Type ongeval"@nl,
+        "Type accident"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_CLASS_ACCIDENTS" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_ROAD_USR_TYPE1> a owl:DatatypeProperty ;
+    rdfs:label "Type premier usager"@fr,
+        "Type eerste weggebruiker"@nl,
+        "First user type"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_ROAD_USR_TYPE1" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_ROAD_USR_TYPE2> a owl:DatatypeProperty ;
+    rdfs:label "Type second usager"@fr,
+        "Type tweede weggebruiker"@nl,
+        "Second user type"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_ROAD_USR_TYPE2" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_COLLISION_TYPE> a owl:DatatypeProperty ;
+    rdfs:label "Type collision"@fr,
+        "Type aanrijding"@nl,
+        "Type collision"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_COLLISION_TYPE" .
+
+<https://olivier-bouchez.com/outils/toolbox/exemples/statbel#jeu_4713/CD_OBSTACLES> a owl:DatatypeProperty ;
+    rdfs:label "Obstacle"@fr,
+        "Hindernis"@nl,
+        "Obstacle"@en ;
+    rdfs:domain sb:jeu_4713 ;
+    rdfs:range xsd:string ;
+    skos:notation "CD_OBSTACLES" .

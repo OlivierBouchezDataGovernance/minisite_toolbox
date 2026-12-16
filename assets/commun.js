@@ -6,7 +6,7 @@
 "use strict";
 const ALL = ["FR","NL","EN","DE"];
 const NAMES = {FR:"Français",NL:"Nederlands",EN:"English",DE:"Deutsch"};
-const VERSION = "1.0.0 · 16/12/2026";
+const VERSION = "1.1.0 · 16/12/2026";
 const RACINE = window.BOITE_RACINE || "";
 const store0 = {get(k){ try{ const v = localStorage.getItem("boite." + k); return v === null ? null : JSON.parse(v); }catch(e){ return null; } }};
 /* Réglages locaux (page Configuration) : ils complètent config.js sur ce poste et dans ce navigateur. */
@@ -85,7 +85,7 @@ const Boite = {
     }
     if (q("#uiLangs")) q("#uiLangs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) Boite.setUi(b.dataset.u); });
     if (q("#btnTheme")) q("#btnTheme").onclick = () => {
-      const r = document.documentElement, dark = r.dataset.theme ? r.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+      const r = document.documentElement, dark = r.dataset.theme === "dark";
       r.dataset.theme = dark ? "light" : "dark"; store.set("theme", r.dataset.theme);
     };
     Boite.refresh();

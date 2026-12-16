@@ -2,6 +2,8 @@
 const CACHE = "toolbox-1.3.0";
 const FICHIERS = [
  "./",
+ "./a-propos/",
+ "./a-propos/index.html",
  "./assets/commun.css",
  "./assets/commun.js",
  "./assets/outils.js",

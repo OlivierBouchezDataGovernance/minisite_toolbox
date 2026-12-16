@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>À propos de la visionneuse d'ontologie — Olivier Bouchez</title>
+<meta name="description" content="Visionneuse d'ontologie libre et open source (licence MIT) : fichiers Turtle et RDF/XML (OWL, RDFS, SKOS), dans le navigateur, hors ligne, sans envoyer vos fichiers.">
+<link rel="stylesheet" href="../assets/commun.css">
+<meta name="theme-color" content="#0d1b33">
+<link rel="icon" href="../outils/ontologie/icones/icone.svg">
+<style>
+.hero{background:linear-gradient(135deg,#0d1b33 0%,#17305a 100%);color:#fff}
+.hero-in,main{width:100%;max-width:860px;margin:0 auto;padding-left:24px;padding-right:24px}
+.hero-in{padding-top:40px;padding-bottom:40px}
+.eyebrow{margin:0 0 8px;color:#d4af5c;font-weight:700;text-transform:uppercase;letter-spacing:.08em;font-size:12.8px}
+.hero h2{margin:0 0 12px;font-size:32px;line-height:1.2}
+.hero p.lead{margin:0;color:#d7deea;font-size:17px;line-height:1.6}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.cta a{font-weight:600;font-size:15px;border-radius:999px;padding:10px 22px;text-decoration:none;border:1px solid #d4af5c;color:#fff}
+.cta a.or{background:#d4af5c;color:#0d1b33}
+.cta a.or:hover{background:#b8933f}
+.cta a:not(.or):hover{background:rgba(212,175,92,.18)}
+main{flex:1 0 auto;padding-top:30px;padding-bottom:36px;font-size:15px;line-height:1.65}
+main h3{margin:30px 0 8px;font-size:20px;color:var(--title)}
+main h3:first-child{margin-top:0}
+main p{margin:0 0 10px}
+main ul{margin:0 0 10px;padding-left:22px}
+main li{margin:5px 0}
+pre{margin:14px 0 0;padding:16px 18px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--radius);font:12.5px/1.55 Consolas,'Courier New',monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media (max-width:760px){.hero h2{font-size:26px}.hero p.lead{font-size:15.5px}.hero-in,main{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" id="brandLink" href="../index.html"><img id="logo" alt="" hidden><div><h1 id="siteTitle"></h1></div></a>
+    <a class="iconbtn" id="btnHome" href="../index.html"></a>
+    <span class="spacer"></span>
+    <div class="ui-lang" id="uiLangs" role="group" aria-label="Langue / Taal / Language / Sprache"></div>
+    <button class="iconbtn" id="btnTheme" type="button">◐</button>
+  </div>
+</header>
+<section class="hero"><div class="hero-in">
+  <p class="eyebrow" id="eyebrow"></p>
+  <h2 id="h"></h2>
+  <p class="lead" id="lead"></p>
+  <div class="cta"><a class="or" id="ouvrir"></a><a id="code" href="https://github.com/OlivierBouchezDataGovernance/minisite_toolbox" target="_blank" rel="noopener"></a></div>
+</div></section>
+<main>
+  <div id="texte"></div>
+  <pre id="licence" lang="en">MIT License
+
+Copyright (c) 2026 Olivier Bouchez
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the &quot;Software&quot;), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</pre>
+</main>
+<footer class="foot"><p id="disclaimer"></p><span class="ver" id="ver"></span></footer>
+<script>window.BOITE_RACINE = "../";</script>
+<script src="../config.js"></script>
+<script src="../assets/commun.js"></script>
+<script>
+(function(){
+const a = (url, texte) => '<a href="' + url + '" target="_blank" rel="noopener">' + texte + "</a>";
+const SITE = a("https://olivier-bouchez.com/", "olivier-bouchez.com"), N3 = a("https://github.com/rdfjs/N3.js", "N3.js");
+/* Textes rédigés ici (pas de saisie extérieure) : ils contiennent un peu de HTML. Chaque partie : [titre, paragraphes, liste]. */
+const T = {
+  FR:{eyebrow:"Logiciel libre et open source", h:"À propos de la visionneuse d'ontologie", ouvrir:"Ouvrir la visionneuse", code:"Code source sur GitHub",
+    lead:"Un outil gratuit pour lire et parcourir une ontologie, sans logiciel spécialisé et sans envoyer votre fichier.",
+    parties:[
+      ["À quoi elle sert", ["Une ontologie décrit les concepts d'un métier et leurs liens. Elle est enregistrée dans un fichier difficile à lire tel quel. La visionneuse en fait une arborescence, des fiches et un graphe, pour la relire avec les personnes du métier."],
+        ["parcourir les domaines, les classes, les attributs, les relations et les listes de valeurs ;", "chercher un terme et ouvrir sa fiche ;", "trouver le chemin le plus court entre deux objets ;", "afficher les libellés en français, néerlandais, allemand et anglais ;", "enregistrer le graphe comme image."]],
+      ["Fichiers lus", ["Les fichiers RDF qui utilisent OWL, RDFS ou SKOS :"],
+        ["Turtle, N-Triples et TriG (<code>.ttl</code>, <code>.nt</code>, <code>.trig</code>) ;", "RDF/XML (<code>.owl</code>, <code>.rdf</code>), par exemple les fichiers enregistrés par Protégé."]],
+      ["Limites", ["La visionneuse lit, mais ne modifie pas le fichier et ne fait pas de raisonnement logique. Les syntaxes OWL/XML, fonctionnelle et de Manchester ne sont pas lues : enregistrez d'abord le fichier en RDF/XML ou en Turtle."]],
+      ["Vos fichiers restent chez vous", ["Le fichier est lu par votre navigateur, ou par l'application Windows, sur votre appareil. Il n'est envoyé nulle part. Le dernier fichier ouvert est mémorisé sur cet appareil ; le menu permet de l'oublier."]],
+      ["Auteur", ["La visionneuse est faite par Olivier Bouchez, consultant indépendant en gouvernance et qualité des données à Bruxelles : " + SITE + ". Elle est fournie telle quelle, sans support ni maintenance planifiée."]],
+      ["Licence", ["Le code de la toolbox, dont cette visionneuse, est libre et open source, sous licence MIT. Vous pouvez l'utiliser, le copier, le modifier et le redistribuer, y compris dans un cadre commercial, à condition de conserver la mention de l'auteur et le texte de la licence. Ne sont pas couverts par cette licence :"],
+        ["la bibliothèque " + N3 + ", qui a sa propre licence MIT, et, dans l'application Windows, Electron et Chromium ;", "l'exemple Statbel (source : Statbel, CC BY 4.0) et l'exemple de la bibliothèque de prêt (domaine public, CC0 1.0) ;", "le nom et le logo Olivier Bouchez."], "Texte de la licence, en anglais, qui seul fait foi :"]
+    ]},
+  NL:{eyebrow:"Vrije en opensourcesoftware", h:"Over de ontologieviewer", ouvrir:"De viewer openen", code:"Broncode op GitHub",
+    lead:"Een gratis hulpmiddel om een ontologie te lezen en te doorlopen, zonder gespecialiseerde software en zonder uw bestand te versturen.",
+    parties:[
+      ["Waarvoor dient ze", ["Een ontologie beschrijft de begrippen van een vakgebied en hun onderlinge verbanden. Ze staat in een bestand dat op zich moeilijk leesbaar is. De viewer maakt er een boomstructuur, fiches en een graaf van, zodat u ze met de mensen uit het vakgebied kunt nalezen."],
+        ["domeinen, klassen, attributen, relaties en waardelijsten doorlopen;", "een term zoeken en de fiche openen;", "het kortste pad tussen twee objecten vinden;", "de labels tonen in het Nederlands, Frans, Duits en Engels;", "de graaf als afbeelding opslaan."]],
+      ["Gelezen bestanden", ["RDF-bestanden die OWL, RDFS of SKOS gebruiken:"],
+        ["Turtle, N-Triples en TriG (<code>.ttl</code>, <code>.nt</code>, <code>.trig</code>);", "RDF/XML (<code>.owl</code>, <code>.rdf</code>), bijvoorbeeld bestanden die met Protégé zijn opgeslagen."]],
+      ["Beperkingen", ["De viewer leest het bestand, maar wijzigt het niet en redeneert niet logisch. OWL/XML, de functionele syntaxis en de Manchester-syntaxis worden niet gelezen: sla het bestand eerst op als RDF/XML of Turtle."]],
+      ["Uw bestanden blijven bij u", ["Het bestand wordt op uw toestel gelezen door uw browser of door de Windows-app. Het wordt nergens naartoe gestuurd. Het laatst geopende bestand wordt op dit toestel bewaard; via het menu kunt u het laten vergeten."]],
+      ["Auteur", ["De viewer is gemaakt door Olivier Bouchez, zelfstandig consultant in data governance en datakwaliteit in Brussel: " + SITE + ". Ze wordt aangeboden zoals ze is, zonder ondersteuning of gepland onderhoud."]],
+      ["Licentie", ["De code van de toolbox, met inbegrip van deze viewer, is vrij en open source, onder de MIT-licentie. U mag de code gebruiken, kopiëren, wijzigen en verspreiden, ook commercieel, op voorwaarde dat u de vermelding van de auteur en de licentietekst behoudt. Deze licentie geldt niet voor:"],
+        ["de bibliotheek " + N3 + ", die haar eigen MIT-licentie heeft, en, in de Windows-app, Electron en Chromium;", "het Statbel-voorbeeld (bron: Statbel, CC BY 4.0) en het voorbeeld van de uitleenbibliotheek (publiek domein, CC0 1.0);", "de naam en het logo Olivier Bouchez."], "Licentietekst, in het Engels; alleen deze tekst is bindend:"]
+    ]},
+  EN:{eyebrow:"Free and open-source software", h:"About the ontology viewer", ouvrir:"Open the viewer", code:"Source code on GitHub",
+    lead:"A free tool to read and explore an ontology, without specialised software and without sending your file anywhere.",
+    parties:[
+      ["What it is for", ["An ontology describes the concepts of a business area and how they relate. It is stored in a file that is hard to read as it is. The viewer turns it into a tree, detail sheets and a graph, so you can review it with the people who know the business."],
+        ["browse domains, classes, attributes, relations and value lists;", "search for a term and open its sheet;", "find the shortest path between two objects;", "show labels in English, French, Dutch and German;", "save the graph as an image."]],
+      ["Files it reads", ["RDF files that use OWL, RDFS or SKOS:"],
+        ["Turtle, N-Triples and TriG (<code>.ttl</code>, <code>.nt</code>, <code>.trig</code>);", "RDF/XML (<code>.owl</code>, <code>.rdf</code>), for example files saved by Protégé."]],
+      ["Limits", ["The viewer reads the file; it does not change it and does no logical reasoning. OWL/XML, functional syntax and Manchester syntax are not read: save the file as RDF/XML or Turtle first."]],
+      ["Your files stay with you", ["The file is read on your device, by your browser or by the Windows app. It is not sent anywhere. The last file opened is remembered on this device; the menu lets you forget it."]],
+      ["Author", ["The viewer is made by Olivier Bouchez, independent consultant in data governance and data quality in Brussels: " + SITE + ". It is provided as is, without support or scheduled maintenance."]],
+      ["Licence", ["The code of the toolbox, including this viewer, is free and open source under the MIT licence. You may use, copy, change and redistribute it, including commercially, as long as you keep the author's copyright notice and the licence text. This licence does not cover:"],
+        ["the " + N3 + " library, which has its own MIT licence, and, in the Windows app, Electron and Chromium;", "the Statbel example (source: Statbel, CC BY 4.0) and the lending library example (public domain, CC0 1.0);", "the Olivier Bouchez name and logo."], "Licence text:"]
+    ]},
+  DE:{eyebrow:"Freie Open-Source-Software", h:"Über den Ontologie-Viewer", ouvrir:"Viewer öffnen", code:"Quellcode auf GitHub",
+    lead:"Ein kostenloses Werkzeug, um eine Ontologie zu lesen und zu durchsuchen, ohne Spezialsoftware und ohne Ihre Datei zu versenden.",
+    parties:[
+      ["Wozu er dient", ["Eine Ontologie beschreibt die Begriffe eines Fachgebiets und ihre Beziehungen. Sie liegt in einer Datei, die sich direkt nur schwer lesen lässt. Der Viewer macht daraus einen Baum, Detailblätter und einen Graphen, damit Sie sie mit den Fachleuten prüfen können."],
+        ["Domänen, Klassen, Attribute, Relationen und Wertelisten durchgehen;", "einen Begriff suchen und sein Detailblatt öffnen;", "den kürzesten Pfad zwischen zwei Objekten finden;", "Bezeichnungen auf Deutsch, Französisch, Niederländisch und Englisch anzeigen;", "den Graphen als Bild speichern."]],
+      ["Lesbare Dateien", ["RDF-Dateien, die OWL, RDFS oder SKOS verwenden:"],
+        ["Turtle, N-Triples und TriG (<code>.ttl</code>, <code>.nt</code>, <code>.trig</code>);", "RDF/XML (<code>.owl</code>, <code>.rdf</code>), zum Beispiel mit Protégé gespeicherte Dateien."]],
+      ["Grenzen", ["Der Viewer liest die Datei, ändert sie aber nicht und zieht keine logischen Schlüsse. OWL/XML, die funktionale Syntax und die Manchester-Syntax werden nicht gelesen: Speichern Sie die Datei zuerst als RDF/XML oder Turtle."]],
+      ["Ihre Dateien bleiben bei Ihnen", ["Die Datei wird auf Ihrem Gerät gelesen, vom Browser oder von der Windows-App. Sie wird nirgendwohin gesendet. Die zuletzt geöffnete Datei wird auf diesem Gerät gespeichert; über das Menü lässt sie sich vergessen."]],
+      ["Autor", ["Der Viewer stammt von Olivier Bouchez, unabhängige Beratung für Data Governance und Datenqualität in Brüssel: " + SITE + ". Er wird ohne Gewähr, ohne Support und ohne geplante Wartung bereitgestellt."]],
+      ["Lizenz", ["Der Code der Toolbox, einschließlich dieses Viewers, ist frei und Open Source unter der MIT-Lizenz. Sie dürfen ihn nutzen, kopieren, ändern und weitergeben, auch kommerziell, wenn Sie den Urheberrechtshinweis und den Lizenztext beibehalten. Nicht unter diese Lizenz fallen:"],
+        ["die Bibliothek " + N3 + " mit eigener MIT-Lizenz sowie, in der Windows-App, Electron und Chromium;", "das Statbel-Beispiel (Quelle: Statbel, CC BY 4.0) und das Beispiel der Leihbibliothek (gemeinfrei, CC0 1.0);", "Name und Logo Olivier Bouchez."], "Lizenztext auf Englisch; nur dieser Text ist verbindlich:"]
+    ]}
+};
+Boite.onUi(() => {
+  const t = T[Boite.ui] || T.FR, id = x => document.getElementById(x);
+  document.title = t.h + " — Olivier Bouchez";
+  for (const k of ["eyebrow", "h", "lead", "ouvrir", "code"]) id(k).textContent = t[k];
+  id("ouvrir").href = Boite.link("outils/ontologie/index.html");
+  id("texte").innerHTML = t.parties.map(([titre, par, liste, fin]) => "<h3>" + titre + "</h3>" + par.map(p => "<p>" + p + "</p>").join("")
+    + (liste ? "<ul>" + liste.map(x => "<li>" + x + "</li>").join("") + "</ul>" : "") + (fin ? "<p>" + fin + "</p>" : "")).join("");
+});
+Boite.init();
+})();
+</script>
+</body>
+</html>

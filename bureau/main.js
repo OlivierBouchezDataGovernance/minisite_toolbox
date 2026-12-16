@@ -12,7 +12,8 @@ const RACINE = path.join(__dirname, "..");
 const PAGES = {
   accueil: "index.html",
   ontologie: "outils/ontologie/index.html",
-  catalogue: "outils/catalogue/index.html"
+  catalogue: "outils/catalogue/index.html",
+  apropos: "a-propos/index.html"
 };
 const EXT_ONTOLOGIE = [".ttl", ".owl", ".rdf", ".nt", ".trig", ".n3"];
 const EXT_CATALOGUE = [".csv", ".tsv", ".txt"];
@@ -97,11 +98,12 @@ function construireMenu() {
       { role: "toggleDevTools", label: "Outils de développement" }
     ] },
     { label: "&Aide", submenu: [
+      { label: "La visionneuse d'ontologie et sa licence", click: () => allerA("apropos") },
       { label: "À propos", click: () => dialog.showMessageBox(fenetre, {
           type: "info", title: "À propos", message: "Toolbox données " + app.getVersion(),
           detail: "Visionneuse d'ontologie (TTL) et visionneuse de catalogue OpenMetadata (CSV), hors ligne.\n"
             + "Outils fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée.\n"
-            + "Les fichiers ouverts restent sur ce poste.\n\nBibliothèque N3.js (licence MIT). Electron " + process.versions.electron + "." }) }
+            + "Les fichiers ouverts restent sur ce poste.\n\nLogiciel libre, licence MIT. Bibliothèque N3.js (licence MIT). Electron " + process.versions.electron + "." }) }
     ] }
   ];
   Menu.setApplicationMenu(Menu.buildFromTemplate(modele));

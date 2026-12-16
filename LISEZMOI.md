@@ -1,8 +1,8 @@
-# Toolbox données (v1.2.0, 16/12/2026)
+# Toolbox données (v1.3.0, 16/12/2026)
 
 Deux visionneuses hors ligne pour la gouvernance des données, disponibles sous trois formes :
 
-1. **Application Windows** (comme draw.io) : installer `Toolbox-donnees-Setup-1.2.0.exe`, à télécharger sur https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases. Menu Démarrer, icône sur le Bureau, menu Fichier › Ouvrir, ouverture des fichiers `.ttl` et `.csv` par « Ouvrir avec » ou double-clic.
+1. **Application Windows** (comme draw.io) : installer `Toolbox-donnees-Setup-1.3.0.exe`, à télécharger sur https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases. Menu Démarrer, icône sur le Bureau, menu Fichier › Ouvrir, ouverture des fichiers `.ttl`, `.owl` et `.csv` par « Ouvrir avec » ou double-clic.
 2. **Dossier statique** : **double-cliquer sur `index.html`** (Edge, Chrome ou Firefox). Aucune installation, aucun serveur.
 3. **Application web installable (PWA)** : une fois le dossier publié en https, bouton « ⤓ Installer l'app » sur l'accueil. En ligne : https://olivier-bouchez.com/outils/toolbox/
 
@@ -12,11 +12,11 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 
 | Outil | Page | Fichiers lus | Langues |
 |---|---|---|---|
-| Visionneuse d'ontologie (TTL) | `outils/ontologie/index.html` | RDF/Turtle (`.ttl`, `.nt`, `.trig`) avec OWL et SKOS ; domaines en CSV (`;`) | FR, NL, DE, EN |
+| Visionneuse d'ontologie (TTL) | `outils/ontologie/index.html` | RDF en Turtle (`.ttl`, `.nt`, `.trig`) ou en RDF/XML (`.owl`, `.rdf`), avec OWL et SKOS ; domaines en CSV (`;`) | FR, NL, DE, EN |
 | Visionneuse de catalogue (CSV) | `outils/catalogue/index.html` | Export CSV de glossaire ou catalogue OpenMetadata (ou tout CSV hiérarchique) | FR, NL, EN, DE |
 
 ### Visionneuse d'ontologie (TTL)
-- Menu ▸ *Ouvrir un fichier TTL…* ; *Menu ▸ Exemple…* ouvre l'ontologie fictive « bibliothèque de prêt » ou l'exemple réel « données ouvertes Statbel » (aussi par l'adresse : `?exemple=statbel`).
+- Menu ▸ *Ouvrir une ontologie…* (Turtle ou RDF/XML, reconnus par le contenu, quelle que soit l'extension) ; *Menu ▸ Exemple…* ouvre l'ontologie fictive « bibliothèque de prêt » ou l'exemple réel « données ouvertes Statbel » (aussi par l'adresse : `?exemple=statbel`).
 - Onglets Domaines / Classes / Listes SKOS / Propriétés, graphe des relations (filtres, export PNG), recherche, fiche détaillée.
 - **Chemin entre deux objets** (bouton *Chemin…*, ou *Chemin depuis ici* / *jusqu'ici* dans une fiche) : le plus court chemin dans les liens du fichier, suivis dans les deux sens, avec le nom et le sens réel de chaque lien. Cliquer sur une étape ouvre sa fiche ; le chemin est mis en évidence dans le graphe. Jusqu'à 5 chemins de même longueur. Les nœuds génériques (`owl:Class`, types XSD…) ne sont pas traversés ; deux objets reliés seulement par un même domaine, une même liste ou un même type sont signalés comme « lien faible ».
 - Domaines lus dans le TTL, quel que soit le préfixe : propriété `inDomain` (ou `domaine`, `dataDomain`) d'une classe vers son domaine, ou `rdfs:subClassOf` vers une classe de domaine. Une classe de domaine est la cible d'une telle propriété, une instance ou sous-classe d'une classe `Domain` / `Domaine` / `Domein`, ou une classe qui porte l'identifiant d'un domaine du CSV. Les libellés et définitions du TTL passent avant ceux du CSV.
@@ -35,9 +35,9 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 
 ## Application Windows
 
-- **Installer** : lancer `Toolbox-donnees-Setup-1.2.0.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
+- **Installer** : lancer `Toolbox-donnees-Setup-1.3.0.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
 - **Windows SmartScreen** : l'installateur n'est pas signé. Au premier lancement, cliquer « Informations complémentaires » › « Exécuter quand même ».
-- **Utiliser** : Fichier › Ouvrir (Ctrl+O) choisit l'outil selon l'extension (`.ttl .nt .trig .n3` → ontologie ; `.csv .tsv .txt` → catalogue). Un fichier ouvert pendant que l'application tourne arrive dans la même fenêtre.
+- **Utiliser** : Fichier › Ouvrir (Ctrl+O) choisit l'outil selon l'extension (`.ttl .owl .rdf .nt .trig .n3` → ontologie ; `.csv .tsv .txt` → catalogue). Un fichier ouvert pendant que l'application tourne arrive dans la même fenêtre.
 - **Désinstaller** : Paramètres › Applications › Toolbox données (ou `Desinstaller.exe` dans le dossier d'installation).
 - **Reconstruire** (Node.js 20 ou plus) :
   ```
@@ -45,7 +45,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
   npm start                  # lancer l'application sans l'installer
   npm run dist               # sous Windows : installateur + version portable dans dist\ (electron-builder)
   ```
-  L'installateur publié vient de `bureau/installateur.nsi` (NSIS 3, sous Windows ou Linux) : `npx electron-builder --win --x64 --dir`, puis dans `bureau/` `makensis -DVERSION=1.2.0 installateur.nsi`. Après publication : adresse, taille et empreinte SHA-256 dans `config.js` (`installateur`), et nouveau nom de `CACHE` dans `sw.js`.
+  L'installateur publié vient de `bureau/installateur.nsi` (NSIS 3, sous Windows ou Linux) : `npx electron-builder --win --x64 --dir`, puis dans `bureau/` `makensis -DVERSION=1.3.0 installateur.nsi`. Après publication : adresse, taille et empreinte SHA-256 dans `config.js` (`installateur`), et nouveau nom de `CACHE` dans `sw.js`.
 - Technique : Electron 45 (`bureau/main.js`, `bureau/preload.js`), sans accès Node.js pour les pages, liens Internet ouverts dans le navigateur par défaut.
 
 ## Dossiers
@@ -83,6 +83,6 @@ sources/                scripts Python qui régénèrent les exemples
 3. Dans le dépôt du site : `python scripts/import_toolbox.py`, puis `python build.py`, vérifier et publier.
 
 ## Limites connues
-- L'installateur Windows déjà produit est en version 1.0.0 : il ne contient pas l'exemple Statbel. `npm run dist` produit la 1.2.0.
+- OWL : les syntaxes OWL/XML, fonctionnelle et de Manchester ne sont pas lues ; dans Protégé, enregistrer en RDF/XML ou en Turtle. Les fichiers doivent être en UTF-8.
 - Le stockage local (dernier fichier, langue, thème) dépend du navigateur ; certains navigateurs le désactivent pour les pages `file://`.
 - Très gros fichiers (plusieurs dizaines de milliers de lignes ou triplets) : chargement plus lent, graphe à limiter par les filtres.

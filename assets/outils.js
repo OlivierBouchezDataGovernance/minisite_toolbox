@@ -7,12 +7,12 @@ window.BOITE_OUTILS = [
     id: "ontologie",
     lien: "outils/ontologie/index.html",
     icone: "graph",
-    nom: { FR: "Visionneuse d'ontologie (TTL)", NL: "Ontologieviewer (TTL)", EN: "Ontology viewer (TTL)", DE: "Ontologie-Viewer (TTL)" },
+    nom: { FR: "Visionneuse d'ontologie (TTL, OWL)", NL: "Ontologieviewer (TTL, OWL)", EN: "Ontology viewer (TTL, OWL)", DE: "Ontologie-Viewer (TTL, OWL)" },
     description: {
-      FR: "Ouvrir un fichier RDF/Turtle (OWL, SKOS) : graphe des relations, arborescence domaine → entité → attribut, listes SKOS, propriétés, recherche, libellés FR/NL/DE/EN. Domaines chargeables en CSV.",
-      NL: "Een RDF/Turtle-bestand (OWL, SKOS) openen: relatiegraaf, boomstructuur domein → entiteit → attribuut, SKOS-lijsten, eigenschappen, zoeken, labels NL/FR/DE/EN. Domeinen laden via CSV.",
-      EN: "Open an RDF/Turtle file (OWL, SKOS): relation graph, domain → entity → attribute tree, SKOS lists, properties, search, FR/NL/DE/EN labels. Domains can be loaded from CSV.",
-      DE: "Eine RDF/Turtle-Datei (OWL, SKOS) öffnen: Beziehungsgraph, Baum Domäne → Entität → Attribut, SKOS-Listen, Eigenschaften, Suche, Bezeichnungen DE/FR/NL/EN. Domänen per CSV ladbar."
+      FR: "Ouvrir une ontologie RDF (fichiers .ttl, .owl, .rdf ; OWL, SKOS) : graphe des relations, arborescence domaine → entité → attribut, listes SKOS, propriétés, recherche, libellés FR/NL/DE/EN. Domaines chargeables en CSV.",
+      NL: "Een RDF-ontologie (.ttl-, .owl- en .rdf-bestanden; OWL, SKOS) openen: relatiegraaf, boomstructuur domein → entiteit → attribuut, SKOS-lijsten, eigenschappen, zoeken, labels NL/FR/DE/EN. Domeinen laden via CSV.",
+      EN: "Open an RDF ontology (.ttl, .owl and .rdf files; OWL, SKOS): relation graph, domain → entity → attribute tree, SKOS lists, properties, search, FR/NL/DE/EN labels. Domains can be loaded from CSV.",
+      DE: "Eine RDF-Ontologie (.ttl-, .owl- und .rdf-Dateien; OWL, SKOS) öffnen: Beziehungsgraph, Baum Domäne → Entität → Attribut, SKOS-Listen, Eigenschaften, Suche, Bezeichnungen DE/FR/NL/EN. Domänen per CSV ladbar."
     }
   },
   {

@@ -1,7 +1,7 @@
 /*
  * Toolbox données — application de bureau (Electron).
  * Ouvre le minisite dans une fenêtre, sans navigateur ni serveur.
- * Fichiers .ttl/.nt/.trig/.n3 → visionneuse d'ontologie ; .csv → visionneuse de catalogue.
+ * Fichiers .ttl/.owl/.rdf/.nt/.trig/.n3 → visionneuse d'ontologie ; .csv → visionneuse de catalogue.
  */
 "use strict";
 const { app, BrowserWindow, Menu, dialog, ipcMain, shell } = require("electron");
@@ -14,7 +14,7 @@ const PAGES = {
   ontologie: "outils/ontologie/index.html",
   catalogue: "outils/catalogue/index.html"
 };
-const EXT_ONTOLOGIE = [".ttl", ".nt", ".trig", ".n3"];
+const EXT_ONTOLOGIE = [".ttl", ".owl", ".rdf", ".nt", ".trig", ".n3"];
 const EXT_CATALOGUE = [".csv", ".tsv", ".txt"];
 
 let fenetre = null;
@@ -63,8 +63,8 @@ function ouvrirFichier(chemin) {
 
 async function dialogueOuvrir(filtre) {
   const filtres = {
-    tous: [{ name: "Ontologies et catalogues", extensions: ["ttl", "nt", "trig", "n3", "csv", "tsv", "txt"] }],
-    ontologie: [{ name: "Ontologie RDF (Turtle, N-Triples, TriG)", extensions: ["ttl", "nt", "trig", "n3"] }],
+    tous: [{ name: "Ontologies et catalogues", extensions: ["ttl", "owl", "rdf", "nt", "trig", "n3", "csv", "tsv", "txt"] }],
+    ontologie: [{ name: "Ontologie RDF (Turtle, RDF/XML, N-Triples, TriG)", extensions: ["ttl", "owl", "rdf", "nt", "trig", "n3"] }],
     catalogue: [{ name: "Catalogue CSV", extensions: ["csv", "tsv", "txt"] }]
   };
   const r = await dialog.showOpenDialog(fenetre, { properties: ["openFile"], filters: filtres[filtre] || filtres.tous });
@@ -75,7 +75,7 @@ function construireMenu() {
   const modele = [
     { label: "&Fichier", submenu: [
       { label: "Ouvrir…", accelerator: "CmdOrCtrl+O", click: () => dialogueOuvrir("tous") },
-      { label: "Ouvrir une ontologie (TTL)…", click: () => dialogueOuvrir("ontologie") },
+      { label: "Ouvrir une ontologie (TTL, OWL)…", click: () => dialogueOuvrir("ontologie") },
       { label: "Ouvrir un catalogue (CSV)…", click: () => dialogueOuvrir("catalogue") },
       { type: "separator" },
       { label: "Accueil", accelerator: "Alt+Home", click: () => allerA("accueil") },

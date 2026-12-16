@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Visionneuse d'ontologie</title>
-<meta name="description" content="Visionneuse d'ontologies RDF/Turtle (OWL, SKOS) : graphe, hiérarchie par domaine, entité et attribut, FR/NL/DE/EN. Fonctionne hors ligne, les fichiers restent dans le navigateur.">
+<meta name="description" content="Visionneuse d'ontologies RDF, Turtle ou RDF/XML (OWL, SKOS) : graphe, hiérarchie par domaine, entité et attribut, FR/NL/DE/EN. Fonctionne hors ligne, les fichiers restent dans le navigateur.">
 <meta name="theme-color" content="#0d1b33">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icones/icone.svg" type="image/svg+xml">
@@ -132,7 +132,7 @@ footer{display:none}
   <img src="../../images/logo-olivier-bouchez.svg" alt="Olivier Bouchez" width="132" height="36">
   <h1 data-t="titre">Visionneuse d'ontologie</h1>
   <span class="fic" id="nomFichier"></span>
-    <label class="btn"><span data-t="ouvrir">Ouvrir un fichier TTL…</span><input type="file" id="fichier" accept=".ttl,.nt,.n3,.trig,.txt" hidden></label>
+    <label class="btn"><span data-t="ouvrir">Ouvrir une ontologie…</span><input type="file" id="fichier" accept=".ttl,.owl,.rdf,.nt,.n3,.trig,.xml,.txt" hidden></label>
   <details style="position:relative">
     <summary style="list-style:none;cursor:pointer;border:1px solid rgba(255,255,255,.5);border-radius:4px;padding:4px 9px" data-t="menu">Menu ▾</summary>
     <div style="position:absolute;top:30px;left:0;background:#fff;color:#000;border:1px solid #ccc;border-radius:4px;padding:6px;z-index:30;min-width:260px;box-shadow:0 6px 18px rgba(0,0,0,.18)">
@@ -241,7 +241,7 @@ safe-buffer/index.js:
 /* ====================================================================== */
 const T = {
  titre:{fr:"Visionneuse d'ontologie",nl:"Ontologieviewer",de:"Ontologie-Viewer",en:"Ontology viewer"},
- ouvrir:{fr:"Ouvrir un fichier TTL…",nl:"TTL-bestand openen…",de:"TTL-Datei öffnen…",en:"Open a TTL file…"},
+ ouvrir:{fr:"Ouvrir une ontologie…",nl:"Ontologie openen…",de:"Ontologie öffnen…",en:"Open an ontology…"},
   chargerDomaines:{fr:"Charger un fichier de domaines (CSV)…",nl:"Domeinbestand laden (CSV)…",de:"Domänendatei laden (CSV)…",en:"Load a domains file (CSV)…"},
  exporterDomaines:{fr:"Télécharger les domaines (CSV)",nl:"Domeinen downloaden (CSV)",de:"Domänen herunterladen (CSV)",en:"Download domains (CSV)"},
  rechercher:{fr:"Rechercher (libellé, code, IRI)…",nl:"Zoeken (label, code, IRI)…",de:"Suchen (Bezeichnung, Code, IRI)…",en:"Search (label, code, IRI)…"},
@@ -292,6 +292,7 @@ const T = {
  tValeur:{fr:"Valeur",nl:"Waarde",de:"Wert",en:"Value"},
  tAutre:{fr:"Autre",nl:"Ander",de:"Sonstiges",en:"Other"},
  tPlus:{fr:"Regroupement",nl:"Groepering",de:"Gruppierung",en:"Group"},
+ formatNonLu:{fr:"ce format n'est pas lu. Dans Protégé : File › Save as…, puis « RDF/XML » ou « Turtle »",nl:"dit formaat wordt niet gelezen. In Protégé: File › Save as…, daarna “RDF/XML” of “Turtle”",de:"dieses Format wird nicht gelesen. In Protégé: File › Save as…, dann „RDF/XML“ oder „Turtle“",en:"this format cannot be read. In Protégé: File › Save as…, then “RDF/XML” or “Turtle”"},
  erreurLecture:{fr:"Erreur de lecture du fichier",nl:"Fout bij het lezen van het bestand",de:"Fehler beim Lesen der Datei",en:"Error reading file"},
  aucunFichier:{fr:"Aucun fichier chargé. Ouvrez un fichier TTL.",nl:"Geen bestand geladen. Open een TTL-bestand.",de:"Keine Datei geladen. Öffnen Sie eine TTL-Datei.",en:"No file loaded. Open a TTL file."},
  sourceDomaines:{fr:"Source des domaines",nl:"Bron van de domeinen",de:"Quelle der Domänen",en:"Source of domains"},
@@ -305,8 +306,8 @@ const T = {
  installer:{fr:"Installer l'app",nl:"App installeren",de:"App installieren",en:"Install the app"},
  installerIOS:{fr:"Sur iPhone ou iPad : bouton Partager, puis « Sur l'écran d'accueil ».",nl:"Op iPhone of iPad: knop Delen, dan « Zet op beginscherm ».",de:"Auf iPhone oder iPad: Teilen, dann « Zum Home-Bildschirm ».",en:"On iPhone or iPad: Share button, then « Add to Home Screen »."},
  aPropos:{fr:"À propos",nl:"Over",de:"Über",en:"About"},
- aProposTexte:{fr:"Visionneuse d'ontologies RDF (Turtle, N-Triples, TriG) : OWL, RDFS et SKOS. Tout se passe dans votre navigateur : aucun fichier n'est envoyé sur Internet. Le dernier fichier ouvert est mémorisé sur cet appareil seulement (menu : Oublier). Fonctionne hors ligne une fois installée. Outil libre, fourni tel quel, sans support. Lecteur Turtle : N3.js (licence MIT).",nl:"Viewer voor RDF-ontologieën (Turtle, N-Triples, TriG): OWL, RDFS en SKOS. Alles gebeurt in uw browser: er wordt geen enkel bestand naar het internet verstuurd. Het laatst geopende bestand wordt enkel op dit toestel bewaard (menu: Vergeten). Werkt offline na installatie. Vrij hulpmiddel, geleverd zoals het is, zonder ondersteuning. Turtle-lezer: N3.js (MIT-licentie).",de:"Viewer für RDF-Ontologien (Turtle, N-Triples, TriG): OWL, RDFS und SKOS. Alles geschieht in Ihrem Browser: keine Datei wird ins Internet gesendet. Die zuletzt geöffnete Datei wird nur auf diesem Gerät gespeichert (Menü: Vergessen). Funktioniert nach der Installation offline. Freies Werkzeug, ohne Gewähr und ohne Support. Turtle-Leser: N3.js (MIT-Lizenz).",en:"Viewer for RDF ontologies (Turtle, N-Triples, TriG): OWL, RDFS and SKOS. Everything happens in your browser: no file is sent to the Internet. The last file opened is stored on this device only (menu: Forget). Works offline once installed. Free tool, provided as is, without support. Turtle reader: N3.js (MIT licence)."},
- accueil:{fr:"Ouvrez un fichier TTL (bouton ou glisser-déposer), ou chargez l'exemple depuis le menu. Les domaines se définissent dans un fichier CSV (menu).",nl:"Open een TTL-bestand (knop of slepen), of laad het voorbeeld via het menu. Domeinen worden in een CSV-bestand gedefinieerd (menu).",de:"Öffnen Sie eine TTL-Datei (Schaltfläche oder Drag-and-drop) oder laden Sie das Beispiel über das Menü. Domänen werden in einer CSV-Datei definiert (Menü).",en:"Open a TTL file (button or drag and drop), or load the example from the menu. Domains are defined in a CSV file (menu)."},
+ aProposTexte:{fr:"Visionneuse d'ontologies RDF (Turtle, RDF/XML, N-Triples, TriG) : OWL, RDFS et SKOS. Tout se passe dans votre navigateur : aucun fichier n'est envoyé sur Internet. Le dernier fichier ouvert est mémorisé sur cet appareil seulement (menu : Oublier). Fonctionne hors ligne une fois installée. Outil libre, fourni tel quel, sans support. Lecteur Turtle : N3.js (licence MIT).",nl:"Viewer voor RDF-ontologieën (Turtle, RDF/XML, N-Triples, TriG): OWL, RDFS en SKOS. Alles gebeurt in uw browser: er wordt geen enkel bestand naar het internet verstuurd. Het laatst geopende bestand wordt enkel op dit toestel bewaard (menu: Vergeten). Werkt offline na installatie. Vrij hulpmiddel, geleverd zoals het is, zonder ondersteuning. Turtle-lezer: N3.js (MIT-licentie).",de:"Viewer für RDF-Ontologien (Turtle, RDF/XML, N-Triples, TriG): OWL, RDFS und SKOS. Alles geschieht in Ihrem Browser: keine Datei wird ins Internet gesendet. Die zuletzt geöffnete Datei wird nur auf diesem Gerät gespeichert (Menü: Vergessen). Funktioniert nach der Installation offline. Freies Werkzeug, ohne Gewähr und ohne Support. Turtle-Leser: N3.js (MIT-Lizenz).",en:"Viewer for RDF ontologies (Turtle, RDF/XML, N-Triples, TriG): OWL, RDFS and SKOS. Everything happens in your browser: no file is sent to the Internet. The last file opened is stored on this device only (menu: Forget). Works offline once installed. Free tool, provided as is, without support. Turtle reader: N3.js (MIT licence)."},
+ accueil:{fr:"Ouvrez un fichier TTL, OWL ou RDF (bouton ou glisser-déposer), ou chargez l'exemple depuis le menu. Les domaines se définissent dans un fichier CSV (menu).",nl:"Open een TTL-, OWL- of RDF-bestand (knop of slepen), of laad het voorbeeld via het menu. Domeinen worden in een CSV-bestand gedefinieerd (menu).",de:"Öffnen Sie eine TTL-, OWL- oder RDF-Datei (Schaltfläche oder Drag-and-drop) oder laden Sie das Beispiel über das Menü. Domänen werden in einer CSV-Datei definiert (Menü).",en:"Open a TTL, OWL or RDF file (button or drag and drop), or load the example from the menu. Domains are defined in a CSV file (menu)."},
  chBouton:{fr:"Chemin…",nl:"Pad…",de:"Pfad…",en:"Path…"},
  chTitre:{fr:"Chemin entre deux objets",nl:"Pad tussen twee objecten",de:"Pfad zwischen zwei Objekten",en:"Path between two objects"},
  chDe:{fr:"De",nl:"Van",de:"Von",en:"From"},
@@ -365,13 +366,117 @@ function vider() {
 }
 function push(map, k, v) { let a = map.get(k); if (!a) map.set(k, a = []); a.push(v); }
 
+/* ---------- lecture RDF/XML (fichiers .owl et .rdf, par exemple de Protégé) ----------
+   Norme : https://www.w3.org/TR/rdf-syntax-grammar/. Le XML est lu par le navigateur (DOMParser) :
+   les entités déclarées dans le fichier sont remplacées, rien n'est chargé depuis Internet. */
+function estXML(texte) { return /^\uFEFF?\s*<(\?xml\b|!--|!DOCTYPE\b|([\w.-]+:)?[A-Za-z][\w.-]*\s+(xml|[\w.-]+:[\w.-]+\s*=))/i.test(texte.slice(0, 2000)); }
+/* Autres écritures d'OWL 2, non lues : syntaxe fonctionnelle et syntaxe de Manchester. */
+function estAutreOWL(texte) { return /^\uFEFF?\s*(Prefix\s*\(|Ontology\s*\(|Prefix:|Ontology:)/.test(texte.slice(0, 2000)); }
+
+/* Adresse relative → absolue, sans toucher aux caractères de l'adresse (new URL() encoderait les accents). */
+function resoudreIRI(rel, base) {
+  if (/^[A-Za-z][A-Za-z0-9+.-]*:/.test(rel) || !base) return rel;
+  const b = base.replace(/#.*$/s, "");
+  if (rel === "") return b;
+  if (rel[0] === "#") return b + rel;
+  const m = b.match(/^([^:/?#]+:)(\/\/[^/?#]*)?([^?#]*)/s); if (!m) return rel;
+  const [, schema, hote = "", cheminBase] = m;
+  if (rel.startsWith("//")) return schema + rel;
+  if (rel[0] === "?") return schema + hote + cheminBase + rel;
+  const [, ch, suite] = rel.match(/^([^?#]*)(.*)$/s), sortie = [];
+  const parts = (ch[0] === "/" ? ch : cheminBase ? cheminBase.replace(/[^/]*$/, "") + ch : "/" + ch).split("/");
+  parts.forEach((x, i) => {
+    const fin = i === parts.length - 1;
+    if (x === "..") { if (sortie.length > 1) sortie.pop(); if (fin) sortie.push(""); }
+    else if (x === ".") { if (fin) sortie.push(""); }
+    else sortie.push(x);
+  });
+  return schema + hote + sortie.join("/") + suite;
+}
+
+function lireRDFXML(texte, surPrefixe) {
+  const NS_XML = "http://www.w3.org/XML/1998/namespace", NS_XMLNS = "http://www.w3.org/2000/xmlns/";
+  const doc = new DOMParser().parseFromString(texte.replace(/^\uFEFF?\s*/, ""), "application/xml");
+  const faute = doc.getElementsByTagName("parsererror")[0];
+  if (faute) { const l = faute.textContent.split("\n").find(x => /error/i.test(x) && /\d/.test(x)); throw new Error("XML : " + (l || faute.textContent).replace(/^.*?errors:\s*/, "").trim().slice(0, 300)); }
+  const racine = doc.documentElement, quads = [];
+  const iri = v => ({ termType: "NamedNode", value: v }), texteLit = (v, l, dt) => ({ termType: "Literal", value: v, language: dt ? "" : l, datatype: iri(dt || (l ? RDF + "langString" : XSD + "string")) });
+  let numero = 0;
+  const anonyme = id => ({ termType: "BlankNode", value: id === undefined ? "anonyme-" + (++numero) : "noeud-" + id });
+  const ajouter = (s, p, o) => quads.push({ subject: s, predicate: iri(p), object: o });
+  const enfants = el => [...el.children];
+
+  /* base et langue en vigueur : héritées du parent */
+  function contexte(el, cx) {
+    const b = el.getAttributeNS(NS_XML, "base"), l = el.getAttributeNS(NS_XML, "lang");
+    for (const a of el.attributes) if (a.namespaceURI === NS_XMLNS && a.prefix) surPrefixe(a.localName, a.value);
+    return b === null && l === null ? cx : { base: b === null ? cx.base : resoudreIRI(b, cx.base), lang: l === null ? cx.lang : l };
+  }
+  /* attributs : ceux de la syntaxe RDF (admis sans préfixe, comme dans les anciens fichiers) et ceux qui sont des propriétés */
+  function attributs(el) {
+    const r = {}, props = [];
+    for (const a of el.attributes) {
+      if (a.namespaceURI === NS_XMLNS || a.namespaceURI === NS_XML || /^xml/i.test(a.name)) continue;
+      if ((a.namespaceURI === RDF || !a.namespaceURI) && /^(about|ID|nodeID|resource|datatype|parseType)$/.test(a.localName)) r[a.localName] = a.value;
+      else if (a.namespaceURI) props.push([a.namespaceURI + a.localName, a.value]);
+    }
+    return { r, props };
+  }
+  function proprietesEnAttributs(s, props, cx) {
+    for (const [p, v] of props) ajouter(s, p, p === TYPE ? iri(resoudreIRI(v, cx.base)) : texteLit(v, cx.lang));
+  }
+  function noeud(el, cxParent) {
+    const cx = contexte(el, cxParent), { r, props } = attributs(el);
+    const s = r.about !== undefined ? iri(resoudreIRI(r.about, cx.base)) : r.ID !== undefined ? iri(resoudreIRI("#" + r.ID, cx.base)) : anonyme(r.nodeID);
+    const type = (el.namespaceURI || "") + el.localName;
+    if (type !== RDF + "Description") ajouter(s, TYPE, iri(type));
+    proprietesEnAttributs(s, props, cx);
+    proprietes(el, s, cx);
+    return s;
+  }
+  function proprietes(el, s, cx) { let rang = 0; for (const p of enfants(el)) propriete(p, s, cx, () => RDF + "_" + (++rang)); }
+  function propriete(el, s, cxParent, suivant) {
+    const cx = contexte(el, cxParent), { r, props } = attributs(el);
+    let p = (el.namespaceURI || "") + el.localName; if (p === RDF + "li") p = suivant();
+    const dedans = enfants(el);
+    let o;
+    if (r.parseType === "Resource") { o = anonyme(); proprietes(el, o, cx); }
+    else if (r.parseType === "Collection") {
+      const membres = dedans.map(x => noeud(x, cx)); o = iri(RDF + "nil");
+      for (const m of membres.reverse()) { const c = anonyme(); ajouter(c, RDF + "first", m); ajouter(c, RDF + "rest", o); o = c; }
+    }
+    else if (r.parseType !== undefined) o = texteLit([...el.childNodes].map(x => new XMLSerializer().serializeToString(x)).join(""), "", RDF + "XMLLiteral");
+    else if (r.resource !== undefined || r.nodeID !== undefined || (props.length && r.datatype === undefined)) {
+      o = r.resource !== undefined ? iri(resoudreIRI(r.resource, cx.base)) : anonyme(r.nodeID);
+      proprietesEnAttributs(o, props, cx);
+    }
+    else if (dedans.length) {
+      if (dedans.length > 1) throw new Error("RDF/XML : " + el.nodeName + " contient " + dedans.length + " éléments au lieu d'un");
+      o = noeud(dedans[0], cx);
+    }
+    else o = texteLit(el.textContent, cx.lang, r.datatype === undefined ? "" : resoudreIRI(r.datatype, cx.base));
+    ajouter(s, p, o);
+    if (r.ID !== undefined) { // triplet décrit (réification)
+      const d = iri(resoudreIRI("#" + r.ID, cx.base));
+      ajouter(d, TYPE, iri(RDF + "Statement")); ajouter(d, RDF + "subject", s); ajouter(d, RDF + "predicate", iri(p)); ajouter(d, RDF + "object", o);
+    }
+  }
+
+  const depart = { base: "", lang: "" };
+  if (racine.namespaceURI === RDF && racine.localName === "RDF") { const cx = contexte(racine, depart); for (const n of enfants(racine)) noeud(n, cx); }
+  else if (racine.namespaceURI && (racine.namespaceURI === RDF || ["about", "ID", "nodeID"].some(a => racine.hasAttributeNS(RDF, a)))) noeud(racine, depart);
+  else throw new Error(t("formatNonLu"));
+  return quads;
+}
+
 function charger(texte, nom) {
   afficherChargement(true);
   setTimeout(() => {
     try {
       vider(); chemin.remettre();
-      const parser = new N3.Parser({ format: "text/turtle" });
-      const quads = parser.parse(texte, null, (pfx, iri) => { if (pfx && iri) prefixes[pfx] = iri.value || String(iri); });
+      const surPrefixe = (pfx, iri) => { if (pfx && iri) prefixes[pfx] = iri.value || String(iri); };
+      if (estAutreOWL(texte)) throw new Error(t("formatNonLu"));
+      const quads = estXML(texte) ? lireRDFXML(texte, surPrefixe) : new N3.Parser({ format: "text/turtle" }).parse(texte, null, surPrefixe);
       for (const q of quads) ajouterTriple(q);
       indexer();
       document.getElementById("nomFichier").textContent = nom || "";
@@ -1421,7 +1526,7 @@ async function memoriser(f) { try { if (exempleDemande()) history.replaceState(n
 async function relire() { try { const b = await bd(); return await new Promise(ok => { const r = b.transaction("fichiers").objectStore("fichiers").get("dernier"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); } catch (e) { return null; } }
 async function oublier() { try { const b = await bd(); b.transaction("fichiers", "readwrite").objectStore("fichiers").delete("dernier"); } catch (e) {} localStorage.removeItem("visionneuseTTL.domainesCSV"); }
 document.getElementById("oublier").onclick = async () => { await oublier(); document.getElementById("droite").innerHTML = '<div class="vide">' + t("oublie") + "</div>"; };
-document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p class="pred">v1.2.0</p>'; };
+document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p class="pred">v1.3.0</p>'; };
 
 /* ---------- exemple (exemples/*.js, chargé à la demande, marche aussi en file://) ---------- */
 function chargerScript(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
@@ -1450,7 +1555,7 @@ btnInst.onclick = async () => {
   else document.getElementById("droite").innerHTML = '<div class="vide">' + t("installerIOS") + "</div>";
 };
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(() => {});
-// ouverture d'un .ttl depuis le système (app installée, Chrome/Edge)
+// ouverture d'un fichier depuis le système (app installée, Chrome/Edge)
 if ("launchQueue" in window) launchQueue.setConsumer(async p => { if (!p.files || !p.files.length) return; const f = await p.files[0].getFile(); const txt = await f.text(); texteCourant = txt; nomCourant = f.name; charger(txt, f.name); memoriser({ nom: f.name, ttl: txt }); });
 
 // refermer le menu après un choix

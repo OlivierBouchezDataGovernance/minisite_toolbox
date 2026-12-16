@@ -1,13 +1,13 @@
 ; Installateur Windows de « Toolbox données » (NSIS 3, compilable sous Windows ou Linux : makensis).
 ; Installation par utilisateur, sans droits administrateur, dans %LOCALAPPDATA%\Programs.
-; Usage : makensis -DVERSION=1.2.0 -DSOURCE=..\dist\win-unpacked -DSORTIE=..\dist\Toolbox-donnees-Setup-1.2.0.exe installateur.nsi
+; Usage : makensis -DVERSION=1.3.0 -DSOURCE=..\dist\win-unpacked -DSORTIE=..\dist\Toolbox-donnees-Setup-1.3.0.exe installateur.nsi
 Unicode true
 SetCompressor /SOLID lzma
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 
 !ifndef VERSION
-  !define VERSION "1.2.0"
+  !define VERSION "1.3.0"
 !endif
 !ifndef SOURCE
   !define SOURCE "..\dist\win-unpacked"
@@ -62,7 +62,7 @@ Section "Application (obligatoire)" SecApp
   WriteUninstaller "$INSTDIR\Desinstaller.exe"
   CreateShortCut "$SMPROGRAMS\${NOM}.lnk" "$INSTDIR\${EXE}" "" "$INSTDIR\${EXE}" 0
 
-  ; « Ouvrir avec » : TTL/NT/TriG/N3 et CSV
+  ; « Ouvrir avec » : TTL/OWL/RDF/NT/TriG/N3 et CSV ; .owl et .rdf ne sont jamais pris par défaut (Protégé)
   WriteRegStr HKCU "Software\Classes\${PROGID_ONTO}" "" "Ontologie RDF"
   WriteRegStr HKCU "Software\Classes\${PROGID_ONTO}\DefaultIcon" "" "$INSTDIR\icone.ico"
   WriteRegStr HKCU "Software\Classes\${PROGID_ONTO}\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
@@ -73,6 +73,8 @@ Section "Application (obligatoire)" SecApp
   WriteRegStr HKCU "Software\Classes\.nt\OpenWithProgids" "${PROGID_ONTO}" ""
   WriteRegStr HKCU "Software\Classes\.trig\OpenWithProgids" "${PROGID_ONTO}" ""
   WriteRegStr HKCU "Software\Classes\.n3\OpenWithProgids" "${PROGID_ONTO}" ""
+  WriteRegStr HKCU "Software\Classes\.owl\OpenWithProgids" "${PROGID_ONTO}" ""
+  WriteRegStr HKCU "Software\Classes\.rdf\OpenWithProgids" "${PROGID_ONTO}" ""
   WriteRegStr HKCU "Software\Classes\.csv\OpenWithProgids" "${PROGID_CAT}" ""
   WriteRegStr HKCU "Software\Classes\Applications\${EXE}" "FriendlyAppName" "${NOM}"
   WriteRegStr HKCU "Software\Classes\Applications\${EXE}\shell\open\command" "" '"$INSTDIR\${EXE}" "%1"'
@@ -80,6 +82,8 @@ Section "Application (obligatoire)" SecApp
   WriteRegStr HKCU "Software\Classes\Applications\${EXE}\SupportedTypes" ".nt" ""
   WriteRegStr HKCU "Software\Classes\Applications\${EXE}\SupportedTypes" ".trig" ""
   WriteRegStr HKCU "Software\Classes\Applications\${EXE}\SupportedTypes" ".n3" ""
+  WriteRegStr HKCU "Software\Classes\Applications\${EXE}\SupportedTypes" ".owl" ""
+  WriteRegStr HKCU "Software\Classes\Applications\${EXE}\SupportedTypes" ".rdf" ""
   WriteRegStr HKCU "Software\Classes\Applications\${EXE}\SupportedTypes" ".csv" ""
 
   ; Programmes et fonctionnalités
@@ -120,6 +124,8 @@ Section "Uninstall"
   DeleteRegValue HKCU "Software\Classes\.nt\OpenWithProgids" "${PROGID_ONTO}"
   DeleteRegValue HKCU "Software\Classes\.trig\OpenWithProgids" "${PROGID_ONTO}"
   DeleteRegValue HKCU "Software\Classes\.n3\OpenWithProgids" "${PROGID_ONTO}"
+  DeleteRegValue HKCU "Software\Classes\.owl\OpenWithProgids" "${PROGID_ONTO}"
+  DeleteRegValue HKCU "Software\Classes\.rdf\OpenWithProgids" "${PROGID_ONTO}"
   DeleteRegValue HKCU "Software\Classes\.csv\OpenWithProgids" "${PROGID_CAT}"
   ReadRegStr $0 HKCU "Software\Classes\.ttl" ""
   StrCmp $0 "${PROGID_ONTO}" 0 +5

@@ -6,7 +6,7 @@
 "use strict";
 const ALL = ["FR","NL","EN","DE"];
 const NAMES = {FR:"Français",NL:"Nederlands",EN:"English",DE:"Deutsch"};
-const VERSION = "1.2.0 · 16/12/2026";
+const VERSION = "1.3.0 · 16/12/2026";
 const RACINE = window.BOITE_RACINE || "";
 const store0 = {get(k){ try{ const v = localStorage.getItem("boite." + k); return v === null ? null : JSON.parse(v); }catch(e){ return null; } }};
 /* Réglages locaux (page Configuration) : ils complètent config.js sur ce poste et dans ce navigateur. */

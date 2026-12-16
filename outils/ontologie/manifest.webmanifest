@@ -1,7 +1,7 @@
 {
   "name": "Visionneuse d'ontologie",
   "short_name": "Ontologie",
-  "description": "Visionneuse d'ontologies RDF/Turtle (OWL, SKOS) : graphe, hiérarchie par domaine, entité et attribut, FR/NL/DE/EN, hors ligne.",
+  "description": "Visionneuse d'ontologies RDF, Turtle ou RDF/XML (OWL, SKOS) : graphe, hiérarchie par domaine, entité et attribut, FR/NL/DE/EN, hors ligne.",
   "lang": "fr",
   "start_url": "./",
   "scope": "./",
@@ -16,6 +16,6 @@
     {"src": "icones/icone.svg", "sizes": "any", "type": "image/svg+xml"}
   ],
   "file_handlers": [
-    {"action": "./", "accept": {"text/turtle": [".ttl"], "application/n-triples": [".nt"], "application/trig": [".trig"]}}
+    {"action": "./", "accept": {"text/turtle": [".ttl"], "application/n-triples": [".nt"], "application/trig": [".trig"], "application/rdf+xml": [".owl", ".rdf"]}}
   ]
 }

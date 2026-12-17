@@ -21,13 +21,13 @@ const confLocale = store0.get("configLocale");
 const conf = confLocale ? deepMerge(confFichier, confLocale) : confFichier;
 const TXT = {
   FR:{portal:"Retour au site", home:"Accueil", theme:"Thème clair / sombre", help:"Aide", config:"Configuration", localConf:"Réglages locaux actifs sur ce poste",
-      disclaimer:"Outils fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée. Les fichiers ouverts restent sur ce poste."},
+      disclaimer:"Outils développés avec l'IA (Claude) et fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée. Les fichiers ouverts restent sur ce poste. Code sur GitHub. Aucune référence à une base de données de client n'est publiée."},
   NL:{portal:"Terug naar de site", home:"Startpagina", theme:"Licht / donker thema", help:"Help", config:"Configuratie", localConf:"Lokale instellingen actief op deze computer",
-      disclaimer:"Hulpmiddelen aangeboden door olivier-bouchez.com, vrij te gebruiken, zoals ze zijn, zonder ondersteuning of gepland onderhoud. Geopende bestanden blijven op deze computer."},
+      disclaimer:"Hulpmiddelen ontwikkeld met AI (Claude) en aangeboden door olivier-bouchez.com, vrij te gebruiken, zoals ze zijn, zonder ondersteuning of gepland onderhoud. Geopende bestanden blijven op deze computer. Code op GitHub. Er wordt geen enkele verwijzing naar een databank van een klant gepubliceerd."},
   EN:{portal:"Back to the site", home:"Home", theme:"Light / dark theme", help:"Help", config:"Configuration", localConf:"Local settings active on this computer",
-      disclaimer:"Tools provided by olivier-bouchez.com, free to use, as is, without support or scheduled maintenance. Opened files stay on this computer."},
+      disclaimer:"Tools developed with AI (Claude) and provided by olivier-bouchez.com, free to use, as is, without support or scheduled maintenance. Opened files stay on this computer. Code on GitHub. No reference to any customer database is published."},
   DE:{portal:"Zurück zur Website", home:"Startseite", theme:"Helles / dunkles Design", help:"Hilfe", config:"Konfiguration", localConf:"Lokale Einstellungen auf diesem Rechner aktiv",
-      disclaimer:"Werkzeuge bereitgestellt von olivier-bouchez.com, frei nutzbar, ohne Gewähr, ohne Support und ohne geplante Wartung. Geöffnete Dateien bleiben auf diesem Rechner."}
+      disclaimer:"Werkzeuge, mit KI (Claude) entwickelt und bereitgestellt von olivier-bouchez.com, frei nutzbar, ohne Gewähr, ohne Support und ohne geplante Wartung. Geöffnete Dateien bleiben auf diesem Rechner. Code auf GitHub. Es wird kein Verweis auf Kundendatenbanken veröffentlicht."}
 };
 const store = {
   get(k,d){ try{ const v = localStorage.getItem("boite."+k); return v===null?d:JSON.parse(v);}catch(e){return d;} },
@@ -60,7 +60,11 @@ const Boite = {
     const home = q("#brandLink"); if (home) home.href = Boite.link("index.html");
     if (q("#btnTheme")){ q("#btnTheme").title = Boite.txt("theme"); q("#btnTheme").setAttribute("aria-label", Boite.txt("theme")); }
     if (q("#btnHelp")){ q("#btnHelp").title = Boite.txt("help"); q("#btnHelp").setAttribute("aria-label", Boite.txt("help")); }
-    if (q("#disclaimer")) q("#disclaimer").textContent = Boite.txt("disclaimer");
+    if (q("#disclaimer")){ // le mot « GitHub » devient un lien vers le code
+      const [avant, apres] = Boite.txt("disclaimer").split("GitHub"), a = document.createElement("a");
+      a.href = "https://github.com/OlivierBouchezDataGovernance/minisite_toolbox"; a.target = "_blank"; a.rel = "noopener"; a.textContent = "GitHub";
+      q("#disclaimer").replaceChildren(avant, a, apres);
+    }
     if (q("#ver")) q("#ver").textContent = "v" + VERSION + (confLocale ? " · ⚙ " + Boite.txt("localConf") : "");
     if (q("#btnConfig")){ q("#btnConfig").title = Boite.txt("config"); q("#btnConfig").setAttribute("aria-label", Boite.txt("config")); q("#btnConfig").href = Boite.link("configuration.html"); }
     listeners.forEach(cb => { try { cb(Boite.ui); } catch(e){ console.error(e); } });

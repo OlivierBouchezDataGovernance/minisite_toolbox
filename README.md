@@ -32,4 +32,4 @@ not the items below, nor the Olivier Bouchez name and logo (`images/`).
 - SheetJS Community Edition 0.20.3: Apache 2.0 licence, see `outils/convertisseur-om/lib/XLSX-LICENSE.txt`.
 - N3.js: MIT licence, see `outils/ontologie/lib/N3-LICENSE.md`. The Windows app also contains Electron and Chromium (licences in the installation folder).
 
-Tools provided by olivier-bouchez.com, free to use, as is, without support or scheduled maintenance.
+Tools developed with AI (Claude) and provided by olivier-bouchez.com, free to use, as is, without support or scheduled maintenance. No reference to any customer database is published.

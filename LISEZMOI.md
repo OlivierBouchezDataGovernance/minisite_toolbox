@@ -92,7 +92,7 @@ sources/                scripts Python qui régénèrent les exemples
   Modifications : sélection, descriptions abrégées, mise en forme, regroupement en domaines. Les libellés sont repris tels quels, dans les langues que Statbel publie ; rien n'est traduit.
   Les domaines et les quatre dimensions partagées (territoire, période, activité, groupe de population) sont rédigés par olivier-bouchez.com et marqués comme tels. Statbel n'a ni validé ni approuvé cet exemple.
 - Code des trois outils et de l'application Windows : logiciel libre, licence MIT (`LICENSE`), © 2026 Olivier Bouchez. Le nom et le logo Olivier Bouchez ne sont pas couverts. Pages « À propos » : `a-propos/index.html` et `a-propos/catalogue/index.html` (FR, NL, EN, DE).
-- Outils fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée.
+- Outils développés avec l'IA (Claude) et fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée. Les fichiers ouverts restent sur ce poste. Code sur GitHub. Aucune référence à une base de données de client n'est publiée.
 
 ## Publier une nouvelle version
 1. Modifier les fichiers ; un fichier ajouté au site va aussi dans la liste `FICHIERS` de `sw.js` (et de `outils/ontologie/sw.js` s'il sert à l'ontologie).

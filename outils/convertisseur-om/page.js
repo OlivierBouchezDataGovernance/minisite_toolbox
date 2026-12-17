@@ -235,7 +235,8 @@ async function appel(chemin, signal){
   if (!r.ok || !j){ const e = new Error((j && j.message) || r.statusText || x.slice(0, 200)); e.code = r.status; throw e; }
   return j;
 }
-const expliquer = e => e.name === "TypeError" ? t(cspBloque ? "csp" : "cors") : t("refuse", e.code || "—", e.message);
+const signalCSP = () => new Promise(r => setTimeout(r, 100)); // le navigateur signale un blocage CSP juste après l'échec de fetch
+const expliquer = async e => { if (e.name !== "TypeError") return t("refuse", e.code || "—", e.message); await signalCSP(); return t(cspBloque ? "csp" : "cors"); };
 const avis = (id, classe, texte) => { const x = $(id); if (!x) return; x.className = "avis " + classe; x.textContent = texte; x.hidden = !texte; };
 function pret(){ // adresse et clé utilisables ?
   if (!hote()){ avis("#omEtat", "b", t("hoteInvalide")); $("#omHote").focus(); return false; }
@@ -264,11 +265,11 @@ function rendreOM(){
   if ($("#voirC")) $("#voirC").onclick = () => onglet("Controle");
   $("#omTester").onclick = async () => {
     if (!pret()) return; cspBloque = false;
-    try { const v = await appel("/api/v1/system/version"), u = await appel("/api/v1/users/loggedInUser"); avis("#omEtat", "ok", t("connecte", v.version || "", u.displayName || u.name)); } catch (e) { avis("#omEtat", "b", expliquer(e)); }
+    try { const v = await appel("/api/v1/system/version"), u = await appel("/api/v1/users/loggedInUser"); avis("#omEtat", "ok", t("connecte", v.version || "", u.displayName || u.name)); } catch (e) { avis("#omEtat", "b", await expliquer(e)); }
   };
   $("#omLire").onclick = async () => {
     const b = $("#omBase").value.trim(); if (!b){ $("#omBase").focus(); return; } if (!pret()) return; cspBloque = false; $("#omLire").disabled = true;
-    try { const o = await C.depuisOM(appel, b, (x, y) => avis("#omLu", "", t("lu", x, y))); montrer(o, b + " (OpenMetadata)", "openmetadata"); } catch (e) { avis("#omLu", "b", expliquer(e)); if ($("#omLire")) $("#omLire").disabled = false; }
+    try { const o = await C.depuisOM(appel, b, (x, y) => avis("#omLu", "", t("lu", x, y))); montrer(o, b + " (OpenMetadata)", "openmetadata"); } catch (e) { avis("#omLu", "b", await expliquer(e)); if ($("#omLire")) $("#omLire").disabled = false; }
   };
   if (!ok) return;
 
@@ -295,7 +296,7 @@ function rendreOM(){
     arret = new AbortController(); $("#omArreter").hidden = false; prog.hidden = false; prog.max = lot.length; prog.value = 0; $("#omBilan").innerHTML = ""; cspBloque = false;
     const b = await C.chargeur(lot, { fetch: (u, o) => fetch(u, o), base: hote(), jeton: jeton.lire(), aBlanc, signal: arret.signal, suivi: (q, e, x) => { if (aBlanc) return; prog.value = x.fait; avis("#omEtat", "", t("enCours", x.fait, x.total, q.label)); } });
     $("#omArreter").hidden = prog.hidden = true; boutons.forEach(x => { $(x).disabled = false; }); essai = essai || aBlanc; $("#omEnvoyer").disabled = !essai;
-    const reseau = b.echecs.find(x => !x.code && b.arrete);
+    const reseau = b.echecs.find(x => !x.code && b.arrete); if (reseau) await signalCSP();
     if (aBlanc){ avis("#omEtat", "ok", t("blancOk", b.ok)); $("#omBilan").innerHTML = "<details><summary>" + esc(t("lotVoir", lot.length)) + '</summary><div class="defile"><table class="t"><tbody>' + lot.slice(0, 500).map((q, i) => "<tr><td>" + (i + 1) + "</td><td>" + esc(q.label) + "</td><td><code>" + esc(q.method + " " + q.path) + "</code></td></tr>").join("") + "</tbody></table></div>" + (lot.length > 500 ? '<p class="petit">' + esc(t("autres", lot.length - 500)) + "</p>" : "") + "</details>"; return; }
     avis("#omEtat", b.echecs.length || b.arrete ? "b" : "ok", t("envoiFini", b.ok, b.echecs.length, b.total) + (b.arrete ? " " + t("envoiArrete") : "") + (reseau ? " " + t(cspBloque ? "csp" : "cors") : ""));
     if (b.echecs.length){

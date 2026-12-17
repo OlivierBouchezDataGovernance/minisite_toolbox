@@ -1,0 +1,731 @@
+[
+ {
+  "method": "PUT",
+  "path": "/api/v1/services/databaseServices",
+  "label": "Service BIBLIO_SGBD",
+  "body": {
+   "name": "BIBLIO_SGBD",
+   "displayName": "Bibliothèque – SGBD / Bibliotheek – DBMS",
+   "serviceType": "CustomDatabase"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/databases",
+  "label": "Base BIBLIO",
+  "body": {
+   "name": "BIBLIO",
+   "displayName": "Bibliothèque de prêt / Uitleenbibliotheek",
+   "service": "BIBLIO_SGBD"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/databaseSchemas",
+  "label": "Schema CATALOGUE",
+  "body": {
+   "name": "CATALOGUE",
+   "displayName": "Catalogue / Catalogus",
+   "description": "**FR** Ouvrages, auteurs et exemplaires de la bibliothèque.\n\n**NL** Werken, auteurs en exemplaren van de bibliotheek.\n\n_Niveau de modèle : Physique · Source : Exemple fictif · Statut : Validé_",
+   "database": "BIBLIO_SGBD.BIBLIO"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/databaseSchemas",
+  "label": "Schema CIRCULATION",
+  "body": {
+   "name": "CIRCULATION",
+   "displayName": "Circulation / Uitleen",
+   "description": "**FR** Lecteurs, prêts et réservations.\n\n**NL** Lezers, uitleningen en reserveringen.\n\n_Niveau de modèle : Physique · Source : Exemple fictif · Statut : Validé_",
+   "database": "BIBLIO_SGBD.BIBLIO"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Table CATALOGUE.AUTEUR",
+  "body": {
+   "name": "AUTEUR",
+   "displayName": "Auteur",
+   "description": "**FR** Personne qui a écrit au moins un ouvrage du catalogue.\n\n**NL** Persoon die minstens één werk uit de catalogus heeft geschreven.\n\n_Niveau de modèle : Physique · Niveau métier : Référentiel · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CATALOGUE",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "AUTEUR_ID",
+     "displayName": "Identifiant de l'auteur / Auteursnummer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Numéro interne de l'auteur.\n\n**NL** Intern nummer van de auteur.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "NOM",
+     "displayName": "Nom / Naam",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(120)",
+     "description": "**FR** Nom de famille de l'auteur.\n\n**NL** Familienaam van de auteur.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "dataLength": 120,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "PRENOM",
+     "displayName": "Prénom / Voornaam",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(80)",
+     "description": "**FR** Prénom de l'auteur.\n\n**NL** Voornaam van de auteur.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "dataLength": 80
+    },
+    {
+     "name": "ANNEE_NAISSANCE",
+     "displayName": "Année de naissance / Geboortejaar",
+     "dataType": "SMALLINT",
+     "dataTypeDisplay": "smallint",
+     "description": "**FR** Année de naissance, si elle est connue.\n\n**NL** Geboortejaar, indien bekend.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Table CATALOGUE.OUVRAGE",
+  "body": {
+   "name": "OUVRAGE",
+   "displayName": "Ouvrage / Werk",
+   "description": "**FR** Œuvre publiée, quel que soit le nombre d'exemplaires.\n\n**NL** Gepubliceerd werk, ongeacht het aantal exemplaren.\n\n_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CATALOGUE",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "OUVRAGE_ID",
+     "displayName": "Identifiant de l'ouvrage / Werknummer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Numéro interne de l'ouvrage.\n\n**NL** Intern nummer van het werk.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "ISBN",
+     "displayName": "ISBN",
+     "dataType": "CHAR",
+     "dataTypeDisplay": "char(13)",
+     "description": "**FR** Numéro international normalisé du livre.\n\n**NL** Internationaal standaardboeknummer.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "dataLength": 13
+    },
+    {
+     "name": "TITRE",
+     "displayName": "Titre / Titel",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(250)",
+     "description": "**FR** Titre principal.\n\n**NL** Hoofdtitel.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "dataLength": 250,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "AUTEUR_ID",
+     "displayName": "Auteur",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Auteur principal.\n\n**NL** Hoofdauteur.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "LANGUE",
+     "displayName": "Langue / Taal",
+     "dataType": "CHAR",
+     "dataTypeDisplay": "char(2)",
+     "description": "**FR** Langue de l'ouvrage.\n\n**NL** Taal van het werk.\n\n_Liste de référence : ISO 639-1 · Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 5,
+     "dataLength": 2,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_PARUTION",
+     "displayName": "Date de parution / Verschijningsdatum",
+     "dataType": "DATE",
+     "dataTypeDisplay": "date",
+     "description": "**FR** Date de première parution.\n\n**NL** Datum van eerste verschijning.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 6
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Table CATALOGUE.EXEMPLAIRE",
+  "body": {
+   "name": "EXEMPLAIRE",
+   "displayName": "Exemplaire / Exemplaar",
+   "description": "**FR** Copie physique d'un ouvrage, identifiée par un code-barres.\n\n**NL** Fysiek exemplaar van een werk, met een eigen streepjescode.\n\n_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CATALOGUE",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "CODE_BARRES",
+     "displayName": "Code-barres / Streepjescode",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(20)",
+     "description": "**FR** Identifie l'exemplaire.\n\n**NL** Identificeert het exemplaar.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "dataLength": 20,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "OUVRAGE_ID",
+     "displayName": "Ouvrage / Werk",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Ouvrage dont l'exemplaire est une copie.\n\n**NL** Werk waarvan dit een exemplaar is.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "ETAT",
+     "displayName": "État / Staat",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(20)",
+     "description": "**FR** État matériel de l'exemplaire.\n\n**NL** Materiële staat van het exemplaar.\n\n_Liste de référence : Neuf, bon, usé, retiré · Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "dataLength": 20,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "RAYON",
+     "displayName": "Rayon / Afdeling",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(30)",
+     "description": "**FR** Emplacement dans la bibliothèque.\n\n**NL** Plaats in de bibliotheek.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "dataLength": 30
+    },
+    {
+     "name": "PRIX_ACHAT",
+     "displayName": "Prix d'achat / Aankoopprijs",
+     "dataType": "DECIMAL",
+     "dataTypeDisplay": "decimal(8,2)",
+     "description": "**FR** Prix payé, en euros.\n\n**NL** Betaalde prijs, in euro.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 5,
+     "precision": 8,
+     "scale": 2
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Table CIRCULATION.LECTEUR",
+  "body": {
+   "name": "LECTEUR",
+   "displayName": "Lecteur / Lezer",
+   "description": "**FR** Personne inscrite à la bibliothèque.\n\n**NL** Persoon die bij de bibliotheek is ingeschreven.\n\n_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CIRCULATION",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "LECTEUR_ID",
+     "displayName": "Numéro de lecteur / Lezersnummer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Numéro de la carte de lecteur.\n\n**NL** Nummer van de lezerskaart.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "NOM",
+     "displayName": "Nom / Naam",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(120)",
+     "description": "**FR** Nom de famille.\n\n**NL** Familienaam.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "dataLength": 120,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "PRENOM",
+     "displayName": "Prénom / Voornaam",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(80)",
+     "description": "**FR** Prénom.\n\n**NL** Voornaam.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "dataLength": 80,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "COURRIEL",
+     "displayName": "Courriel / E-mailadres",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(254)",
+     "description": "**FR** Adresse utilisée pour les rappels.\n\n**NL** Adres voor herinneringen.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "dataLength": 254
+    },
+    {
+     "name": "DATE_INSCRIPTION",
+     "displayName": "Date d'inscription / Inschrijvingsdatum",
+     "dataType": "DATE",
+     "dataTypeDisplay": "date",
+     "description": "**FR** Date de la première inscription.\n\n**NL** Datum van de eerste inschrijving.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 5,
+     "constraint": "NOT_NULL"
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Table CIRCULATION.PRET",
+  "body": {
+   "name": "PRET",
+   "displayName": "Prêt / Uitlening",
+   "description": "**FR** Remise d'un exemplaire à un lecteur pour une durée limitée.\n\n**NL** Overhandiging van een exemplaar aan een lezer voor beperkte tijd.\n\n_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CIRCULATION",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "PRET_ID",
+     "displayName": "Numéro du prêt / Uitleennummer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Numéro interne du prêt.\n\n**NL** Intern nummer van de uitlening.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "CODE_BARRES",
+     "displayName": "Exemplaire / Exemplaar",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(20)",
+     "description": "**FR** Exemplaire prêté.\n\n**NL** Uitgeleend exemplaar.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "dataLength": 20,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "LECTEUR_ID",
+     "displayName": "Lecteur / Lezer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Lecteur qui emprunte.\n\n**NL** Lezer die leent.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_PRET",
+     "displayName": "Date du prêt / Uitleendatum",
+     "dataType": "TIMESTAMP",
+     "dataTypeDisplay": "timestamp",
+     "description": "**FR** Moment de la remise.\n\n**NL** Moment van de overhandiging.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_PREVUE",
+     "displayName": "Retour prévu / Voorziene terugkeer",
+     "dataType": "DATE",
+     "dataTypeDisplay": "date",
+     "description": "**FR** Date limite de retour.\n\n**NL** Uiterste datum van teruggave.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 5,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_RETOUR",
+     "displayName": "Retour effectif / Werkelijke terugkeer",
+     "dataType": "TIMESTAMP",
+     "dataTypeDisplay": "timestamp",
+     "description": "**FR** Vide tant que l'exemplaire n'est pas rendu.\n\n**NL** Leeg zolang het exemplaar niet terug is.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 6
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Table CIRCULATION.V_PRETS_EN_RETARD",
+  "body": {
+   "name": "V_PRETS_EN_RETARD",
+   "displayName": "Prêts en retard / Te late uitleningen",
+   "description": "**FR** Vue des prêts non rendus après la date prévue.\n\n**NL** View van uitleningen die na de voorziene datum niet zijn teruggebracht.\n\n**Liens logiques**\n\n- PRET_ID → CIRCULATION.PRET : La vue reprend le numéro du prêt ; aucune clé dans la base.\n\n_Niveau de modèle : Physique · Niveau métier : Rapport · Source : Exemple fictif · Statut : Brouillon_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CIRCULATION",
+   "tableType": "View",
+   "columns": [
+    {
+     "name": "PRET_ID",
+     "displayName": "Numéro du prêt / Uitleennummer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Prêt concerné.\n\n**NL** Betrokken uitlening.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "LECTEUR_ID",
+     "displayName": "Lecteur / Lezer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Lecteur à rappeler.\n\n**NL** Te herinneren lezer.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "TITRE",
+     "displayName": "Titre / Titel",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(250)",
+     "description": "**FR** Titre de l'ouvrage emprunté.\n\n**NL** Titel van het geleende werk.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "dataLength": 250
+    },
+    {
+     "name": "JOURS_RETARD",
+     "displayName": "Jours de retard / Dagen te laat",
+     "dataType": "INT",
+     "dataTypeDisplay": "int",
+     "description": "**FR** Nombre de jours depuis la date prévue.\n\n**NL** Aantal dagen sinds de voorziene datum.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "constraint": "NOT_NULL"
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Clés CATALOGUE.OUVRAGE",
+  "body": {
+   "name": "OUVRAGE",
+   "displayName": "Ouvrage / Werk",
+   "description": "**FR** Œuvre publiée, quel que soit le nombre d'exemplaires.\n\n**NL** Gepubliceerd werk, ongeacht het aantal exemplaren.\n\n_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CATALOGUE",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "OUVRAGE_ID",
+     "displayName": "Identifiant de l'ouvrage / Werknummer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Numéro interne de l'ouvrage.\n\n**NL** Intern nummer van het werk.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "ISBN",
+     "displayName": "ISBN",
+     "dataType": "CHAR",
+     "dataTypeDisplay": "char(13)",
+     "description": "**FR** Numéro international normalisé du livre.\n\n**NL** Internationaal standaardboeknummer.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "dataLength": 13
+    },
+    {
+     "name": "TITRE",
+     "displayName": "Titre / Titel",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(250)",
+     "description": "**FR** Titre principal.\n\n**NL** Hoofdtitel.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "dataLength": 250,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "AUTEUR_ID",
+     "displayName": "Auteur",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Auteur principal.\n\n**NL** Hoofdauteur.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "LANGUE",
+     "displayName": "Langue / Taal",
+     "dataType": "CHAR",
+     "dataTypeDisplay": "char(2)",
+     "description": "**FR** Langue de l'ouvrage.\n\n**NL** Taal van het werk.\n\n_Liste de référence : ISO 639-1 · Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 5,
+     "dataLength": 2,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_PARUTION",
+     "displayName": "Date de parution / Verschijningsdatum",
+     "dataType": "DATE",
+     "dataTypeDisplay": "date",
+     "description": "**FR** Date de première parution.\n\n**NL** Datum van eerste verschijning.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 6
+    }
+   ],
+   "tableConstraints": [
+    {
+     "constraintType": "FOREIGN_KEY",
+     "columns": [
+      "AUTEUR_ID"
+     ],
+     "referredColumns": [
+      "BIBLIO_SGBD.BIBLIO.CATALOGUE.AUTEUR.AUTEUR_ID"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Clés CATALOGUE.EXEMPLAIRE",
+  "body": {
+   "name": "EXEMPLAIRE",
+   "displayName": "Exemplaire / Exemplaar",
+   "description": "**FR** Copie physique d'un ouvrage, identifiée par un code-barres.\n\n**NL** Fysiek exemplaar van een werk, met een eigen streepjescode.\n\n_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CATALOGUE",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "CODE_BARRES",
+     "displayName": "Code-barres / Streepjescode",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(20)",
+     "description": "**FR** Identifie l'exemplaire.\n\n**NL** Identificeert het exemplaar.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "dataLength": 20,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "OUVRAGE_ID",
+     "displayName": "Ouvrage / Werk",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Ouvrage dont l'exemplaire est une copie.\n\n**NL** Werk waarvan dit een exemplaar is.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "ETAT",
+     "displayName": "État / Staat",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(20)",
+     "description": "**FR** État matériel de l'exemplaire.\n\n**NL** Materiële staat van het exemplaar.\n\n_Liste de référence : Neuf, bon, usé, retiré · Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "dataLength": 20,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "RAYON",
+     "displayName": "Rayon / Afdeling",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(30)",
+     "description": "**FR** Emplacement dans la bibliothèque.\n\n**NL** Plaats in de bibliotheek.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "dataLength": 30
+    },
+    {
+     "name": "PRIX_ACHAT",
+     "displayName": "Prix d'achat / Aankoopprijs",
+     "dataType": "DECIMAL",
+     "dataTypeDisplay": "decimal(8,2)",
+     "description": "**FR** Prix payé, en euros.\n\n**NL** Betaalde prijs, in euro.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 5,
+     "precision": 8,
+     "scale": 2
+    }
+   ],
+   "tableConstraints": [
+    {
+     "constraintType": "FOREIGN_KEY",
+     "columns": [
+      "OUVRAGE_ID"
+     ],
+     "referredColumns": [
+      "BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE.OUVRAGE_ID"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/tables",
+  "label": "Clés CIRCULATION.PRET",
+  "body": {
+   "name": "PRET",
+   "displayName": "Prêt / Uitlening",
+   "description": "**FR** Remise d'un exemplaire à un lecteur pour une durée limitée.\n\n**NL** Overhandiging van een exemplaar aan een lezer voor beperkte tijd.\n\n_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",
+   "databaseSchema": "BIBLIO_SGBD.BIBLIO.CIRCULATION",
+   "tableType": "Regular",
+   "columns": [
+    {
+     "name": "PRET_ID",
+     "displayName": "Numéro du prêt / Uitleennummer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Numéro interne du prêt.\n\n**NL** Intern nummer van de uitlening.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 1,
+     "constraint": "PRIMARY_KEY"
+    },
+    {
+     "name": "CODE_BARRES",
+     "displayName": "Exemplaire / Exemplaar",
+     "dataType": "VARCHAR",
+     "dataTypeDisplay": "varchar(20)",
+     "description": "**FR** Exemplaire prêté.\n\n**NL** Uitgeleend exemplaar.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 2,
+     "dataLength": 20,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "LECTEUR_ID",
+     "displayName": "Lecteur / Lezer",
+     "dataType": "BIGINT",
+     "dataTypeDisplay": "bigint",
+     "description": "**FR** Lecteur qui emprunte.\n\n**NL** Lezer die leent.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 3,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_PRET",
+     "displayName": "Date du prêt / Uitleendatum",
+     "dataType": "TIMESTAMP",
+     "dataTypeDisplay": "timestamp",
+     "description": "**FR** Moment de la remise.\n\n**NL** Moment van de overhandiging.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 4,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_PREVUE",
+     "displayName": "Retour prévu / Voorziene terugkeer",
+     "dataType": "DATE",
+     "dataTypeDisplay": "date",
+     "description": "**FR** Date limite de retour.\n\n**NL** Uiterste datum van teruggave.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 5,
+     "constraint": "NOT_NULL"
+    },
+    {
+     "name": "DATE_RETOUR",
+     "displayName": "Retour effectif / Werkelijke terugkeer",
+     "dataType": "TIMESTAMP",
+     "dataTypeDisplay": "timestamp",
+     "description": "**FR** Vide tant que l'exemplaire n'est pas rendu.\n\n**NL** Leeg zolang het exemplaar niet terug is.\n\n_Source : Exemple fictif · Statut : Validé_",
+     "ordinalPosition": 6
+    }
+   ],
+   "tableConstraints": [
+    {
+     "constraintType": "FOREIGN_KEY",
+     "columns": [
+      "CODE_BARRES"
+     ],
+     "referredColumns": [
+      "BIBLIO_SGBD.BIBLIO.CATALOGUE.EXEMPLAIRE.CODE_BARRES"
+     ]
+    },
+    {
+     "constraintType": "FOREIGN_KEY",
+     "columns": [
+      "LECTEUR_ID"
+     ],
+     "referredColumns": [
+      "BIBLIO_SGBD.BIBLIO.CIRCULATION.LECTEUR.LECTEUR_ID"
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/services/pipelineServices",
+  "label": "Service de flux BIBLIO_FLUX",
+  "body": {
+   "name": "BIBLIO_FLUX",
+   "serviceType": "CustomPipeline"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/pipelines",
+  "label": "Flux IMPORT_EDITEUR",
+  "body": {
+   "name": "IMPORT_EDITEUR",
+   "displayName": "Import des notices des éditeurs / Import van uitgeversgegevens",
+   "service": "BIBLIO_FLUX"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/pipelines",
+  "label": "Flux CALCUL_RETARDS",
+  "body": {
+   "name": "CALCUL_RETARDS",
+   "displayName": "Calcul des retards / Berekening van de achterstand",
+   "service": "BIBLIO_FLUX"
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/lineage",
+  "label": "Lignage IMPORT_EDITEUR → CATALOGUE.OUVRAGE",
+  "body": {
+   "edge": {
+    "fromEntity": {
+     "$ref": "pipeline:BIBLIO_FLUX.IMPORT_EDITEUR"
+    },
+    "toEntity": {
+     "$ref": "table:BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE"
+    },
+    "lineageDetails": {
+     "source": "Manual",
+     "description": "Chargement quotidien des nouvelles parutions. · Source : Exemple fictif"
+    }
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/lineage",
+  "label": "Lignage CIRCULATION.PRET → CALCUL_RETARDS",
+  "body": {
+   "edge": {
+    "fromEntity": {
+     "$ref": "table:BIBLIO_SGBD.BIBLIO.CIRCULATION.PRET"
+    },
+    "toEntity": {
+     "$ref": "pipeline:BIBLIO_FLUX.CALCUL_RETARDS"
+    },
+    "lineageDetails": {
+     "source": "Manual",
+     "description": "Lecture des prêts en cours. · Source : Exemple fictif"
+    }
+   }
+  }
+ },
+ {
+  "method": "PUT",
+  "path": "/api/v1/lineage",
+  "label": "Lignage CALCUL_RETARDS → CIRCULATION.V_PRETS_EN_RETARD",
+  "body": {
+   "edge": {
+    "fromEntity": {
+     "$ref": "pipeline:BIBLIO_FLUX.CALCUL_RETARDS"
+    },
+    "toEntity": {
+     "$ref": "table:BIBLIO_SGBD.BIBLIO.CIRCULATION.V_PRETS_EN_RETARD"
+    },
+    "lineageDetails": {
+     "source": "Manual",
+     "description": "Calcul chaque nuit. · Source : Exemple fictif"
+    }
+   }
+  }
+ }
+]

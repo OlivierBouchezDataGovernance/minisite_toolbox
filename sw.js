@@ -1,5 +1,5 @@
 /* Cache hors ligne de la toolbox (version web installable). Changer CACHE à chaque version. */
-const CACHE = "toolbox-1.4.0";
+const CACHE = "toolbox-1.5.0";
 const FICHIERS = [
  "./",
  "./a-propos/",
@@ -19,6 +19,14 @@ const FICHIERS = [
  "./manifest.webmanifest",
  "./outils/catalogue/",
  "./outils/catalogue/index.html",
+ "./outils/convertisseur-om/",
+ "./outils/convertisseur-om/convertisseur.css",
+ "./outils/convertisseur-om/index.html",
+ "./outils/convertisseur-om/lib/convertisseur-om.js",
+ "./outils/convertisseur-om/lib/xlsx.full.min.js",
+ "./outils/convertisseur-om/modeles/modeles-data.js",
+ "./outils/convertisseur-om/page.js",
+ "./outils/convertisseur-om/textes.js",
  "./outils/ontologie/",
  "./outils/ontologie/exemples/exemple-data.js",
  "./outils/ontologie/exemples/exemple-statbel-data.js",

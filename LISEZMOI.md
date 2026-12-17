@@ -1,12 +1,12 @@
-# Toolbox données (v1.4.0, 17/12/2026)
+# Toolbox données (v1.5.0, 17/12/2026)
 
-Deux visionneuses hors ligne pour la gouvernance des données, disponibles sous trois formes :
+Trois outils hors ligne pour la gouvernance des données, disponibles sous trois formes :
 
 1. **Application Windows** (comme draw.io) : installer `Toolbox-donnees-Setup-1.3.0.exe`, à télécharger sur https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases. Menu Démarrer, icône sur le Bureau, menu Fichier › Ouvrir, ouverture des fichiers `.ttl`, `.owl` et `.csv` par « Ouvrir avec » ou double-clic.
 2. **Dossier statique** : **double-cliquer sur `index.html`** (Edge, Chrome ou Firefox). Aucune installation, aucun serveur.
 3. **Application web installable (PWA)** : une fois le dossier publié en https, bouton « ⤓ Installer l'app » sur l'accueil. En ligne : https://olivier-bouchez.com/outils/toolbox/
 
-Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoyés nulle part.
+Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoyés nulle part. Seule exception, à la demande : la connexion API du convertisseur, vers l'instance OpenMetadata indiquée.
 
 ## Outils
 
@@ -14,6 +14,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 |---|---|---|---|
 | Visionneuse d'ontologie (TTL) | `outils/ontologie/index.html` | RDF en Turtle (`.ttl`, `.nt`, `.trig`) ou en RDF/XML (`.owl`, `.rdf`), avec OWL et SKOS ; domaines en CSV (`;`) | FR, NL, DE, EN |
 | Visionneuse de catalogue (CSV) | `outils/catalogue/index.html` | Export CSV de glossaire ou catalogue OpenMetadata (ou tout CSV hiérarchique) | FR, NL, EN, DE |
+| Dictionnaire de données → OpenMetadata | `outils/convertisseur-om/index.html` | Description d'une base en Excel (`.xlsx`, `.xls`, `.ods`) ou CSV | FR, NL, EN, DE |
 
 ### Visionneuse d'ontologie (TTL)
 - Menu ▸ *Ouvrir une ontologie…* (Turtle ou RDF/XML, reconnus par le contenu, quelle que soit l'extension) ; *Menu ▸ Exemple…* ouvre l'ontologie fictive « bibliothèque de prêt » ou l'exemple réel « données ouvertes Statbel » (aussi par l'adresse : `?exemple=statbel`).
@@ -33,6 +34,17 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 - Multilingue via les propriétés personnalisées dans `extension` : `TermFR`, `DisplayNameNL`, `DescriptionEN`, `StatutTraductionDE`, `LangueMaitre`… Si une langue manque, la langue maîtresse est affichée avec un badge.
 - Couverture des traductions par langue, recherche toutes langues, export du catalogue affiché, modèles CSV vides ou avec exemple.
 - Pour changer le catalogue par défaut : *Fichier ▸ Définir comme catalogue par défaut* produit un fichier `.js` (un navigateur en `file://` ne peut pas lire un CSV tout seul) ; le copier dans `catalogues/` et indiquer son chemin dans `config.js`.
+
+### Dictionnaire de données → OpenMetadata
+- **Ouvrir** : le modèle Excel de l'outil (*Modèle Excel vierge*), les mêmes onglets en CSV (`Schemas.csv`, `Tables.csv`, `Colonnes.csv`…, à sélectionner ensemble), ou une simple liste avec une ligne par colonne (export du catalogue système) : la correspondance est proposée, à vérifier.
+- **Structure** : base, puis schémas, puis tables, puis colonnes, avec les liens, le lignage et une recherche.
+- **Contrôle** : erreurs bloquantes et avertissements, avec l'onglet et la ligne ; rapport en CSV. Aucun fichier n'est produit tant qu'il reste une erreur bloquante.
+- **Vers OpenMetadata, option A (sans clé)** : un CSV d'import par schéma, à déposer dans la page d'import d'OpenMetadata que l'outil ouvre. Le CSV ne porte ni les clés, ni le caractère obligatoire, ni le lignage : pour tout charger, utiliser le script à coller dans la console du navigateur, à blanc par défaut.
+- **Option B (clé API)** : essai à blanc, puis envoi direct, avec bilan. La clé reste dans l'onglet du navigateur (`sessionStorage`) et disparaît à sa fermeture ; elle n'est écrite ni dans le dossier, ni dans un fichier produit. Le serveur OpenMetadata doit autoriser l'origine de la page (CORS). La version en ligne de la toolbox ne peut pas l'utiliser : sa politique de sécurité interdit d'appeler un autre serveur.
+- **Lire une base depuis OpenMetadata** (même clé) et l'enregistrer en Excel.
+- Formats établis d'après le code source d'OpenMetadata 2.0.0 et 2.1.2 ; testé avec un serveur simulé, pas encore avec une instance réelle.
+- Tests : `node tests/convertisseur-om/tests.js`. Modèle et exemple régénérés par `sources/generer-modele-dictionnaire.py` (openpyxl).
+- Bibliothèque SheetJS 0.20.3 (licence Apache 2.0, `lib/XLSX-LICENSE.txt`).
 
 ## Application Windows
 
@@ -58,6 +70,8 @@ assets/                 style et script communs, liste des outils (outils.js)
 a-propos/               pages « À propos » : visionneuse d'ontologie, et catalogue/ pour la visionneuse de catalogue
 outils/ontologie/       visionneuse TTL (+ lib/, exemples/, icones/)
 outils/catalogue/       visionneuse de catalogue CSV
+outils/convertisseur-om/  dictionnaire de données vers OpenMetadata (+ lib/, modeles/)
+tests/                  tests du convertisseur
 catalogues/             exemples : glossaire (.csv et .js), ontologie (.ttl), domaines (.csv)
 images/                 logo (config.js › logo)
 manifest.webmanifest, sw.js   version web installable (PWA, https uniquement)
@@ -77,7 +91,7 @@ sources/                scripts Python qui régénèrent les exemples
   **Source : Statbel (Direction générale Statistique - Statistics Belgium)**, https://statbel.fgov.be/fr/open-data, licence CC BY 4.0 (https://statbel.fgov.be/fr/cc-40).
   Modifications : sélection, descriptions abrégées, mise en forme, regroupement en domaines. Les libellés sont repris tels quels, dans les langues que Statbel publie ; rien n'est traduit.
   Les domaines et les quatre dimensions partagées (territoire, période, activité, groupe de population) sont rédigés par olivier-bouchez.com et marqués comme tels. Statbel n'a ni validé ni approuvé cet exemple.
-- Code des deux visionneuses et de l'application Windows : logiciel libre, licence MIT (`LICENSE`), © 2026 Olivier Bouchez. Le nom et le logo Olivier Bouchez ne sont pas couverts. Pages « À propos » : `a-propos/index.html` et `a-propos/catalogue/index.html` (FR, NL, EN, DE).
+- Code des trois outils et de l'application Windows : logiciel libre, licence MIT (`LICENSE`), © 2026 Olivier Bouchez. Le nom et le logo Olivier Bouchez ne sont pas couverts. Pages « À propos » : `a-propos/index.html` et `a-propos/catalogue/index.html` (FR, NL, EN, DE).
 - Outils fournis par olivier-bouchez.com, libres d'utilisation, tels quels, sans support ni maintenance planifiée.
 
 ## Publier une nouvelle version

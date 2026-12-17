@@ -405,6 +405,9 @@ function load(){
   });
   cols = header.slice();
   for (const k of extKeys){ const name = header.includes(k) ? k + " (ext.)" : k; cols.push(name); rows.forEach(o => { o[name] = (o.__ext && o.__ext[k]) || ""; }); }
+  /* CSV d'import récursif d'OpenMetadata (schéma, table, colonne) : le parent se déduit du chemin complet. */
+  const type = findCol(header, [/^entitytype$/]), fqn = findCol(header, [/^fullyqualifiedname$/]);
+  if (type && fqn && !header.some(h => /^parent/i.test(h))){ cols.push("parentFQN"); rows.forEach(o => { o.parentFQN = /^(.*)\.(?:"[^"]*"|[^."]*)$/.exec(o[fqn] || "")?.[1] || ""; }); }
   buildLangMap(); autoConfig(); fillSelects(); build();
 }
 function autoConfig(){
@@ -777,7 +780,13 @@ function download(name, text, type){
 const EXEMPLES = {bibliotheque:"catalogues/exemple-bibliotheque.js", statbel:"catalogues/exemple-statbel.js"};
 /* Exemple demandé par l'adresse (?exemple=statbel), depuis l'accueil. */
 function exempleDemande(){ try { return EXEMPLES[new URLSearchParams(location.search).get("exemple")] || ""; } catch(e){ return ""; } }
+/* Fichier transmis par le convertisseur OpenMetadata, dans le même onglet (?source=passerelle). */
+function fichierTransmis(){
+  try { if (new URLSearchParams(location.search).get("source") !== "passerelle") return false; const f = JSON.parse(sessionStorage.getItem("boite.passerelle")); if (!f || typeof f.csv !== "string") return false; openText(f.csv, f.nom || "catalogue.csv"); return true; }
+  catch(e){ return false; }
+}
 function loadDefault(){
+  if (fichierTransmis()) return;
   const loc = Boite.defautLocal && Boite.defautLocal("catalogue");
   if (loc && typeof loc.csv === "string"){ openText(loc.csv, loc.nom || "catalogue"); return; }
   loadJs(CONF.catalogueParDefaut);

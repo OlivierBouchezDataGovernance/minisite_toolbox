@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dictionnaire de données → OpenMetadata</title>
+<link rel="stylesheet" href="../../assets/commun.css">
+<link rel="icon" href="../ontologie/icones/icone.svg">
+<link rel="stylesheet" href="convertisseur.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" id="brandLink" href="../../index.html"><img id="logo" alt="" hidden><div><h1 id="siteTitle"></h1><small id="appSub"></small></div></a>
+    <span class="spacer"></span>
+    <a class="iconbtn" id="btnHome" href="../../index.html"></a>
+    <div class="ui-lang" id="uiLangs" role="group" aria-label="Langue / Taal / Language / Sprache"></div>
+    <button class="iconbtn" id="btnTheme" type="button">◐</button>
+  </div>
+</header>
+<div class="bar">
+  <button class="btn primary" id="btnOuvrir" type="button" data-t="ouvrir"></button>
+  <button class="btn" id="btnExemple" type="button" data-t="exemple"></button>
+  <button class="btn" id="btnModele" type="button" data-t="modele"></button>
+  <button class="btn" id="btnExcel" type="button" data-t="excel" hidden></button>
+  <input type="file" id="fichier" accept=".xlsx,.xlsm,.xls,.ods,.csv,.tsv,.txt" multiple hidden>
+  <span class="file-name" id="nomFichier"></span>
+</div>
+<div class="onglets" role="tablist">
+  <button role="tab" id="tabStructure" aria-controls="pStructure" data-t="tStructure"></button>
+  <button role="tab" id="tabControle" aria-controls="pControle"><span data-t="tControle"></span> <span class="pastille" id="pastille" hidden></span></button>
+  <button role="tab" id="tabOM" aria-controls="pOM" data-t="tOM"></button>
+</div>
+<main>
+  <section id="pStructure" role="tabpanel" aria-labelledby="tabStructure">
+    <div class="accueil" id="accueil">
+      <h2 data-t="accTitre"></h2><p data-t="accTexte"></p><p class="petit" data-t="accFormats"></p><p class="petit" data-t="accLocal"></p>
+    </div>
+    <div class="deux" id="structure" hidden>
+      <nav id="arbre"><input type="search" id="q"><ul id="liste"></ul></nav>
+      <div id="vue" aria-live="polite"></div>
+    </div>
+  </section>
+  <section id="pControle" role="tabpanel" aria-labelledby="tabControle" hidden></section>
+  <section id="pOM" role="tabpanel" aria-labelledby="tabOM" hidden></section>
+</main>
+<footer class="foot"><p id="disclaimer"></p><span class="ver" id="ver"></span></footer>
+<dialog id="dlg"><form method="dialog" id="dlgForm"></form></dialog>
+<script>window.BOITE_RACINE = "../../";</script>
+<script src="../../config.js"></script>
+<script src="../../assets/commun.js"></script>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="lib/convertisseur-om.js"></script>
+<script src="modeles/modeles-data.js"></script>
+<script src="textes.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

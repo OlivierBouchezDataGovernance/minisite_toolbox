@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toolbox données — Olivier Bouchez</title>
-<meta name="description" content="Deux outils gratuits pour la gouvernance des données : visionneuse d'ontologie (TTL) et visionneuse de catalogue OpenMetadata (CSV). Fonctionnent dans le navigateur, hors ligne, sans envoyer vos fichiers.">
+<meta name="description" content="Trois outils gratuits pour la gouvernance des données : visionneuse d'ontologie (TTL), visionneuse de catalogue (CSV) et dictionnaire de données vers OpenMetadata (Excel, CSV). Fonctionnent dans le navigateur, hors ligne, sans envoyer vos fichiers.">
 <link rel="apple-touch-icon" href="outils/ontologie/icones/icone-180.png">
 <link rel="stylesheet" href="assets/commun.css">
 <link rel="manifest" href="manifest.webmanifest">
@@ -79,20 +79,20 @@ main section+section{margin-top:34px}
 (function(){
 const WEB = /^https?:$/.test(location.protocol);
 const T = {
-  FR:{eyebrow:"Gouvernance des données", h:"Toolbox données", hOutils:"Les outils", hExemples:"Essayer avec un exemple", open:"Ouvrir", onto:"Ontologie (TTL)", cat:"Catalogue (CSV)",
-      lead:"Deux visionneuses gratuites pour lire une ontologie et un catalogue de données. Elles travaillent dans votre navigateur, même hors ligne : vos fichiers ne sont envoyés nulle part.",
+  FR:{eyebrow:"Gouvernance des données", h:"Toolbox données", hOutils:"Les outils", hExemples:"Essayer avec un exemple", open:"Ouvrir", onto:"Ontologie (TTL)", cat:"Catalogue (CSV)", dic:"Dictionnaire (Excel)",
+      lead:"Trois outils gratuits pour lire une ontologie, un catalogue et la description d'une base de données. Ils travaillent dans votre navigateur, même hors ligne : vos fichiers ne sont envoyés nulle part, sauf si vous choisissez vous-même de les envoyer à votre OpenMetadata.",
       local:"Ouverture par double-clic sur index.html (Edge, Chrome ou Firefox). Réglages : fichier config.js de ce dossier.", lic:"Logiciel libre, licence MIT.", apOnto:"À propos de la visionneuse d'ontologie", apCat:"À propos de la visionneuse de catalogue"},
-  NL:{eyebrow:"Data governance", h:"Datatoolbox", hOutils:"De hulpmiddelen", hExemples:"Proberen met een voorbeeld", open:"Openen", onto:"Ontologie (TTL)", cat:"Catalogus (CSV)",
-      lead:"Twee gratis viewers om een ontologie en een datacatalogus te lezen. Ze werken in uw browser, ook offline: uw bestanden worden nergens naartoe gestuurd.",
+  NL:{eyebrow:"Data governance", h:"Datatoolbox", hOutils:"De hulpmiddelen", hExemples:"Proberen met een voorbeeld", open:"Openen", onto:"Ontologie (TTL)", cat:"Catalogus (CSV)", dic:"Woordenboek (Excel)",
+      lead:"Drie gratis hulpmiddelen om een ontologie, een catalogus en de beschrijving van een databank te lezen. Ze werken in uw browser, ook offline: uw bestanden worden nergens naartoe gestuurd, tenzij u ze zelf naar uw OpenMetadata verstuurt.",
       local:"Openen door te dubbelklikken op index.html (Edge, Chrome of Firefox). Instellingen: bestand config.js in deze map.", lic:"Vrije software, MIT-licentie.", apOnto:"Over de ontologieviewer", apCat:"Over de catalogusviewer"},
-  EN:{eyebrow:"Data governance", h:"Data toolbox", hOutils:"The tools", hExemples:"Try it with an example", open:"Open", onto:"Ontology (TTL)", cat:"Catalogue (CSV)",
-      lead:"Two free viewers to read an ontology and a data catalogue. They work in your browser, even offline: your files are not sent anywhere.",
+  EN:{eyebrow:"Data governance", h:"Data toolbox", hOutils:"The tools", hExemples:"Try it with an example", open:"Open", onto:"Ontology (TTL)", cat:"Catalogue (CSV)", dic:"Dictionary (Excel)",
+      lead:"Three free tools to read an ontology, a catalogue and the description of a database. They work in your browser, even offline: your files are not sent anywhere, unless you choose to send them to your own OpenMetadata.",
       local:"Open by double-clicking index.html (Edge, Chrome or Firefox). Settings: config.js file in this folder.", lic:"Open source, MIT licence.", apOnto:"About the ontology viewer", apCat:"About the catalogue viewer"},
-  DE:{eyebrow:"Data Governance", h:"Daten-Toolbox", hOutils:"Die Werkzeuge", hExemples:"Mit einem Beispiel ausprobieren", open:"Öffnen", onto:"Ontologie (TTL)", cat:"Katalog (CSV)",
-      lead:"Zwei kostenlose Viewer, um eine Ontologie und einen Datenkatalog zu lesen. Sie arbeiten im Browser, auch offline: Ihre Dateien werden nirgendwohin gesendet.",
+  DE:{eyebrow:"Data Governance", h:"Daten-Toolbox", hOutils:"Die Werkzeuge", hExemples:"Mit einem Beispiel ausprobieren", open:"Öffnen", onto:"Ontologie (TTL)", cat:"Katalog (CSV)", dic:"Verzeichnis (Excel)",
+      lead:"Drei kostenlose Werkzeuge, um eine Ontologie, einen Katalog und die Beschreibung einer Datenbank zu lesen. Sie arbeiten im Browser, auch offline: Ihre Dateien werden nirgendwohin gesendet, außer Sie senden sie selbst an Ihr OpenMetadata.",
       local:"Öffnen per Doppelklick auf index.html (Edge, Chrome oder Firefox). Einstellungen: Datei config.js in diesem Ordner.", lic:"Open Source, MIT-Lizenz.", apOnto:"Über den Ontologie-Viewer", apCat:"Über den Katalog-Viewer"}
 };
-/* Exemples proposés sur l'accueil : chacun s'ouvre dans les deux visionneuses. */
+/* Exemples proposés sur l'accueil : chacun s'ouvre dans les deux visionneuses ; dico : aussi dans le convertisseur. */
 const EXEMPLES = [
   {id:"statbel",
    nom:{FR:"Données ouvertes de Statbel", NL:"Open data van Statbel", EN:"Statbel open data", DE:"Offene Daten von Statbel"},
@@ -100,7 +100,7 @@ const EXEMPLES = [
           NL:"14 echte datasets van het Belgische statistiekbureau, met hun variabelen en 4 waardelijsten. Bron: Statbel, CC BY 4.0; selectie en groepering door olivier-bouchez.com, niet gevalideerd door Statbel.",
           EN:"14 real datasets from the Belgian statistics office, with their variables and 4 value lists. Source: Statbel, CC BY 4.0; selection and grouping by olivier-bouchez.com, not endorsed by Statbel.",
           DE:"14 echte Datensätze des belgischen Statistikamts mit ihren Variablen und 4 Wertelisten. Quelle: Statbel, CC BY 4.0; Auswahl und Gruppierung durch olivier-bouchez.com, nicht von Statbel geprüft."}},
-  {id:"bibliotheque",
+  {id:"bibliotheque", dico:true,
    nom:{FR:"Bibliothèque de prêt (fictif)", NL:"Uitleenbibliotheek (fictief)", EN:"Lending library (fictitious)", DE:"Leihbibliothek (fiktiv)"},
    texte:{FR:"Petit exemple inventé pour découvrir les outils : 12 classes, 25 termes en quatre langues. Domaine public (CC0 1.0).",
           NL:"Klein verzonnen voorbeeld om de hulpmiddelen te ontdekken: 12 klassen, 25 termen in vier talen. Publiek domein (CC0 1.0).",
@@ -119,6 +119,7 @@ const WIN = {
       s:"Das Installationsprogramm ist nicht signiert: Windows SmartScreen kann eine Warnung anzeigen. Prüfen Sie zuerst die Prüfsumme unten und wählen Sie dann „Weitere Informationen“ und „Trotzdem ausführen“.", e:"SHA-256-Prüfsumme:", c:"Selbst berechnen (PowerShell):", u:"MB"}
 };
 const ICONS = {
+  db:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="9" cy="5.5" rx="6" ry="2.5"/><path d="M3 5.5v12C3 18.9 5.7 20 9 20M15 5.5V10M3 11.5C3 12.9 5.7 14 9 14M13 17h8M18 14l3 3-3 3"/></svg>',
   tree:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="10" width="7" height="5" rx="1"/><rect x="14" y="17" width="7" height="4" rx="1"/><path d="M6.5 8v10.5H14M6.5 12.5H14"/></svg>',
   graph:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="2.5"/><circle cx="4.5" cy="5" r="2"/><circle cx="19.5" cy="5" r="2"/><circle cx="4.5" cy="19" r="2"/><circle cx="19.5" cy="19" r="2"/><path d="M6 6.4l4.2 3.9M18 6.4l-4.2 3.9M6 17.6l4.2-3.9M18 17.6l-4.2-3.9"/></svg>',
   tool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>'
@@ -136,7 +137,7 @@ function render(){
     + "<h4>" + esc(Boite.pick(o.nom)) + "</h4><p>" + esc(Boite.pick(o.description)) + '</p><span class="go">' + esc(t.open) + " →</span></a>").join("");
   const lien = (outil, id) => esc(Boite.link("outils/" + outil + "/index.html?exemple=" + id));
   document.getElementById("exemples").innerHTML = EXEMPLES.map(x => '<div class="ex"><h4>' + esc(Boite.pick(x.nom)) + "</h4><p>" + esc(Boite.pick(x.texte)) + '</p><div class="liens">'
-    + '<a href="' + lien("ontologie", x.id) + '">' + esc(t.onto) + '</a><a href="' + lien("catalogue", x.id) + '">' + esc(t.cat) + "</a></div></div>").join("");
+    + '<a href="' + lien("ontologie", x.id) + '">' + esc(t.onto) + '</a><a href="' + lien("catalogue", x.id) + '">' + esc(t.cat) + "</a>" + (x.dico ? '<a href="' + lien("convertisseur-om", x.id) + '">' + esc(t.dic) + "</a>" : "") + "</div></div>").join("");
   const i = (window.BOITE_CONFIG || {}).installateur, w = WIN[Boite.ui] || WIN.FR;
   if (i && i.url && !window.toolboxBureau){
     const sec = document.getElementById("windows"), lw = document.getElementById("lienWindows"), nom = i.url.split("/").pop();

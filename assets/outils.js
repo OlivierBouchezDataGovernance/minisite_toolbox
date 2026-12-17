@@ -26,5 +26,17 @@ window.BOITE_OUTILS = [
       EN: "Show an OpenMetadata glossary or catalogue CSV export as a tree, in FR, NL, EN and DE, with the prevailing language, search, translation coverage and empty CSV templates.",
       DE: "Einen CSV-Export eines OpenMetadata-Glossars oder -Katalogs als Baum anzeigen, auf DE, FR, NL und EN, mit maßgeblicher Sprache, Suche, Übersetzungsabdeckung und leeren CSV-Vorlagen."
     }
+  },
+  {
+    id: "convertisseur-om",
+    lien: "outils/convertisseur-om/index.html",
+    icone: "db",
+    nom: { FR: "Dictionnaire de données → OpenMetadata", NL: "Gegevenswoordenboek → OpenMetadata", EN: "Data dictionary → OpenMetadata", DE: "Datenverzeichnis → OpenMetadata" },
+    description: {
+      FR: "Ouvrir la description d'une base de données en Excel ou en CSV : vue d'ensemble des schémas, puis tables, colonnes, clés et lignage. Contrôle du contenu, puis fichiers d'import ou envoi direct vers OpenMetadata.",
+      NL: "De beschrijving van een databank in Excel of CSV openen: overzicht van de schema's, daarna tabellen, kolommen, sleutels en lineage. Controle van de inhoud, daarna importbestanden of rechtstreeks versturen naar OpenMetadata.",
+      EN: "Open the description of a database in Excel or CSV: overview of the schemas, then tables, columns, keys and lineage. Content check, then import files or direct sending to OpenMetadata.",
+      DE: "Die Beschreibung einer Datenbank in Excel oder CSV öffnen: Überblick über die Schemas, dann Tabellen, Spalten, Schlüssel und Lineage. Inhaltsprüfung, danach Importdateien oder direktes Senden an OpenMetadata."
+    }
   }
 ];

@@ -1583,7 +1583,7 @@ async function memoriser(f) { try { if (exempleDemande()) history.replaceState(n
 async function relire() { try { const b = await bd(); return await new Promise(ok => { const r = b.transaction("fichiers").objectStore("fichiers").get("dernier"); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); }); } catch (e) { return null; } }
 async function oublier() { try { const b = await bd(); b.transaction("fichiers", "readwrite").objectStore("fichiers").delete("dernier"); } catch (e) {} localStorage.removeItem("visionneuseTTL.domainesCSV"); }
 document.getElementById("oublier").onclick = async () => { await oublier(); document.getElementById("droite").innerHTML = '<div class="vide">' + t("oublie") + "</div>"; };
-document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p><a id="pageAPropos" href="../../a-propos/index.html?lang=' + L + '">' + esc(t("aProposPage")) + ' →</a></p><p class="pred">v1.4.0</p>'; };
+document.getElementById("aPropos").onclick = () => { document.getElementById("droite").innerHTML = "<h2>" + t("aPropos") + "</h2><p>" + esc(t("aProposTexte")) + '</p><p><a id="pageAPropos" href="../../a-propos/index.html?lang=' + L + '">' + esc(t("aProposPage")) + ' →</a></p><p class="pred">v1.5.0</p>'; };
 
 /* ---------- exemple (exemples/*.js, chargé à la demande, marche aussi en file://) ---------- */
 function chargerScript(src) { return new Promise((ok, ko) => { const s = document.createElement("script"); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }

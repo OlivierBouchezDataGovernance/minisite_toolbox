@@ -1,0 +1,96 @@
+﻿name*,displayName,description,owner,tags,glossaryTerms,tiers,certification,retentionPeriod,sourceUrl,domains,extension,entityType*,fullyQualifiedName,column.dataTypeDisplay,column.dataType,column.arrayDataType,column.dataLength,storedProcedure.code,storedProcedure.language
+CATALOGUE,Catalogue / Catalogus,"**FR** Ouvrages, auteurs et exemplaires de la bibliothèque.
+
+**NL** Werken, auteurs en exemplaren van de bibliotheek.
+
+_Niveau de modèle : Physique · Source : Exemple fictif · Statut : Validé_",,,,,,,,,,databaseSchema,BIBLIO_SGBD.BIBLIO.CATALOGUE,,,,,,
+AUTEUR,Auteur,"**FR** Personne qui a écrit au moins un ouvrage du catalogue.
+
+**NL** Persoon die minstens één werk uit de catalogus heeft geschreven.
+
+_Niveau de modèle : Physique · Niveau métier : Référentiel · Source : Exemple fictif · Statut : Validé_",,,,,,,,,,table,BIBLIO_SGBD.BIBLIO.CATALOGUE.AUTEUR,,,,,,
+AUTEUR_ID,Identifiant de l'auteur / Auteursnummer,"**FR** Numéro interne de l'auteur.
+
+**NL** Intern nummer van de auteur.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.AUTEUR.AUTEUR_ID,bigint,BIGINT,,,,
+NOM,Nom / Naam,"**FR** Nom de famille de l'auteur.
+
+**NL** Familienaam van de auteur.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.AUTEUR.NOM,varchar(120),VARCHAR,,120,,
+PRENOM,Prénom / Voornaam,"**FR** Prénom de l'auteur.
+
+**NL** Voornaam van de auteur.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.AUTEUR.PRENOM,varchar(80),VARCHAR,,80,,
+ANNEE_NAISSANCE,Année de naissance / Geboortejaar,"**FR** Année de naissance, si elle est connue.
+
+**NL** Geboortejaar, indien bekend.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.AUTEUR.ANNEE_NAISSANCE,smallint,SMALLINT,,,,
+OUVRAGE,Ouvrage / Werk,"**FR** Œuvre publiée, quel que soit le nombre d'exemplaires.
+
+**NL** Gepubliceerd werk, ongeacht het aantal exemplaren.
+
+_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",,,,,,,,,,table,BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE,,,,,,
+OUVRAGE_ID,Identifiant de l'ouvrage / Werknummer,"**FR** Numéro interne de l'ouvrage.
+
+**NL** Intern nummer van het werk.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE.OUVRAGE_ID,bigint,BIGINT,,,,
+ISBN,ISBN,"**FR** Numéro international normalisé du livre.
+
+**NL** Internationaal standaardboeknummer.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE.ISBN,char(13),CHAR,,13,,
+TITRE,Titre / Titel,"**FR** Titre principal.
+
+**NL** Hoofdtitel.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE.TITRE,varchar(250),VARCHAR,,250,,
+AUTEUR_ID,Auteur,"**FR** Auteur principal.
+
+**NL** Hoofdauteur.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE.AUTEUR_ID,bigint,BIGINT,,,,
+LANGUE,Langue / Taal,"**FR** Langue de l'ouvrage.
+
+**NL** Taal van het werk.
+
+_Liste de référence : ISO 639-1 · Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE.LANGUE,char(2),CHAR,,2,,
+DATE_PARUTION,Date de parution / Verschijningsdatum,"**FR** Date de première parution.
+
+**NL** Datum van eerste verschijning.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.OUVRAGE.DATE_PARUTION,date,DATE,,,,
+EXEMPLAIRE,Exemplaire / Exemplaar,"**FR** Copie physique d'un ouvrage, identifiée par un code-barres.
+
+**NL** Fysiek exemplaar van een werk, met een eigen streepjescode.
+
+_Niveau de modèle : Physique · Niveau métier : Cœur · Source : Exemple fictif · Statut : Validé_",,,,,,,,,,table,BIBLIO_SGBD.BIBLIO.CATALOGUE.EXEMPLAIRE,,,,,,
+CODE_BARRES,Code-barres / Streepjescode,"**FR** Identifie l'exemplaire.
+
+**NL** Identificeert het exemplaar.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.EXEMPLAIRE.CODE_BARRES,varchar(20),VARCHAR,,20,,
+OUVRAGE_ID,Ouvrage / Werk,"**FR** Ouvrage dont l'exemplaire est une copie.
+
+**NL** Werk waarvan dit een exemplaar is.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.EXEMPLAIRE.OUVRAGE_ID,bigint,BIGINT,,,,
+ETAT,État / Staat,"**FR** État matériel de l'exemplaire.
+
+**NL** Materiële staat van het exemplaar.
+
+_Liste de référence : Neuf, bon, usé, retiré · Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.EXEMPLAIRE.ETAT,varchar(20),VARCHAR,,20,,
+RAYON,Rayon / Afdeling,"**FR** Emplacement dans la bibliothèque.
+
+**NL** Plaats in de bibliotheek.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.EXEMPLAIRE.RAYON,varchar(30),VARCHAR,,30,,
+PRIX_ACHAT,Prix d'achat / Aankoopprijs,"**FR** Prix payé, en euros.
+
+**NL** Betaalde prijs, in euro.
+
+_Source : Exemple fictif · Statut : Validé_",,,,,,,,,,column,BIBLIO_SGBD.BIBLIO.CATALOGUE.EXEMPLAIRE.PRIX_ACHAT,"decimal(8,2)",DECIMAL,,,,

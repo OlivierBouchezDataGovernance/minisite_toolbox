@@ -32,6 +32,9 @@ body.depot .accueil,body.depot main{background:var(--hover)}
 .fil a{text-decoration:none}
 #vue h2,#pControle h2,#pOM h2{margin:0 0 4px;font-size:21px;color:var(--title);overflow-wrap:anywhere}
 #vue h3,#pOM h3{margin:26px 0 10px;font-size:16px;color:var(--title)}
+.plier{display:flex;align-items:center;gap:9px;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+.signe{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border:1px solid var(--line);border-radius:4px;background:var(--panel);font-size:16px;line-height:1}
+.plier:hover .signe{background:var(--hover);border-color:var(--gold)}
 .sous{color:var(--muted);margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
 .chip{background:var(--chip);border-radius:12px;padding:2px 10px;font-size:12.5px}
@@ -59,12 +62,12 @@ body.depot .accueil,body.depot main{background:var(--hover)}
 table.t{border-collapse:collapse;width:100%;background:var(--panel);font-size:13.5px}
 table.t th{text-align:left;background:var(--brand);color:#fff;padding:6px 10px;white-space:nowrap;font-weight:600;position:sticky;top:0}
 table.t td{border-bottom:1px solid var(--line);padding:6px 10px;vertical-align:top;overflow-wrap:anywhere}
-table.t code{font:12.5px Consolas,monospace}
+table.t code{white-space:nowrap;font:12.5px Consolas,monospace}
 tr.ligne{cursor:pointer}
 tr.ligne:hover td{background:var(--hover)}
 tr.detail td{background:var(--bg)}
 .ouvre{background:none;border:0;padding:0;cursor:pointer;font-weight:600;text-align:left}
-.cle{display:inline-block;border-radius:3px;padding:0 5px;font-size:11px;font-weight:700;background:var(--gold);color:#0d1b33;margin-right:3px}
+.cle{display:inline-block;white-space:nowrap;border-radius:3px;padding:0 5px;font-size:11px;font-weight:700;background:var(--gold);color:#0d1b33;margin-right:3px}
 .cle.e{background:var(--accent);color:var(--on-accent)}
 .grav{border-radius:10px;padding:1px 9px;font-size:12px;white-space:nowrap}
 .filtres{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}

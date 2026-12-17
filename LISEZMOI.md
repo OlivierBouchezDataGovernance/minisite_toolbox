@@ -1,4 +1,4 @@
-# Toolbox données (v1.5.0, 17/12/2026)
+# Toolbox données (v1.5.1, 17/12/2026)
 
 Trois outils hors ligne pour la gouvernance des données, disponibles sous trois formes :
 
@@ -37,7 +37,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 
 ### Dictionnaire de données → OpenMetadata
 - **Ouvrir** : le modèle Excel de l'outil (*Modèle Excel vierge*), les mêmes onglets en CSV (`Schemas.csv`, `Tables.csv`, `Colonnes.csv`…, à sélectionner ensemble), ou une simple liste avec une ligne par colonne (export du catalogue système) : la correspondance est proposée, à vérifier.
-- **Structure** : base, puis schémas, puis tables, puis colonnes, avec les liens, le lignage et une recherche.
+- **Structure** : base, puis schémas, puis tables, puis colonnes, avec les liens, le lignage et une recherche. Le bouton + / − à côté d’un titre ouvre ou ferme la section ; cliquer sur une colonne ouvre son détail.
 - **Contrôle** : erreurs bloquantes et avertissements, avec l'onglet et la ligne ; rapport en CSV. Aucun fichier n'est produit tant qu'il reste une erreur bloquante.
 - **Vers OpenMetadata, option A (sans clé)** : un CSV d'import par schéma, à déposer dans la page d'import d'OpenMetadata que l'outil ouvre. Le CSV ne porte ni les clés, ni le caractère obligatoire, ni le lignage : pour tout charger, utiliser le script à coller dans la console du navigateur, à blanc par défaut.
 - **Option B (clé API)** : essai à blanc, puis envoi direct, avec bilan. La clé reste dans l'onglet du navigateur (`sessionStorage`) et disparaît à sa fermeture ; elle n'est écrite ni dans le dossier, ni dans un fichier produit. Le serveur OpenMetadata doit autoriser l'origine de la page (CORS). La version en ligne de la toolbox ne peut pas l'utiliser : sa politique de sécurité interdit d'appeler un autre serveur.

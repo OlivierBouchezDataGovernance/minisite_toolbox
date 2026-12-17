@@ -145,23 +145,32 @@ const descriptions = o => o.description_fr || o.description_nl ? '<div class="la
 const nbCol = l => l.reduce((a, x) => a + x.colonnes.length, 0);
 const owners = o => o.owners.map(w => w.nom).join(", ");
 const LIMITE_DIAG = 80;
+/* Sections repliables (+/−) : le choix vaut pour toutes les tables et tous les schémas, et il est mémorisé. */
+const replies = new Set(Boite.store.get("omReplies", [])), titre = k => '<h3 data-s="' + k + '"><button class="plier" type="button"><span class="signe" aria-hidden="true"></span>' + esc(t(k)) + "</button></h3>";
+function sections(){
+  $("#vue").querySelectorAll("h3[data-s]").forEach(h => {
+    const k = h.dataset.s, d = document.createElement("div"), b = h.querySelector("button"); while (h.nextSibling && !(h.nextSibling.matches && h.nextSibling.matches("h3"))) d.append(h.nextSibling); h.after(d);
+    const maj = () => { const r = replies.has(k); d.hidden = r; b.setAttribute("aria-expanded", String(!r)); b.firstChild.textContent = r ? "+" : "−"; }; maj();
+    b.onclick = () => { replies.has(k) ? replies.delete(k) : replies.add(k); Boite.store.set("omReplies", [...replies]); maj(); };
+  });
+}
 
 function vueBase(){
   const m = R.modele, ponts = new Map();
   for (const r of m.relations) if (r.source.schema !== r.cible.schema){ const k = JSON.stringify([r.source.schema, r.cible.schema]); ponts.set(k, (ponts.get(k) || 0) + 1); }
   let h = "<h2>" + esc(m.param.BASE_DISPLAY || m.param.BASE || t("base")) + '</h2><p class="sous">' + esc([m.param.SERVICE_DISPLAY || m.param.SERVICE, m.param.BASE].filter(Boolean).join(" › ")) + "</p>"
     + chips([[t("schemas"), m.schemas.length], [t("tables"), m.tables.length], [t("colonnes"), nbCol(m.tables)], [t("relations"), m.relations.length], [t("flux"), m.pipelines.length]]);
-  if (ponts.size) h += "<h3>" + esc(t("lienSchemas")) + "</h3>" + diagramme(m.schemas.map(s => ({ id: s.nom, titre: s.nom, sous: s.tables.length + " " + t("tables").toLowerCase(), href: lien(s.nom) })), [...ponts].map(([k, n]) => { const [s, o] = JSON.parse(k); return { s, o, titre: s + " → " + o + " : " + n + " " + t("relations").toLowerCase() }; }));
-  h += "<h3>" + esc(t("schemas")) + '</h3><div class="cartes">' + m.schemas.map(s => '<a class="carte" href="' + lien(s.nom) + '"><b>' + esc(s.nom) + "</b>" + esc(nomDe(s)) + "<p>" + esc(descDe(s)) + "</p>" + chips([[t("tables"), s.tables.length], [t("colonnes"), nbCol(s.tables)], [t("domaine"), s.domaine]]) + "</a>").join("") + "</div>";
-  if (m.lignage.length) h += "<h3>" + esc(t("lignage")) + "</h3>" + (m.lignage.length > 150 ? '<p class="sous">' + esc(t("tropGrand", m.lignage.length)) + "</p>" : diagFlux(m.lignage));
+  if (ponts.size) h += titre("lienSchemas") + "" + diagramme(m.schemas.map(s => ({ id: s.nom, titre: s.nom, sous: s.tables.length + " " + t("tables").toLowerCase(), href: lien(s.nom) })), [...ponts].map(([k, n]) => { const [s, o] = JSON.parse(k); return { s, o, titre: s + " → " + o + " : " + n + " " + t("relations").toLowerCase() }; }));
+  h += titre("schemas") + '<div class="cartes">' + m.schemas.map(s => '<a class="carte" href="' + lien(s.nom) + '"><b>' + esc(s.nom) + "</b>" + esc(nomDe(s)) + "<p>" + esc(descDe(s)) + "</p>" + chips([[t("tables"), s.tables.length], [t("colonnes"), nbCol(s.tables)], [t("domaine"), s.domaine]]) + "</a>").join("") + "</div>";
+  if (m.lignage.length) h += titre("lignage") + "" + (m.lignage.length > 150 ? '<p class="sous">' + esc(t("tropGrand", m.lignage.length)) + "</p>" : diagFlux(m.lignage));
   return h;
 }
 function vueSchema(s){
   const dedans = new Set(s.tables.map(x => x.id)), rel = R.modele.relations.filter(r => dedans.has(r.source.id) || dedans.has(r.cible.id)), n = new Map(s.tables.map(x => [x.id, x]));
   for (const r of rel) for (const x of [r.source, r.cible]) n.set(x.id, x); // tables d'autres schémas reliées à celui-ci
   return "<h2>" + esc(s.nom) + '</h2><p class="sous">' + esc(nomDe(s)) + "</p>" + chips([[t("tables"), s.tables.length], [t("colonnes"), nbCol(s.tables)], [t("domaine"), s.domaine], [t("owner"), owners(s)], [t("niveau"), s.niveau_modele], [t("source"), s.source], [t("statut"), s.statut]]) + descriptions(s)
-    + (rel.length ? "<h3>" + esc(t("lienTables")) + "</h3>" + (n.size > LIMITE_DIAG ? '<p class="sous">' + esc(t("tropGrand", n.size)) + "</p>" : '<p class="petit">' + esc(t("aideDiag")) + "</p>" + diagramme([...n.values()].map(x => { const b = boiteTable(x); if (x.schema !== s.nom) b.sous = x.schema; return b; }), rel.map(lienRel))) : "")
-    + "<h3>" + esc(t("tables")) + '</h3><div class="defile"><table class="t"><thead><tr><th>' + [t("table"), t("libelle"), t("type"), t("colonnes"), t("desc")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>"
+    + (rel.length ? titre("lienTables") + "" + (n.size > LIMITE_DIAG ? '<p class="sous">' + esc(t("tropGrand", n.size)) + "</p>" : '<p class="petit">' + esc(t("aideDiag")) + "</p>" + diagramme([...n.values()].map(x => { const b = boiteTable(x); if (x.schema !== s.nom) b.sous = x.schema; return b; }), rel.map(lienRel))) : "")
+    + titre("tables") + '<div class="defile"><table class="t"><thead><tr><th>' + [t("table"), t("libelle"), t("type"), t("colonnes"), t("desc")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>"
     + s.tables.map(x => '<tr><td><a href="' + lien(x.schema, x.nom) + '"><b>' + esc(x.nom) + "</b></a></td><td>" + esc(nomDe(x)) + "</td><td>" + esc(typeTable(x)) + "</td><td>" + x.colonnes.length + "</td><td>" + esc(descDe(x)) + "</td></tr>").join("") + "</tbody></table></div>";
 }
 const typeTable = x => x.type === "View" ? t("vue") : x.type === "External" ? t("externe") : t("table");
@@ -171,10 +180,10 @@ function vueTable(x){
   const autour = R.modele.lignage.filter(l => flux.includes(l) || [l.source, l.cible].some(b => b.type === "pipeline" && noms.has(b.nom)));
   const refs = c => c.refs.map(r => '<a href="' + lien(r.relation.cible.schema, r.relation.cible.nom) + '">' + esc(t("vers", r.relation.cible.id + (r.colonne ? "." + r.colonne : ""))) + "</a>").join("<br>");
   return "<h2>" + esc(x.nom) + '</h2><p class="sous">' + esc(nomDe(x)) + "</p>" + chips([[t("type"), typeTable(x)], [t("colonnes"), x.colonnes.length], [t("domaine"), x.domaine], [t("owner"), owners(x)], [t("niveau"), [x.niveau_modele, x.niveau_metier].filter(Boolean).join(" · ")], [t("tags"), x.tags.join(", ")], [t("termes"), x.termes.join(", ")], [t("source"), x.source], [t("statut"), x.statut]]) + descriptions(x)
-    + "<h3>" + esc(t("colonnes")) + '</h3><div class="defile"><table class="t" id="cols"><thead><tr><th>' + ["", t("nom"), t("type"), t("obligatoire"), t("libelle"), t("desc")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>"
+    + titre("colonnes") + '<div class="defile"><table class="t" id="cols"><thead><tr><th>' + ["", t("nom"), t("type"), t("obligatoire"), t("libelle"), t("desc")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>"
     + x.colonnes.map((c, i) => '<tr class="ligne" data-i="' + i + '" id="c-' + esc(c.nom) + '"><td>' + (c.cle ? '<span class="cle" title="' + esc(t("pk")) + '">PK</span>' : "") + (c.refs.length ? '<span class="cle e" title="' + esc(t("fk")) + '">FK</span>' : "") + '</td><td><button class="ouvre" type="button" aria-expanded="false">' + esc(c.nom) + "</button></td><td><code>" + esc(c.typeAffiche) + "</code></td><td>" + (c.obligatoire || c.cle ? esc(t("oui")) : "") + "</td><td>" + esc(nomDe(c)) + "</td><td>" + esc(descDe(c)) + (c.refs.length ? (descDe(c) ? "<br>" : "") + refs(c) : "") + "</td></tr>").join("") + "</tbody></table></div>"
-    + (rel.length ? "<h3>" + esc(t("voisinage")) + '</h3><p class="petit">' + esc(t("aideDiag")) + "</p>" + (n.size > LIMITE_DIAG ? '<p class="sous">' + esc(t("tropGrand", n.size)) + "</p>" : diagramme([...n.values()].map(y => Object.assign(boiteTable(y), { sous: y.schema })), rel.map(lienRel), x.id)) + "<ul>" + rel.map(r => "<li>" + (r.source === x ? esc(r.colonnesSource.join(", ")) + ' → <a href="' + lien(r.cible.schema, r.cible.nom) + '">' + esc(r.cible.id) + "</a>" : esc(t("depuis", "")) + '<a href="' + lien(r.source.schema, r.source.nom) + '">' + esc(r.source.id) + "</a> (" + esc(r.colonnesSource.join(", ")) + ")") + (r.description ? " — " + esc(r.description) : "") + "</li>").join("") + "</ul>" : "")
-    + (autour.length ? "<h3>" + esc(t("lignage")) + "</h3>" + diagFlux(autour, x.id) : "");
+    + (rel.length ? titre("voisinage") + '<p class="petit">' + esc(t("aideDiag")) + "</p>" + (n.size > LIMITE_DIAG ? '<p class="sous">' + esc(t("tropGrand", n.size)) + "</p>" : diagramme([...n.values()].map(y => Object.assign(boiteTable(y), { sous: y.schema })), rel.map(lienRel), x.id)) + "<ul>" + rel.map(r => "<li>" + (r.source === x ? esc(r.colonnesSource.join(", ")) + ' → <a href="' + lien(r.cible.schema, r.cible.nom) + '">' + esc(r.cible.id) + "</a>" : esc(t("depuis", "")) + '<a href="' + lien(r.source.schema, r.source.nom) + '">' + esc(r.source.id) + "</a> (" + esc(r.colonnesSource.join(", ")) + ")") + (r.description ? " — " + esc(r.description) : "") + "</li>").join("") + "</ul>" : "")
+    + (autour.length ? titre("lignage") + "" + diagFlux(autour, x.id) : "");
 }
 function detailColonne(c){
   return descriptions(c) + chips([[t("libelle"), c.libelle], [t("listeRef"), c.liste_reference], [t("tags"), c.tags.join(", ")], [t("termes"), c.termes.join(", ")], [t("source"), c.source], [t("statut"), c.statut]]);
@@ -185,7 +194,7 @@ function rendreVue(){
   if (!R) return;
   const [a, b] = chemin(), m = R.modele, s = a && m.parSchema.get(a), x = b && m.parTable.get(a + "." + b);
   $("#vue").innerHTML = '<div class="fil"><a href="#/">' + esc(m.param.BASE || t("base")) + "</a>" + (s ? ' › <a href="' + lien(s.nom) + '">' + esc(s.nom) + "</a>" : "") + (x ? " › " + esc(x.nom) : "") + "</div>" + (x ? vueTable(x) : s ? vueSchema(s) : vueBase());
-  $("#vue").scrollTop = 0;
+  sections(); $("#vue").scrollTop = 0;
   const cols = $("#cols");
   if (cols) cols.onclick = e => {
     const l = e.target.closest("tr.ligne"); if (!l || e.target.closest("a")) return;

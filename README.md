@@ -1,5 +1,7 @@
 # Data toolbox
 
+**Prototype, not an official tool:** check the results before you rely on them.
+
 Three offline tools for data governance, in plain HTML and JavaScript (no build, no server, nothing sent over the network
 unless you use the API connection to your own OpenMetadata):
 

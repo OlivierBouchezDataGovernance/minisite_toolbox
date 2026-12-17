@@ -1,4 +1,6 @@
-# Toolbox données (v1.5.1, 17/12/2026)
+# Toolbox données (v1.5.2, 17/12/2026)
+
+**Prototype, outil non officiel** : vérifier les résultats avant de s'en servir.
 
 Trois outils hors ligne pour la gouvernance des données, disponibles sous trois formes :
 

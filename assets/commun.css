@@ -37,6 +37,17 @@ a{color:var(--accent)}
 .btn:disabled{opacity:.45;cursor:default}
 footer.foot{background:var(--brand);border-top:3px solid var(--gold);color:var(--brand-ink);font-size:12px;padding:8px 16px;display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center}
 footer.foot p{margin:0;opacity:.9;flex:1;min-width:260px}
-footer.foot p a{color:inherit;text-decoration:underline}
+footer.foot p{display:flex;flex-wrap:wrap;gap:2px 16px;align-items:center}
+footer.foot p button{background:none;border:0;padding:2px 0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+footer.foot p button:hover{color:var(--gold)}
+#boiteApropos{width:min(640px,calc(100% - 28px));max-width:none;max-height:calc(100% - 40px);padding:0;border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:8px;background:var(--panel);color:var(--ink);overflow:auto;margin:auto}
+#boiteApropos::backdrop{background:rgba(5,15,30,.5)}
+#boiteApropos .ap-in{padding:20px 24px}
+#boiteApropos h2{margin:0 0 6px;font-size:20px;color:var(--title)}
+#boiteApropos h3{margin:16px 0 4px;font-size:15px;color:var(--title)}
+#boiteApropos p{margin:6px 0;font-size:14px;line-height:1.5}
+#boiteApropos section:focus{outline:none}
+#boiteApropos section:focus h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:4px}
+#boiteApropos .ap-bas{display:flex;justify-content:space-between;align-items:center;margin-top:18px;color:var(--muted)}
 footer.foot .ver{opacity:.7;white-space:nowrap}
 @media (max-width:760px){ .brand h1{font-size:16px} .brand img{height:34px} .top-in{gap:8px 10px;padding:8px 12px} }

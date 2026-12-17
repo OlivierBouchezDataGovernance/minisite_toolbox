@@ -1,4 +1,4 @@
-# Toolbox données (v1.3.1, 16/12/2026)
+# Toolbox données (v1.4.0, 17/12/2026)
 
 Deux visionneuses hors ligne pour la gouvernance des données, disponibles sous trois formes :
 

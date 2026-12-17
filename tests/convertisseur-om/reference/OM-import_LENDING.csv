@@ -1,0 +1,100 @@
+﻿name*,displayName,description,owner,tags,glossaryTerms,tiers,certification,retentionPeriod,sourceUrl,domains,extension,entityType*,fullyQualifiedName,column.dataTypeDisplay,column.dataType,column.arrayDataType,column.dataLength,storedProcedure.code,storedProcedure.language
+LENDING,Circulation / Uitleen,"**FR** Lecteurs, prêts et réservations.
+
+**NL** Lezers, uitleningen en reserveringen.
+
+_Model level: Physical · Source: Fictitious example · Status: Approved_",,,,,,,,,,databaseSchema,LIBRARY_DBMS.LIBRARY.LENDING,,,,,,
+READER,Lecteur / Lezer,"**FR** Personne inscrite à la bibliothèque.
+
+**NL** Persoon die bij de bibliotheek is ingeschreven.
+
+_Model level: Physical · Business level: Core · Source: Fictitious example · Status: Approved_",,,,,,,,,,table,LIBRARY_DBMS.LIBRARY.LENDING.READER,,,,,,
+READER_ID,Numéro de lecteur / Lezersnummer,"**FR** Numéro de la carte de lecteur.
+
+**NL** Nummer van de lezerskaart.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.READER.READER_ID,bigint,BIGINT,,,,
+LAST_NAME,Nom / Naam,"**FR** Nom de famille.
+
+**NL** Familienaam.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.READER.LAST_NAME,varchar(120),VARCHAR,,120,,
+FIRST_NAME,Prénom / Voornaam,"**FR** Prénom.
+
+**NL** Voornaam.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.READER.FIRST_NAME,varchar(80),VARCHAR,,80,,
+EMAIL,Courriel / E-mailadres,"**FR** Adresse utilisée pour les rappels.
+
+**NL** Adres voor herinneringen.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.READER.EMAIL,varchar(254),VARCHAR,,254,,
+REGISTRATION_DATE,Date d'inscription / Inschrijvingsdatum,"**FR** Date de la première inscription.
+
+**NL** Datum van de eerste inschrijving.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.READER.REGISTRATION_DATE,date,DATE,,,,
+LOAN,Prêt / Uitlening,"**FR** Remise d'un exemplaire à un lecteur pour une durée limitée.
+
+**NL** Overhandiging van een exemplaar aan een lezer voor beperkte tijd.
+
+_Model level: Physical · Business level: Core · Source: Fictitious example · Status: Approved_",,,,,,,,,,table,LIBRARY_DBMS.LIBRARY.LENDING.LOAN,,,,,,
+LOAN_ID,Numéro du prêt / Uitleennummer,"**FR** Numéro interne du prêt.
+
+**NL** Intern nummer van de uitlening.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.LOAN.LOAN_ID,bigint,BIGINT,,,,
+BARCODE,Exemplaire / Exemplaar,"**FR** Exemplaire prêté.
+
+**NL** Uitgeleend exemplaar.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.LOAN.BARCODE,varchar(20),VARCHAR,,20,,
+READER_ID,Lecteur / Lezer,"**FR** Lecteur qui emprunte.
+
+**NL** Lezer die leent.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.LOAN.READER_ID,bigint,BIGINT,,,,
+LOAN_DATE,Date du prêt / Uitleendatum,"**FR** Moment de la remise.
+
+**NL** Moment van de overhandiging.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.LOAN.LOAN_DATE,timestamp,TIMESTAMP,,,,
+DUE_DATE,Retour prévu / Voorziene terugkeer,"**FR** Date limite de retour.
+
+**NL** Uiterste datum van teruggave.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.LOAN.DUE_DATE,date,DATE,,,,
+RETURN_DATE,Retour effectif / Werkelijke terugkeer,"**FR** Vide tant que l'exemplaire n'est pas rendu.
+
+**NL** Leeg zolang het exemplaar niet terug is.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.LOAN.RETURN_DATE,timestamp,TIMESTAMP,,,,
+V_OVERDUE_LOANS,Prêts en retard / Te late uitleningen,"**FR** Vue des prêts non rendus après la date prévue.
+
+**NL** View van uitleningen die na de voorziene datum niet zijn teruggebracht.
+
+**Logical links**
+
+- LOAN_ID → LENDING.LOAN: La vue reprend le numéro du prêt ; aucune clé dans la base. / De view neemt het uitleennummer over; geen sleutel in de databank.
+
+_Model level: Physical · Business level: Report · Source: Fictitious example · Status: Draft_",,,,,,,,,,table,LIBRARY_DBMS.LIBRARY.LENDING.V_OVERDUE_LOANS,,,,,,
+LOAN_ID,Numéro du prêt / Uitleennummer,"**FR** Prêt concerné.
+
+**NL** Betrokken uitlening.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.V_OVERDUE_LOANS.LOAN_ID,bigint,BIGINT,,,,
+READER_ID,Lecteur / Lezer,"**FR** Lecteur à rappeler.
+
+**NL** Te herinneren lezer.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.V_OVERDUE_LOANS.READER_ID,bigint,BIGINT,,,,
+TITLE,Titre / Titel,"**FR** Titre de l'ouvrage emprunté.
+
+**NL** Titel van het geleende werk.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.V_OVERDUE_LOANS.TITLE,varchar(250),VARCHAR,,250,,
+DAYS_LATE,Jours de retard / Dagen te laat,"**FR** Nombre de jours depuis la date prévue.
+
+**NL** Aantal dagen sinds de voorziene datum.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.LENDING.V_OVERDUE_LOANS.DAYS_LATE,int,INT,,,,

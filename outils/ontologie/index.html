@@ -343,7 +343,7 @@ const T = {
  dansDomaine:{fr:"dans le domaine",nl:"in het domein",de:"in der Domäne",en:"in domain"},
  suite:{fr:"suite",nl:"vervolg",de:"weiter",en:"more"}
 };
-let L = (() => { try { const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); if (["fr","nl","de","en"].includes(q)) return q; } catch (e) {} return localStorage.getItem("visionneuseTTL.langue") || "fr"; })();
+let L = (() => { try { const q = (new URLSearchParams(location.search).get("lang") || "").toLowerCase(); if (["fr","nl","de","en"].includes(q)) return q; } catch (e) {} const s = localStorage.getItem("visionneuseTTL.langue"), n = (navigator.language || "en").slice(0, 2).toLowerCase(); return s || (["fr","nl","de","en"].includes(n) ? n : "en"); })();
 const t = (k, v) => { let s = (T[k] && (T[k][L] || T[k].fr)) || k; if (v) for (const a in v) s = s.replace("{" + a + "}", v[a]); return s; };
 
 /* ====================================================================== */

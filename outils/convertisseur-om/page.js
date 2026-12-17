@@ -18,7 +18,7 @@ const XLSX_MIME = "application/vnd.openxmlformats-officedocument.spreadsheetml.s
 const propre = s => s.replace(/[^A-Za-z0-9_-]/g, "_");
 /* Nom affiché : la langue de l'interface d'abord ; FR et NL ensemble en anglais et en allemand. */
 const nomDe = o => Boite.ui === "FR" ? o.nom_fr || o.nom_nl || "" : Boite.ui === "NL" ? o.nom_nl || o.nom_fr || "" : o.libelle || "";
-const descDe = o => Boite.ui === "NL" ? o.description_nl || o.description_fr : o.description_fr || o.description_nl;
+const descDe = o => (Boite.ui === "FR" ? o.description_fr || o.description_nl : Boite.ui === "NL" ? o.description_nl || o.description_fr : [o.description_fr, o.description_nl].filter((x, i, l) => x && l.indexOf(x) === i).join(" / ")) || o.description || "";
 const lien = (...p) => "#/" + p.map(encodeURIComponent).join("/");
 
 /* ---------- Ouverture ---------- */
@@ -46,7 +46,7 @@ async function ouvrir(fichiers){
       if (/\.(csv|tsv|txt)$/i.test(f.name)) feuilles[ongletDuNom(f.name) || f.name] = C.lireCSV(await texteDe(f));
       else Object.assign(feuilles, grilles(XLSX.read(await f.arrayBuffer(), { type: "array", cellFormula: false, cellHTML: false })));
     }
-    if (Object.keys(feuilles).some(n => ["Schemas", "Tables", "Colonnes"].includes(C.nomOnglet(n)))){ montrer(feuilles, nom, "dictionnaire"); return; }
+    if (Object.keys(feuilles).filter(n => ["Schemas", "Tables", "Colonnes"].includes(C.nomOnglet(n))).length > 1){ montrer(feuilles, nom, "dictionnaire"); return; }
     for (const n in feuilles){ // une liste libre peut commencer par un titre : la ligne d'en-têtes est celle qui est la mieux reconnue
       const g = feuilles[n]; let m = 0, d = 0;
       g.slice(0, 15).forEach((l, i) => { const x = Object.values(C.devinerColonnes(l)).filter(v => v >= 0).length; if (x > m){ m = x; d = i; } });
@@ -73,13 +73,13 @@ function dialogueListe(feuilles, nom){
     form.innerHTML = "<h2>" + esc(t("mTitre")) + '</h2><p class="petit">' + esc(t("mIntro")) + "</p>"
       + (noms.length > 1 ? '<label>' + esc(t("mFeuille")) + ' <select id="mF">' + noms.map(n => "<option" + (n === f ? " selected" : "") + ">" + esc(n) + "</option>").join("") + "</select></label>" : "")
       + '<div class="corresp">' + Object.keys(d).map(k => "<label>" + esc(t("m_" + k)) + '<select data-k="' + k + '"><option value="-1">' + esc(t("mAucune")) + "</option>" + e.map((x, i) => String(x).trim() ? '<option value="' + i + '"' + (d[k] === i ? " selected" : "") + ">" + esc(x) + "</option>" : "").join("") + "</select></label>").join("") + "</div>"
-      + '<div class="corresp"><label>' + esc(t("mService")) + '<input id="mS" value="MON_SERVICE"></label><label>' + esc(t("mBase")) + '<input id="mB" value="' + esc(codes(nom.split(",")[0])) + '"></label><label>' + esc(t("mSchemaDefaut")) + '<input id="mD" value="SCHEMA"></label></div>'
+      + '<div class="corresp"><label>' + esc(t("mService")) + '<input id="mS" value="MY_SERVICE"></label><label>' + esc(t("mBase")) + '<input id="mB" value="' + esc(codes(nom.split(",")[0])) + '"></label><label>' + esc(t("mSchemaDefaut")) + '<input id="mD" value="SCHEMA"></label><label>' + esc(t("mLangue")) + '<select id="mL"><option value="">' + esc(t("mLangueAutre")) + '</option><option>FR</option><option>NL</option></select></label></div>'
       + '<p class="avis b" id="mE" hidden></p><div class="boutons"><button class="btn primary" id="mOk" type="button">' + esc(t("valider")) + '</button><button class="btn" value="non">' + esc(t("annuler")) + "</button></div>";
     if ($("#mF")) $("#mF").onchange = ev => { f = ev.target.value; dessiner(); };
     $("#mOk").onclick = () => {
       const c = {}; form.querySelectorAll("select[data-k]").forEach(s => { c[s.dataset.k] = +s.value; });
       if (c.table < 0 || c.colonne < 0 || c.type < 0){ $("#mE").textContent = t("mManque"); $("#mE").hidden = false; return; }
-      const o = C.depuisListe(feuilles[f], c, { SERVICE: $("#mS").value.trim(), BASE: $("#mB").value.trim(), schema: $("#mD").value.trim() || "SCHEMA" });
+      const o = C.depuisListe(feuilles[f], c, { SERVICE: $("#mS").value.trim(), BASE: $("#mB").value.trim(), schema: $("#mD").value.trim() || "SCHEMA", langue: $("#mL").value });
       dlg.close(); montrer(o, nom, "liste");
     };
   };
@@ -91,11 +91,11 @@ function enregistrerExcel(){
   for (const o of Object.keys(C.CONTRAT)){
     const brut = Object.keys(onglets).find(n => C.nomOnglet(n) === o), g = (brut ? onglets[brut] : [C.CONTRAT[o]]).map(l => l.slice());
     if (!g.length) g.push([]);
-    g[0] = g[0].map(h => C.CONTRAT[o].find(x => x.replace("*", "") === String(h).replace("*", "")) || h);
+    g[0] = g[0].map(h => { const i = C.CONTRAT[o].findIndex(x => x.replace("*", "") === String(h).replace("*", "")); return i < 0 ? h : C.NOMS[o][1][i] + (C.CONTRAT[o][i].endsWith("*") ? "*" : ""); }); // en-têtes du modèle Excel
     const f = XLSX.utils.aoa_to_sheet(g); f["!cols"] = g[0].map(h => ({ wch: /description/.test(h) ? 45 : 20 }));
-    XLSX.utils.book_append_sheet(w, f, o);
+    XLSX.utils.book_append_sheet(w, f, C.NOMS[o][0][0]);
   }
-  telecharger("dictionnaire_" + propre(R.modele.param.BASE || "base") + "_" + date() + ".xlsx", XLSX.write(w, { type: "array", bookType: "xlsx", compression: true }), XLSX_MIME);
+  telecharger("data-dictionary_" + propre(R.modele.param.BASE || "base") + "_" + date() + ".xlsx", XLSX.write(w, { type: "array", bookType: "xlsx", compression: true }), XLSX_MIME);
 }
 
 /* ---------- Diagramme (SVG) : boîtes rangées en colonnes, de la source vers la cible ---------- */
@@ -135,13 +135,13 @@ const boiteTable = x => ({ id: x.id, titre: x.nom, sous: nomDe(x) || x.schema, c
 const lienRel = r => ({ s: r.source.id, o: r.cible.id, log: r.type === "POLY", titre: (r.nom ? r.nom + " : " : "") + r.source.id + " (" + r.colonnesSource.join(", ") + ") → " + r.cible.id + (r.colonnesCible.length ? " (" + r.colonnesCible.join(", ") + ")" : "") });
 function diagFlux(lignes, ici){
   const m = R.modele, n = new Map(), cle = b => b.type + ":" + b.nom, ajouter = b => { if (!n.has(cle(b))){ if (b.type === "table") n.set(cle(b), Object.assign(boiteTable(m.parTable.get(b.nom)), { id: cle(b), sous: b.nom.split(".")[0] })); else { const p = m.pipelines.find(x => x.nom === b.nom); n.set(cle(b), { id: cle(b), titre: b.nom, sous: p && p.libelle, classe: "flux" }); } } return cle(b); };
-  const l = []; for (const x of lignes){ const a = ajouter(x.source), b = ajouter(x.cible), ti = x.description || x.via; if (x.viaFlux){ const v = ajouter({ type: "pipeline", nom: x.viaFlux }); l.push({ s: a, o: v, log: true, titre: ti }, { s: v, o: b, log: true, titre: ti }); } else l.push({ s: a, o: b, log: true, titre: ti }); }
+  const l = []; for (const x of lignes){ const a = ajouter(x.source), b = ajouter(x.cible), ti = descDe(x) || x.via; if (x.viaFlux){ const v = ajouter({ type: "pipeline", nom: x.viaFlux }); l.push({ s: a, o: v, log: true, titre: ti }, { s: v, o: b, log: true, titre: ti }); } else l.push({ s: a, o: b, log: true, titre: ti }); }
   return diagramme([...n.values()], l, ici && "table:" + ici);
 }
 
 /* ---------- Vues ---------- */
 const chips = l => '<div class="chips">' + l.filter(x => x[1] !== "" && x[1] !== undefined && x[1] !== null).map(([a, b]) => '<span class="chip">' + esc(a) + " <b>" + esc(b) + "</b></span>").join("") + "</div>";
-const descriptions = o => o.description_fr || o.description_nl ? '<div class="langues">' + [["FR", o.description_fr], ["NL", o.description_nl]].filter(x => x[1]).map(([l, d]) => '<div lang="' + l.toLowerCase() + '"><b>' + l + "</b>" + esc(d) + "</div>").join("") + "</div>" : '<p class="sous">' + esc(t("sansDesc")) + "</p>";
+const descriptions = o => o.description_fr || o.description_nl || o.description ? '<div class="langues">' + [["FR", o.description_fr], ["NL", o.description_nl], ["", o.description]].filter(x => x[1]).map(([l, d]) => "<div" + (l ? ' lang="' + l.toLowerCase() + '"><b>' + l + "</b>" : ">") + esc(d) + "</div>").join("") + "</div>" : '<p class="sous">' + esc(t("sansDesc")) + "</p>";
 const nbCol = l => l.reduce((a, x) => a + x.colonnes.length, 0);
 const owners = o => o.owners.map(w => w.nom).join(", ");
 const LIMITE_DIAG = 80;
@@ -182,7 +182,7 @@ function vueTable(x){
   return "<h2>" + esc(x.nom) + '</h2><p class="sous">' + esc(nomDe(x)) + "</p>" + chips([[t("type"), typeTable(x)], [t("colonnes"), x.colonnes.length], [t("domaine"), x.domaine], [t("owner"), owners(x)], [t("niveau"), [x.niveau_modele, x.niveau_metier].filter(Boolean).join(" · ")], [t("tags"), x.tags.join(", ")], [t("termes"), x.termes.join(", ")], [t("source"), x.source], [t("statut"), x.statut]]) + descriptions(x)
     + titre("colonnes") + '<div class="defile"><table class="t" id="cols"><thead><tr><th>' + ["", t("nom"), t("type"), t("obligatoire"), t("libelle"), t("desc")].map(esc).join("</th><th>") + "</th></tr></thead><tbody>"
     + x.colonnes.map((c, i) => '<tr class="ligne" data-i="' + i + '" id="c-' + esc(c.nom) + '"><td>' + (c.cle ? '<span class="cle" title="' + esc(t("pk")) + '">PK</span>' : "") + (c.refs.length ? '<span class="cle e" title="' + esc(t("fk")) + '">FK</span>' : "") + '</td><td><button class="ouvre" type="button" aria-expanded="false">' + esc(c.nom) + "</button></td><td><code>" + esc(c.typeAffiche) + "</code></td><td>" + (c.obligatoire || c.cle ? esc(t("oui")) : "") + "</td><td>" + esc(nomDe(c)) + "</td><td>" + esc(descDe(c)) + (c.refs.length ? (descDe(c) ? "<br>" : "") + refs(c) : "") + "</td></tr>").join("") + "</tbody></table></div>"
-    + (rel.length ? titre("voisinage") + '<p class="petit">' + esc(t("aideDiag")) + "</p>" + (n.size > LIMITE_DIAG ? '<p class="sous">' + esc(t("tropGrand", n.size)) + "</p>" : diagramme([...n.values()].map(y => Object.assign(boiteTable(y), { sous: y.schema })), rel.map(lienRel), x.id)) + "<ul>" + rel.map(r => "<li>" + (r.source === x ? esc(r.colonnesSource.join(", ")) + ' → <a href="' + lien(r.cible.schema, r.cible.nom) + '">' + esc(r.cible.id) + "</a>" : esc(t("depuis", "")) + '<a href="' + lien(r.source.schema, r.source.nom) + '">' + esc(r.source.id) + "</a> (" + esc(r.colonnesSource.join(", ")) + ")") + (r.description ? " — " + esc(r.description) : "") + "</li>").join("") + "</ul>" : "")
+    + (rel.length ? titre("voisinage") + '<p class="petit">' + esc(t("aideDiag")) + "</p>" + (n.size > LIMITE_DIAG ? '<p class="sous">' + esc(t("tropGrand", n.size)) + "</p>" : diagramme([...n.values()].map(y => Object.assign(boiteTable(y), { sous: y.schema })), rel.map(lienRel), x.id)) + "<ul>" + rel.map(r => "<li>" + (r.source === x ? esc(r.colonnesSource.join(", ")) + ' → <a href="' + lien(r.cible.schema, r.cible.nom) + '">' + esc(r.cible.id) + "</a>" : esc(t("depuis", "")) + '<a href="' + lien(r.source.schema, r.source.nom) + '">' + esc(r.source.id) + "</a> (" + esc(r.colonnesSource.join(", ")) + ")") + (descDe(r) ? " — " + esc(descDe(r)) : "") + "</li>").join("") + "</ul>" : "")
     + (autour.length ? titre("lignage") + "" + diagFlux(autour, x.id) : "");
 }
 function detailColonne(c){
@@ -230,7 +230,7 @@ function rendreControle(){
   remplir();
   $("#fQ").oninput = e => { filtre.q = e.target.value; remplir(); };
   p.querySelectorAll("[data-g]").forEach(b => b.onclick = () => { filtre.g = b.dataset.g; p.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", String(x === b))); remplir(); });
-  $("#telRapport").onclick = () => telecharger("rapport-controle_" + date() + ".csv", C.rapportCSV(R.problemes, Boite.ui));
+  $("#telRapport").onclick = () => telecharger("check-report_" + date() + ".csv", C.rapportCSV(R.problemes, Boite.ui));
 }
 
 /* ---------- OpenMetadata ---------- */
@@ -288,9 +288,9 @@ function rendreOM(){
   const csv = s => telecharger("OM-import_" + s.nom + ".csv", C.csvImport(m, s.nom));
   p.querySelectorAll("[data-csv]").forEach(b => b.onclick = () => csv(m.schemas[+b.dataset.csv]));
   if ($("#csvTous")) $("#csvTous").onclick = async () => { for (const s of m.schemas){ csv(s); await new Promise(r => setTimeout(r, 250)); } };
-  const nomLot = "_" + m.param.BASE + "_" + date(), script = () => C.scriptConsole(lot, m.base);
-  $("#sTel").onclick = () => telecharger("OM-script-console" + nomLot + ".js", script(), "text/javascript;charset=utf-8");
-  $("#telLot").onclick = () => telecharger("OM-lot-api" + nomLot + ".json", JSON.stringify(lot, null, 1), "application/json");
+  const nomLot = "_" + m.param.BASE + "_" + date(), script = () => C.scriptConsole(lot, m.base, Boite.ui);
+  $("#sTel").onclick = () => telecharger("OM-console-script" + nomLot + ".js", script(), "text/javascript;charset=utf-8");
+  $("#telLot").onclick = () => telecharger("OM-api-batch" + nomLot + ".json", JSON.stringify(lot, null, 1), "application/json");
   $("#sCopier").onclick = async e => {
     const b = e.currentTarget, s = script();
     try { await navigator.clipboard.writeText(s); } catch (x) { const z = document.createElement("textarea"); z.value = s; document.body.append(z); z.select(); document.execCommand("copy"); z.remove(); }
@@ -311,7 +311,7 @@ function rendreOM(){
     if (b.echecs.length){
       const l = [[t("requete"), "URL", "HTTP", t("message")]].concat(b.echecs.map(x => [x.label, x.path, x.code || "—", x.message]));
       $("#omBilan").innerHTML = '<div class="defile"><table class="t"><thead><tr><th>' + l[0].map(esc).join("</th><th>") + "</th></tr></thead><tbody>" + l.slice(1, 201).map(x => "<tr><td>" + x.map(esc).join("</td><td>") + "</td></tr>").join("") + '</tbody></table></div><div class="boutons"><button class="btn" type="button" id="telBilan">⤓ ' + esc(t("rapport")) + "</button></div>";
-      $("#telBilan").onclick = () => telecharger("rapport-envoi_" + date() + ".csv", C.ecrireCSV(l));
+      $("#telBilan").onclick = () => telecharger("send-report_" + date() + ".csv", C.ecrireCSV(l));
     }
   };
   $("#omEnvoyer").disabled = !essai;
@@ -331,12 +331,12 @@ function rendre(){
   if (R){ $("#nomFichier").textContent = nomFichier; const x = $("#pastille"); x.hidden = false; x.className = "pastille " + (R.bloquants ? "b" : R.avertissements ? "a" : ""); x.textContent = R.bloquants || R.avertissements || "✓"; x.title = resume(); rendreVue(); }
   rendreControle(); if (!arret || $("#omArreter") === null || $("#omArreter").hidden) rendreOM(); // ne pas redessiner pendant un envoi
 }
-const exemple = () => montrer(grilles(XLSX.read(octets(window.CONVERTISSEUR_MODELES["exemple-bibliotheque.xlsx"]), { type: "array" })), "exemple-bibliotheque.xlsx", "dictionnaire");
+const exemple = () => montrer(grilles(XLSX.read(octets(window.CONVERTISSEUR_MODELES["exemple-bibliotheque.xlsx"]), { type: "array" })), t("exemple"), "dictionnaire");
 NOMS.forEach((n, i) => { const b = $("#tab" + n); b.onclick = () => onglet(n); b.onkeydown = e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d){ const x = NOMS[(i + d + 3) % 3]; onglet(x); $("#tab" + x).focus(); } }; });
 $("#btnOuvrir").onclick = () => { $("#fichier").value = ""; $("#fichier").click(); };
 $("#fichier").onchange = e => ouvrir(e.target.files);
 $("#btnExemple").onclick = exemple;
-$("#btnModele").onclick = () => telecharger("modele-dictionnaire-vierge.xlsx", octets(window.CONVERTISSEUR_MODELES["modele-dictionnaire-vierge.xlsx"]), XLSX_MIME);
+$("#btnModele").onclick = () => telecharger("data-dictionary_FR-NL.xlsx", octets(window.CONVERTISSEUR_MODELES["modele-dictionnaire-vierge.xlsx"]), XLSX_MIME);
 $("#btnExcel").onclick = enregistrerExcel;
 $("#q").oninput = rendreArbre;
 addEventListener("hashchange", rendreVue);

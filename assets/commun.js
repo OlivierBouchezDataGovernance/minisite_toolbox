@@ -73,7 +73,7 @@ function initialUi(){
   try { const p = new URLSearchParams(location.search).get("lang"); if (p && ALL.includes(p.toUpperCase())) return p.toUpperCase(); } catch(e){}
   const s = store.get("ui", null); if (s && ALL.includes(s)) return s;
   const c = String(conf.langueInterface || "auto").toUpperCase(); if (ALL.includes(c)) return c;
-  const n = (navigator.language || "fr").slice(0,2).toUpperCase(); return ALL.includes(n) ? n : "FR";
+  const n = (navigator.language || "en").slice(0,2).toUpperCase(); return ALL.includes(n) ? n : "EN";
 }
 const listeners = [];
 const Boite = {

@@ -1,0 +1,96 @@
+﻿name*,displayName,description,owner,tags,glossaryTerms,tiers,certification,retentionPeriod,sourceUrl,domains,extension,entityType*,fullyQualifiedName,column.dataTypeDisplay,column.dataType,column.arrayDataType,column.dataLength,storedProcedure.code,storedProcedure.language
+CATALOG,Catalogue / Catalogus,"**FR** Ouvrages, auteurs et exemplaires de la bibliothèque.
+
+**NL** Werken, auteurs en exemplaren van de bibliotheek.
+
+_Model level: Physical · Source: Fictitious example · Status: Approved_",,,,,,,,,,databaseSchema,LIBRARY_DBMS.LIBRARY.CATALOG,,,,,,
+AUTHOR,Auteur,"**FR** Personne qui a écrit au moins un ouvrage du catalogue.
+
+**NL** Persoon die minstens één werk uit de catalogus heeft geschreven.
+
+_Model level: Physical · Business level: Reference · Source: Fictitious example · Status: Approved_",,,,,,,,,,table,LIBRARY_DBMS.LIBRARY.CATALOG.AUTHOR,,,,,,
+AUTHOR_ID,Identifiant de l'auteur / Auteursnummer,"**FR** Numéro interne de l'auteur.
+
+**NL** Intern nummer van de auteur.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.AUTHOR.AUTHOR_ID,bigint,BIGINT,,,,
+LAST_NAME,Nom / Naam,"**FR** Nom de famille de l'auteur.
+
+**NL** Familienaam van de auteur.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.AUTHOR.LAST_NAME,varchar(120),VARCHAR,,120,,
+FIRST_NAME,Prénom / Voornaam,"**FR** Prénom de l'auteur.
+
+**NL** Voornaam van de auteur.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.AUTHOR.FIRST_NAME,varchar(80),VARCHAR,,80,,
+BIRTH_YEAR,Année de naissance / Geboortejaar,"**FR** Année de naissance, si elle est connue.
+
+**NL** Geboortejaar, indien bekend.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.AUTHOR.BIRTH_YEAR,smallint,SMALLINT,,,,
+WORK,Ouvrage / Werk,"**FR** Œuvre publiée, quel que soit le nombre d'exemplaires.
+
+**NL** Gepubliceerd werk, ongeacht het aantal exemplaren.
+
+_Model level: Physical · Business level: Core · Source: Fictitious example · Status: Approved_",,,,,,,,,,table,LIBRARY_DBMS.LIBRARY.CATALOG.WORK,,,,,,
+WORK_ID,Identifiant de l'ouvrage / Werknummer,"**FR** Numéro interne de l'ouvrage.
+
+**NL** Intern nummer van het werk.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.WORK.WORK_ID,bigint,BIGINT,,,,
+ISBN,ISBN,"**FR** Numéro international normalisé du livre.
+
+**NL** Internationaal standaardboeknummer.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.WORK.ISBN,char(13),CHAR,,13,,
+TITLE,Titre / Titel,"**FR** Titre principal.
+
+**NL** Hoofdtitel.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.WORK.TITLE,varchar(250),VARCHAR,,250,,
+AUTHOR_ID,Auteur,"**FR** Auteur principal.
+
+**NL** Hoofdauteur.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.WORK.AUTHOR_ID,bigint,BIGINT,,,,
+LANGUAGE,Langue / Taal,"**FR** Langue de l'ouvrage.
+
+**NL** Taal van het werk.
+
+_Reference list: ISO 639-1 · Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.WORK.LANGUAGE,char(2),CHAR,,2,,
+PUBLICATION_DATE,Date de parution / Verschijningsdatum,"**FR** Date de première parution.
+
+**NL** Datum van eerste verschijning.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.WORK.PUBLICATION_DATE,date,DATE,,,,
+COPY,Exemplaire / Exemplaar,"**FR** Copie physique d'un ouvrage, identifiée par un code-barres.
+
+**NL** Fysiek exemplaar van een werk, met een eigen streepjescode.
+
+_Model level: Physical · Business level: Core · Source: Fictitious example · Status: Approved_",,,,,,,,,,table,LIBRARY_DBMS.LIBRARY.CATALOG.COPY,,,,,,
+BARCODE,Code-barres / Streepjescode,"**FR** Identifie l'exemplaire.
+
+**NL** Identificeert het exemplaar.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.COPY.BARCODE,varchar(20),VARCHAR,,20,,
+WORK_ID,Ouvrage / Werk,"**FR** Ouvrage dont l'exemplaire est une copie.
+
+**NL** Werk waarvan dit een exemplaar is.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.COPY.WORK_ID,bigint,BIGINT,,,,
+CONDITION,État / Staat,"**FR** État matériel de l'exemplaire.
+
+**NL** Materiële staat van het exemplaar.
+
+_Reference list: COPY_CONDITION · Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.COPY.CONDITION,varchar(20),VARCHAR,,20,,
+SHELF,Rayon / Afdeling,"**FR** Emplacement dans la bibliothèque.
+
+**NL** Plaats in de bibliotheek.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.COPY.SHELF,varchar(30),VARCHAR,,30,,
+PURCHASE_PRICE,Prix d'achat / Aankoopprijs,"**FR** Prix payé, en euros.
+
+**NL** Betaalde prijs, in euro.
+
+_Source: Fictitious example · Status: Approved_",,,,,,,,,,column,LIBRARY_DBMS.LIBRARY.CATALOG.COPY.PURCHASE_PRICE,"decimal(8,2)",DECIMAL,,,,

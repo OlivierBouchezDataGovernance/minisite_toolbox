@@ -85,13 +85,13 @@ const T = {
       local:"Ouverture par double-clic sur index.html (Edge, Chrome ou Firefox). Réglages : fichier config.js de ce dossier.", lic:"Logiciel libre, licence MIT.", apOnto:"À propos de la visionneuse d'ontologie", apCat:"À propos de la visionneuse de catalogue", man:"Manuel d'utilisation (PDF)"},
   NL:{eyebrow:"Data governance", h:"Datatoolbox", hOutils:"De hulpmiddelen", hExemples:"Proberen met een voorbeeld", open:"Openen", onto:"Ontologie (TTL)", cat:"Catalogus (CSV)", dic:"Woordenboek (Excel)",
       lead:"Drie gratis hulpmiddelen om een ontologie, een catalogus en de beschrijving van een databank te lezen. Ze werken in uw browser, ook offline: uw bestanden worden nergens naartoe gestuurd, tenzij u ze zelf naar uw OpenMetadata verstuurt.",
-      local:"Openen door te dubbelklikken op index.html (Edge, Chrome of Firefox). Instellingen: bestand config.js in deze map.", lic:"Vrije software, MIT-licentie.", apOnto:"Over de ontologieviewer", apCat:"Over de catalogusviewer", man:"Gebruikershandleiding (pdf, Frans)"},
+      local:"Openen door te dubbelklikken op index.html (Edge, Chrome of Firefox). Instellingen: bestand config.js in deze map.", lic:"Vrije software, MIT-licentie.", apOnto:"Over de ontologieviewer", apCat:"Over de catalogusviewer", man:"Gebruikershandleiding (pdf)"},
   EN:{eyebrow:"Data governance", h:"Data toolbox", hOutils:"The tools", hExemples:"Try it with an example", open:"Open", onto:"Ontology (TTL)", cat:"Catalogue (CSV)", dic:"Dictionary (Excel)",
       lead:"Three free tools to read an ontology, a catalogue and the description of a database. They work in your browser, even offline: your files are not sent anywhere, unless you choose to send them to your own OpenMetadata.",
-      local:"Open by double-clicking index.html (Edge, Chrome or Firefox). Settings: config.js file in this folder.", lic:"Open source, MIT licence.", apOnto:"About the ontology viewer", apCat:"About the catalogue viewer", man:"User guide (PDF, French)"},
+      local:"Open by double-clicking index.html (Edge, Chrome or Firefox). Settings: config.js file in this folder.", lic:"Open source, MIT licence.", apOnto:"About the ontology viewer", apCat:"About the catalogue viewer", man:"User guide (PDF)"},
   DE:{eyebrow:"Data Governance", h:"Daten-Toolbox", hOutils:"Die Werkzeuge", hExemples:"Mit einem Beispiel ausprobieren", open:"Öffnen", onto:"Ontologie (TTL)", cat:"Katalog (CSV)", dic:"Verzeichnis (Excel)",
       lead:"Drei kostenlose Werkzeuge, um eine Ontologie, einen Katalog und die Beschreibung einer Datenbank zu lesen. Sie arbeiten im Browser, auch offline: Ihre Dateien werden nirgendwohin gesendet, außer Sie senden sie selbst an Ihr OpenMetadata.",
-      local:"Öffnen per Doppelklick auf index.html (Edge, Chrome oder Firefox). Einstellungen: Datei config.js in diesem Ordner.", lic:"Open Source, MIT-Lizenz.", apOnto:"Über den Ontologie-Viewer", apCat:"Über den Katalog-Viewer", man:"Benutzerhandbuch (PDF, Französisch)"}
+      local:"Öffnen per Doppelklick auf index.html (Edge, Chrome oder Firefox). Einstellungen: Datei config.js in diesem Ordner.", lic:"Open Source, MIT-Lizenz.", apOnto:"Über den Ontologie-Viewer", apCat:"Über den Katalog-Viewer", man:"Benutzerhandbuch (PDF)"}
 };
 /* Exemples proposés sur l'accueil : chacun s'ouvre dans les deux visionneuses ; dico : aussi dans le convertisseur. */
 const EXEMPLES = [
@@ -131,7 +131,7 @@ function render(){
   for (const k of ["eyebrow","h","lead","hOutils","hExemples"]) document.getElementById(k).textContent = t[k];
   const info = document.getElementById("info"), ap = (id, page, texte) => { const a = document.createElement("a"); a.id = id; a.href = Boite.link(page); a.textContent = texte; return a; };
   info.textContent = (WEB ? "" : t.local + " ") + t.lic + " ";
-  const man = document.createElement("a"); man.id = "lienManuel"; man.href = "https://olivier-bouchez.com/outils/toolbox/docs/manuel-toolbox-fr.pdf"; man.target = "_blank"; man.rel = "noopener"; man.textContent = t.man;
+  const man = document.createElement("a"); man.id = "lienManuel"; man.href = "https://olivier-bouchez.com/outils/toolbox/docs/manuel-toolbox-" + (T[Boite.ui] ? Boite.ui : "FR").toLowerCase() + ".pdf"; man.target = "_blank"; man.rel = "noopener"; man.textContent = t.man;
   info.append(ap("lienAPropos", "a-propos/index.html", t.apOnto), " · ", ap("lienAProposCat", "a-propos/catalogue/index.html", t.apCat), " · ", man);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   document.getElementById("tools").innerHTML = (window.BOITE_OUTILS || []).map(o =>

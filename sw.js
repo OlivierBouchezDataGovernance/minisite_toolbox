@@ -1,5 +1,5 @@
 /* Cache hors ligne de la toolbox (version web installable). Changer CACHE à chaque version. */
-const CACHE = "toolbox-1.5.3";
+const CACHE = "toolbox-1.5.4";
 const FICHIERS = [
  "./",
  "./a-propos/",

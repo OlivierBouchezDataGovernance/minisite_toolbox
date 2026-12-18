@@ -1,7 +1,7 @@
 {
- "version": "1.5.3",
+ "version": "1.5.4",
  "application": "1.5.3",
  "pages": "pages.json",
- "sha256": "3fa1b5b311bd3466b45f00dece7647d927907eed2a10d9a7a62f5cba3557ec84",
- "octets": 2916679
+ "sha256": "9be72d961cceda2d6db9a03f9f1739f1da3ee1148f4401d369067c2a0ea3e59f",
+ "octets": 2916705
 }

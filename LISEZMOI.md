@@ -1,4 +1,4 @@
-# Toolbox données (v1.5.3, 18/12/2026)
+# Toolbox données (v1.5.4, 18/12/2026)
 
 **Prototype, outil non officiel** : vérifier les résultats avant de s'en servir.
 
@@ -102,7 +102,7 @@ sources/                scripts Python qui régénèrent les exemples
 1. Modifier les fichiers ; un fichier ajouté au site va aussi dans la liste `FICHIERS` de `sw.js` (et de `outils/ontologie/sw.js` s'il sert à l'ontologie).
 2. Changer `CACHE` dans `sw.js`, `VERSION` dans `outils/ontologie/sw.js` et dans `assets/commun.js`, `version` dans `package.json`.
 3. `node sources/generer-version.js` : écrit `version.json` et `pages.json` (à refaire après toute modification ; `--verifier` contrôle qu'ils sont à jour).
-4. Manuel : `node sources/manuel/generer-manuel.js` (Chrome et `playwright-core` nécessaires) écrit `docs/manuel-toolbox-fr.pdf`, captures comprises.
+4. Manuel : `node sources/manuel/generer-manuel.js` (Chrome et `playwright-core` nécessaires) écrit `docs/manuel-toolbox-fr.pdf`, `-nl`, `-en` et `-de` (sources : `manuel-<langue>.html` et `manuel.css`), captures comprises dans chaque langue. L'accueil renvoie au manuel de la langue choisie.
 5. Dans le dépôt du site : `python scripts/import_toolbox.py`, puis `python build.py`, vérifier et publier.
 
 ## Limites connues

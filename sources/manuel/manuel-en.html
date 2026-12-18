@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Data toolbox – User guide</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+
+<section class="couverture">
+  <div class="haut">
+    <p class="titre">Data toolbox</p>
+    <p class="sous">User guide · version {{VERSION}}</p>
+    <ul class="outils">
+      <li><b>Ontology viewer</b>: read an RDF ontology (TTL, OWL, RDF).</li>
+      <li><b>Catalogue viewer</b>: read a glossary or catalogue exported from OpenMetadata as CSV.</li>
+      <li><b>Data dictionary → OpenMetadata</b>: describe a database and load it into OpenMetadata.</li>
+    </ul>
+  </div>
+  <div class="bas">
+    <p>Tools provided free of charge by olivier-bouchez.com, developed with the help of AI (Claude). Prototype, not official: use them as they are, without support or scheduled maintenance. Check the results before you rely on them.</p>
+    <p>The files you open stay on your computer. Open source code (MIT licence) on GitHub.</p>
+    <p>Online toolbox: <a href="https://olivier-bouchez.com/outils/toolbox/?lang=en">olivier-bouchez.com/outils/toolbox</a> · Guide of {{DATE}}</p>
+  </div>
+</section>
+
+<h1 class="page" id="sommaire">Contents</h1>
+<ol class="sommaire">
+  <li><a href="#presentation">1. Overview</a></li>
+  <li><a href="#utiliser">2. Three ways to use the toolbox</a></li>
+  <li><a href="#edge">3. Install the app with Microsoft Edge</a></li>
+  <li><a href="#installateur">4. Install the Windows app (installer)</a></li>
+  <li><a href="#maj">5. Updates</a></li>
+  <li><a href="#ontologie">6. Ontology viewer</a>
+    <ul><li>Case 1: explore an ontology you received</li><li>Case 2: find the link between two concepts</li><li>Case 3: group the ontology by business domain</li><li>Case 4: share a view</li></ul></li>
+  <li><a href="#catalogue">7. Catalogue viewer</a>
+    <ul><li>Case 1: read a glossary exported from OpenMetadata</li><li>Case 2: check the translations</li><li>Case 3: start a bilingual glossary</li><li>Case 4: read another CSV file</li></ul></li>
+  <li><a href="#dictionnaire">8. Data dictionary → OpenMetadata</a>
+    <ul><li>Case 1: describe a new database with the Excel template</li><li>Case 2: fix the errors</li><li>Case 3: load the description into OpenMetadata</li><li>Case 4: start from the database's column list</li></ul></li>
+  <li><a href="#formats">9. File formats at a glance</a></li>
+  <li><a href="#limites">10. Privacy, limits and licence</a></li>
+</ol>
+
+<h1 class="page" id="presentation">1. Overview</h1>
+<p>The toolbox brings together three tools for data governance. They help you <b>read</b>, <b>check</b> and <b>prepare</b> descriptions of data: an ontology, a glossary, the structure of a database.</p>
+<figure><img src="{{accueil}}" alt=""><figcaption>The toolbox home page: the three tools and two complete examples.</figcaption></figure>
+<ul>
+  <li><b>No account, no server.</b> Everything happens in your browser or in the Windows app. The files you open never leave your computer. The only exception is sending directly to OpenMetadata (chapter 8), which you start yourself.</li>
+  <li><b>Four interface languages</b>: French, Dutch, English and German. Choose the language with the <b class="btn">FR</b> <b class="btn">NL</b> <b class="btn">EN</b> <b class="btn">DE</b> buttons at the top of the page.</li>
+  <li><b>Ready-to-use examples</b>: a (fictitious) lending library and open data from Statbel. They let you try each tool without a file of your own.</li>
+  <li><b>Prototype.</b> These tools are not official products. Always check the results before you rely on them.</li>
+</ul>
+
+<h1 id="utiliser">2. Three ways to use the toolbox</h1>
+<table>
+  <tr><th></th><th>In the browser</th><th>App installed with Edge</th><th>Windows app</th></tr>
+  <tr><td><b>Installation</b></td><td>None</td><td>One click in Edge</td><td>Installer (117 MB), no administrator rights</td></tr>
+  <tr><td><b>Works offline</b></td><td>Yes, after a first visit</td><td>Yes</td><td>Yes</td></tr>
+  <tr><td><b>Updates</b></td><td>Automatic</td><td>Automatic</td><td>Pages automatic; a new installer only when the app asks for it</td></tr>
+  <tr><td><b>Open a file by double-click</b></td><td>No</td><td>No</td><td>Yes (.ttl, .nt, .trig, .n3; “Open with” for .owl, .rdf and .csv)</td></tr>
+  <tr><td><b>Send directly to OpenMetadata (API)</b></td><td>No</td><td>No</td><td>Yes</td></tr>
+  <tr><td><b>For whom?</b></td><td>A trial, occasional use</td><td>Regular use, with nothing heavy to install</td><td>Daily use, sending to OpenMetadata</td></tr>
+</table>
+<p>To use it in the browser, just open <a href="https://olivier-bouchez.com/outils/toolbox/?lang=en">https://olivier-bouchez.com/outils/toolbox/?lang=en</a>. Replace <code>en</code> with <code>fr</code>, <code>nl</code> or <code>de</code> for another language.</p>
+<div class="note">All three ways show exactly the same tools. You can start in the browser and install later.</div>
+
+<h1 class="page" id="edge">3. Install the app with Microsoft Edge</h1>
+<p>Edge can install the toolbox as an app: it gets its own window and its own icon in the Start menu, and it works without Internet. Nothing is installed in Windows except a shortcut: Edge runs the app.</p>
+<h2>Install</h2>
+<ol>
+  <li>Open Microsoft Edge and go to <a href="https://olivier-bouchez.com/outils/toolbox/?lang=en">olivier-bouchez.com/outils/toolbox</a>.</li>
+  <li>Wait until the page has fully loaded (a few seconds).</li>
+  <li>Click the <b>App available</b> icon on the right of the address bar.<br>
+      If it does not appear: menu <b class="btn">…</b> (Settings and more) › <b>Apps</b> › <b>Install this site as an app</b>.</li>
+  <li>Confirm with <b class="btn">Install</b>.</li>
+  <li>Edge then offers to pin the app to the taskbar, the Start menu or the desktop: tick what suits you.</li>
+</ol>
+<p>The toolbox then opens in its own window. You will find it in the Start menu under the name <b>Toolbox données</b>.</p>
+<div class="note">The <b class="btn">Install the app</b> button on the home page does the same when the browser allows it. Google Chrome works the same way (install icon in the address bar).</div>
+<h2>Use offline</h2>
+<p>When first opened, the app keeps a copy of all its files on the computer. After that, it opens even without a connection. The examples remain available.</p>
+<h2>Uninstall</h2>
+<ul>
+  <li>In Edge, open the page <code>edge://apps</code>, then choose <b>Uninstall</b> under Toolbox données;</li>
+  <li>or in Windows: <b>Settings › Apps › Installed apps</b>, Toolbox données, <b>Uninstall</b>.</li>
+</ul>
+
+<h1 id="installateur">4. Install the Windows app (installer)</h1>
+<p>The Windows app contains the whole toolbox. In addition, it opens files by double-click and can send a description directly to OpenMetadata.</p>
+<h2>Download</h2>
+<ol>
+  <li>On the toolbox home page, click <b class="btn">⤓ Download for Windows</b>. The file is called <code>Toolbox-donnees-Setup-{{INSTALLATEUR}}.exe</code> (about 117 MB) and comes from GitHub.</li>
+  <li>Optional, to check that the file is intact: in PowerShell, in the Downloads folder, type <code>Get-FileHash Toolbox-donnees-Setup-{{INSTALLATEUR}}.exe</code>. The result must be the hash shown on the home page.</li>
+</ol>
+<h2>Install</h2>
+<ol>
+  <li>Double-click the downloaded file.</li>
+  <li>Windows may show <b>“Windows protected your PC”</b>, because the installer has no paid signature. Click <b>More info</b>, check that the file is indeed <code>Toolbox-donnees-Setup-{{INSTALLATEUR}}.exe</code>, then click <b class="btn">Run anyway</b>.</li>
+  <li>Follow the wizard. Choose the options (their names are in French):
+    <ul><li><b>Raccourci sur le Bureau</b> (desktop shortcut, ticked by default);</li>
+    <li><b>Ouvrir les fichiers .ttl par double-clic</b> (open .ttl files by double-click, not ticked by default): tick it if you want <code>.ttl</code>, <code>.nt</code>, <code>.trig</code> and <code>.n3</code> files to open directly in the toolbox.</li></ul>
+    Then choose the folder (suggested: <code>%LOCALAPPDATA%\Programs\Toolbox donnees</code>) and click <b class="btn">Install</b>.</li>
+  <li>At the end, leave the box that starts the app ticked.</li>
+</ol>
+<div class="note">The app is installed for your account only: no administrator rights are needed. An older version already installed is simply replaced.</div>
+<h2>Open files</h2>
+<p>The menus of the Windows app are in French; the English meaning is given in brackets.</p>
+<ul>
+  <li><b>Double-click</b> a <code>.ttl</code>, <code>.nt</code>, <code>.trig</code> or <code>.n3</code> file, if you ticked the option during installation: it opens in the ontology viewer.</li>
+  <li><b>Right-click › Open with › Toolbox données</b>: for all these files, and also <code>.owl</code> and <code>.rdf</code> (ontology viewer) and <code>.csv</code> (catalogue viewer). Your CSV files still open in Excel by default.</li>
+  <li>Menu <b>Fichier › Ouvrir…</b> (File › Open, <code>Ctrl+O</code>), or drag and drop a file onto the window.</li>
+  <li>Menu <b>Affichage</b> (View): direct access to the three tools.</li>
+  <li>Menu <b>Aide</b> (Help): this guide, checking for an update, the licences.</li>
+</ul>
+<h2>Uninstall</h2>
+<p><b>Settings › Apps › Installed apps</b>, Toolbox données, <b>Uninstall</b>. The updated pages, kept in <code>%APPDATA%\Toolbox données</code>, can then be deleted.</p>
+
+<h1 class="page" id="maj">5. Updates</h1>
+<p>When a new version is published, the toolbox updates itself, whichever way you use it:</p>
+<ul>
+  <li><b>Browser and Edge app</b>: the new version downloads in the background, when the toolbox opens and then every hour.</li>
+  <li><b>Windows app</b>: at start-up, then every 6 hours, the app checks olivier-bouchez.com for new pages. It downloads them, checks their digital fingerprint (hash), then uses them. Menu <b>Aide › Rechercher une mise à jour</b> (Help › Check for an update) checks right away.</li>
+</ul>
+<p>Then:</p>
+<ul>
+  <li>if you have not done anything on the page yet, it reloads by itself;</li>
+  <li>if you are working on a file, a banner lets you choose when. Nothing is lost without your consent. In the Windows app, a file opened by double-click is opened again after the reload.</li>
+</ul>
+<figure class="petit"><img src="{{bandeau}}" alt=""><figcaption>The update banner. “Later” closes it; the new version will be used the next time the toolbox opens.</figcaption></figure>
+<div class="note">Without an Internet connection, nothing changes: the toolbox carries on with the version it has. Rarely, a new version needs a new Windows installer; “Check for an update” tells you so.</div>
+
+<h1 class="page" id="ontologie">6. Ontology viewer</h1>
+<h2>What the tool does</h2>
+<p>An ontology describes the concepts of a domain and the links between them: for example, a <i>loan</i> concerns a <i>copy</i> and a <i>member</i>. The viewer shows an RDF ontology in a readable way, without specialised software:</p>
+<ul>
+  <li>a <b>tree</b> by domain, entity, attribute and relation, or by class;</li>
+  <li>a <b>graph</b> of the relations, which you can move, enlarge and export as an image;</li>
+  <li>a <b>detail card</b> for each item: labels and definitions in FR, NL, DE and EN, incoming and outgoing relations;</li>
+  <li>the <b>SKOS value lists</b> and the <b>properties</b>;</li>
+  <li><b>search</b> by label, code or address (IRI), and the shortest <b>path</b> between two concepts.</li>
+</ul>
+<h2>Accepted files</h2>
+<table>
+  <tr><th>Format</th><th>Extensions</th><th>Note</th></tr>
+  <tr><td>Turtle</td><td><code>.ttl</code></td><td>The most common format.</td></tr>
+  <tr><td>RDF/XML (OWL)</td><td><code>.owl</code>, <code>.rdf</code>, <code>.xml</code></td><td>Protégé's default save format.</td></tr>
+  <tr><td>N-Triples, TriG, N3</td><td><code>.nt</code>, <code>.trig</code>, <code>.n3</code></td><td></td></tr>
+  <tr><td>Business domains</td><td><code>.csv</code></td><td>Optional: groups the entities by domain (case 3).</td></tr>
+</table>
+<p>The OWL, RDFS and SKOS vocabularies are recognised. The OWL/XML and Manchester formats (<code>.owx</code>, <code>.omn</code>) are not read: in Protégé, use <b>File › Save as…</b>, then choose <b>RDF/XML</b> or <b>Turtle</b>.</p>
+<h2>Load a file</h2>
+<ul>
+  <li>the <b class="btn">Open an ontology…</b> button;</li>
+  <li>or drag and drop the file onto the page;</li>
+  <li>or, in the Windows app, double-click the file;</li>
+  <li>to try it out: <b class="btn">Menu</b> › <b>Example: lending library (fictitious)</b>.</li>
+</ul>
+<p>The last file opened is kept on your computer for next time. <b>Menu › Forget the file stored on this device</b> deletes it.</p>
+
+<div class="cas">
+<h3>Case 1: explore an ontology you received</h3>
+<p class="but">You receive a <code>.ttl</code> file and want to understand quickly what it describes.</p>
+<ol>
+  <li>Open the file. The grey line under the header summarises the content: number of domains, classes, attributes, relations and lists.</li>
+  <li><b>Domains</b> tab: expand a domain (▶) to see its entities, then an entity to see its attributes (green dots) and its relations (purple dots).</li>
+  <li>Click an item: its detail card appears on the right, with its labels and definitions in the four languages, and its relations.</li>
+  <li>In the graph: <b>click</b> = detail, <b>double-click</b> = show the neighbours, <b>drag</b> = move, <b>wheel</b> = zoom.</li>
+  <li>Change the language of the labels with the <b class="btn">EN</b> list at the top. A label in <i>italics</i> is missing in the chosen language; the <b>MT</b> badge flags a machine translation to be validated.</li>
+</ol>
+<figure><img src="{{onto-detail}}" alt=""><figcaption>The “Loan” entity of the example: tree on the left, graph in the middle, detail card on the right.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Case 2: find the link between two concepts</h3>
+<p class="but">How is a member linked to a document?</p>
+<ol>
+  <li>Click <b class="btn">Path…</b> at the top of the page.</li>
+  <li>In <b>From</b>, type <code>Member</code>; in <b>To</b>, type <code>Document</code>. Choose from the list offered if several objects match.</li>
+  <li>Click <b class="btn">Search</b>. The shortest path appears, step by step. If several paths have the same length, they are all listed.</li>
+  <li><b class="btn">Show in graph</b> draws this path.</li>
+</ol>
+<p>From an item's detail card, the <b>Path from here</b> and <b>Path to here</b> buttons fill in the search for you. A “weak link” means two objects connected only through a shared grouping (same domain, same list).</p>
+<figure><img src="{{onto-chemin}}" alt=""><figcaption>The path between “Member” and “Document”.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Case 3: group the ontology by business domain</h3>
+<p class="but">The ontology does not say which business domain each entity belongs to: you want to group them.</p>
+<ol>
+  <li><b class="btn">Menu</b> › <b>Download domains (CSV)</b>: you get the file of the current domains, to use as a template.</li>
+  <li>Open it in Excel. One row per domain. Columns: <code>id</code> (short code), <code>libelle_fr</code>, <code>libelle_nl</code>, <code>libelle_de</code>, <code>libelle_en</code> (labels), <code>definition_fr</code>…, <code>listes</code> and <code>entites</code> (codes of the domain's lists and entities, separated by spaces).</li>
+  <li>Save as CSV, then <b class="btn">Menu</b> › <b>Load a domains file (CSV)…</b></li>
+  <li>The <b>Domains</b> tab and the graph's <b class="btn">Domains overview</b> follow your grouping. Entities without a domain appear under <b>Unclassified</b>.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Case 4: share a view</h3>
+<p class="but">You want to show part of the ontology in a presentation.</p>
+<ol>
+  <li><b class="btn">Clear</b> the graph, then click the useful items and choose <b>Add to graph</b> in their detail card; or double-click a node to add its neighbours.</li>
+  <li><b class="btn">Relations shown</b>: untick the relation types that clutter the view. <b class="btn">Re-layout</b> and <b class="btn">Spread nodes</b> improve the layout.</li>
+  <li><b class="btn">PNG image</b> saves the graph as it is displayed.</li>
+</ol>
+</div>
+
+<h1 class="page" id="catalogue">7. Catalogue viewer</h1>
+<h2>What the tool does</h2>
+<p>The catalogue viewer shows a glossary or catalogue exported from OpenMetadata as a tree, in four languages:</p>
+<ul>
+  <li>a <b>tree</b> of the terms, with their status (Approved, Draft…);</li>
+  <li>the <b>detail card</b> of each term: language versions side by side, master language, synonyms, children, all the columns;</li>
+  <li>the <b>translation coverage</b> per language;</li>
+  <li>a <b>search</b> across all languages;</li>
+  <li><b>CSV templates</b>, empty or with an example, to prepare a glossary.</li>
+</ul>
+<figure><img src="{{cat-fiche}}" alt=""><figcaption>The term “Loan”: the French version is the master; the translation status of each language is shown.</figcaption></figure>
+<h2>Accepted files</h2>
+<ul>
+  <li><b>CSV export of an OpenMetadata glossary</b>: columns <code>parent</code>, <code>name*</code>, <code>displayName</code>, <code>description</code>, <code>synonyms</code>, <code>glossaryStatus</code>, <code>extension</code>… The custom properties per language (<code>TermFR</code>, <code>DisplayNameNL</code>, <code>DescriptionEN</code>, <code>LangueMaitre</code>…) are read from the <code>extension</code> column.</li>
+  <li><b>Any other CSV file</b> (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>): choose the columns to use in the settings (case 4).</li>
+  <li>The delimiter (comma, semicolon, tab) and the encoding (UTF-8, Windows-1252) are detected automatically.</li>
+</ul>
+<h2>Load a file</h2>
+<ul>
+  <li><b class="btn">File ▾</b> › <b>Open a CSV file…</b>, or drag and drop the file onto the page;</li>
+  <li>in the Windows app: right-click the file › <b>Open with › Toolbox données</b>;</li>
+  <li>to try it out: on the home page, Examples section, <b>Catalogue</b> link.</li>
+</ul>
+
+<div class="cas">
+<h3>Case 1: read a glossary exported from OpenMetadata</h3>
+<p class="but">You want to review a glossary without browsing OpenMetadata page by page.</p>
+<ol>
+  <li>In OpenMetadata, open the glossary and use the <b>Export</b> action: you get a CSV file.</li>
+  <li>In the viewer: <b class="btn">File ▾</b> › <b>Open a CSV file…</b> and choose this file.</li>
+  <li><b class="btn">Expand all</b> shows the whole tree. Click a term to see its detail card.</li>
+  <li>Choose the <b>content language</b>: <b class="btn">FR</b>, <b class="btn">NL</b>, <b class="btn">EN</b>, <b class="btn">DE</b>, or <b class="btn">Master</b> to show each term in its master language.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Case 2: check the translations</h3>
+<p class="but">Before publishing a glossary, you want to know which terms are not translated.</p>
+<ol>
+  <li>Open the glossary. The <b>Label coverage</b> line shows, for each language, the share of terms that have a label.</li>
+  <li>Click the bar of a language: the tree then shows only the terms without a version in that language.</li>
+  <li>In a detail card, a <i>missing</i> box flags an absent version; if the chosen language is missing, the master language is shown with an orange badge.</li>
+  <li>The <b>StatutTraduction</b> (translation status) line of the card gives the state of each translation (proposed, validated…).</li>
+</ol>
+<figure><img src="{{cat-exemple}}" alt=""><figcaption>Label coverage: 100% in FR, NL and EN; 80% in DE.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Case 3: start a bilingual glossary</h3>
+<p class="but">You need to create an FR / NL glossary to import into OpenMetadata afterwards.</p>
+<ol>
+  <li><b class="btn">File ▾</b> › <b>Download a CSV template with example</b> (or the <b>empty</b> one).</li>
+  <li>Open it in Excel. One row per term. The <code>parent</code> column holds the path of the parent term, separated by dots (for example <code>Bibliotheque.Circulation</code>); empty for a top-level term.</li>
+  <li>Fill in the FR and NL versions in the <code>extension</code> column, in the form <code>TermFR:…;DescriptionFR:…;TermNL:…</code>, as in the example.</li>
+  <li>Save as <b>CSV UTF-8</b>, then open the file again in the viewer to check the tree and the coverage.</li>
+  <li>Import the file into OpenMetadata from the glossary page (<b>Import</b> action). The custom properties (TermFR…) must already exist in OpenMetadata.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Case 4: read another CSV file</h3>
+<p class="but">Your list of terms does not come from OpenMetadata.</p>
+<ol>
+  <li>Open the file, then expand <b>Reading and hierarchy settings</b>.</li>
+  <li>Choose the <b>Hierarchy</b>: dotted path (OpenMetadata format), identifier of another row, level columns (for example Domain then Sub-domain), or flat list.</li>
+  <li>Choose the column for the name, the label, the description and, if there is one, the master language. The display updates at once.</li>
+  <li><b class="btn">File ▾</b> › <b>Export the displayed catalogue (CSV)</b> produces a file in OpenMetadata format.</li>
+</ol>
+</div>
+
+<h1 class="page" id="dictionnaire">8. Data dictionary → OpenMetadata</h1>
+<h2>What the tool does</h2>
+<p>A data dictionary describes a database: its schemas, tables and columns, the links between tables and where the data comes from. The tool:</p>
+<ul>
+  <li><b>shows</b> the description: an overview of the schemas, then each table and its columns, the keys and the lineage;</li>
+  <li><b>checks</b> the content: blocking errors and warnings, with the sheet and Excel row to correct;</li>
+  <li><b>prepares the import</b> into OpenMetadata: one CSV file per schema, a script, or direct sending (Windows app);</li>
+  <li>can also <b>read</b> a database already described in OpenMetadata and <b>save it as Excel</b>.</li>
+</ul>
+<p>French and Dutch are on an equal footing: each name and each description has a <code>_fr</code> column and a <code>_nl</code> column.</p>
+<figure><img src="{{dico-exemple}}" alt=""><figcaption>The library example: two schemas, six tables, their links and where the data comes from.</figcaption></figure>
+<h2>Accepted files</h2>
+<ul>
+  <li><b>The tool's Excel template</b> (<code>.xlsx</code>), <b class="btn">Excel template (FR / NL)</b> button. It contains instructions (LISEZ MOI - LEES MIJ - READ ME sheet), a guide to every column, and explanations in FR and NL on each sheet.</li>
+  <li><b>The same sheets as CSV</b>: <code>Parameters.csv</code>, <code>Schemas.csv</code>, <code>Tables.csv</code>, <code>Columns.csv</code>, <code>Relations.csv</code>, <code>Lineage.csv</code>, selected together.</li>
+  <li><b>A plain list of columns</b> in Excel or CSV, for example the export of a database's system catalogue (case 4).</li>
+  <li>Other workbooks: <code>.xlsm</code>, <code>.xls</code>, <code>.ods</code>. The headers can be in English, French or Dutch.</li>
+</ul>
+<h2>Load a file</h2>
+<p><b class="btn">Open a file…</b> or drag and drop the file onto the page. <b class="btn">Example</b> loads the fictitious library.</p>
+
+<div class="cas">
+<h3>Case 1: describe a new database with the Excel template</h3>
+<p class="but">You need to document a database that is not in OpenMetadata yet.</p>
+<ol>
+  <li>Click <b class="btn">Excel template (FR / NL)</b> and save the workbook under a new name.</li>
+  <li>Read the <b>LISEZ MOI - LEES MIJ - READ ME</b> sheet. The <b>GUIDE</b> sheet explains each column, with an example.</li>
+  <li><b>Parameters</b> sheet: fill in at least <code>SERVICE</code> and <code>DATABASE</code> (codes made of unaccented letters, digits and _).</li>
+  <li>Then fill in <b>Schemas</b>, then <b>Tables</b>, then <b>Columns</b>, below the header row. A golden header marked * is required. The drop-down lists offer the allowed values (data types, Y/N…).</li>
+  <li><b>Relations</b> and <b>Lineage</b> are optional: complete them later if needed.</li>
+  <li>Save, then open the workbook in the tool. The <b>Structure</b> tab shows the result; click a table to see its columns.</li>
+</ol>
+<figure><img src="{{dico-table}}" alt=""><figcaption>A table of the example: columns, types, keys and linked tables.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Case 2: fix the errors</h3>
+<p class="but">The workbook contains mistakes: the tool tells you where.</p>
+<ol>
+  <li>Open the workbook. The number shown next to the <b>Check</b> tab gives the problems found.</li>
+  <li>In <b>Check</b>, each row gives the severity, the sheet, the Excel row number and the message.</li>
+  <li><b>Blocking error</b>: must be fixed, otherwise no import file is produced (for example an unknown schema, a space in a code). <b>Warning</b>: to be checked, but the import remains possible (for example a missing Dutch name).</li>
+  <li>Fix it in Excel, save, then open the file again in the tool. <b class="btn">Download the report (CSV)</b> lets you share the list.</li>
+</ol>
+<figure><img src="{{dico-erreurs}}" alt=""><figcaption>Two blocking errors (misspelt schema, space in a column name) and a warning.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Case 3: load the description into OpenMetadata</h3>
+<p class="but">The check no longer reports a blocking error: you want to see the database in OpenMetadata.</p>
+<p><b>Method A, the simplest: CSV import</b> (<b>To OpenMetadata</b> tab)</p>
+<ol>
+  <li>Enter the address of your OpenMetadata, for example <code>https://openmetadata.example.org</code>.</li>
+  <li>The first time, sign in to OpenMetadata and create the service (type <i>Custom Database</i>) and the database, with the codes from the Parameters sheet.</li>
+  <li>Download the <code>OM-import_&lt;SCHEMA&gt;.csv</code> file of each schema.</li>
+  <li><b class="btn">Open the import page ↗</b>, drop the file, check the preview shown by OpenMetadata, then confirm.</li>
+</ol>
+<p>The CSV import does not carry the keys, the required flag or the lineage. To load everything: <b>Load everything with a script</b>. Copy the script and paste it into the console (F12) of the OpenMetadata tab where you are signed in. It first runs as a dry run: replace <code>true</code> with <code>false</code> on the last line to send for real.</p>
+<p><b>Method B: API connection</b> (Windows app only)</p>
+<ol>
+  <li>Ask the team that runs OpenMetadata for an API key (token), and for CORS permission for the app.</li>
+  <li>Paste the key, then <b class="btn">Test the connection</b>. The key is kept in memory for the session only; it is not written to any file.</li>
+  <li><b class="btn">1. Dry run</b>, then <b class="btn">2. Send</b>. Objects with the same name are updated.</li>
+</ol>
+<div class="attention">Try it on a test OpenMetadata first. This prototype has not been validated on every version of OpenMetadata.</div>
+<figure><img src="{{dico-om}}" alt=""><figcaption>The “To OpenMetadata” tab: method A step by step.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Case 4: start from the database's column list</h3>
+<p class="but">The database already exists: you do not want to retype its tables and columns.</p>
+<ol>
+  <li>Ask the database administrator for an export of the column list, in Excel or CSV: one row per column, with at least the table, the column and the type (for example a query on the system catalogue <code>INFORMATION_SCHEMA.COLUMNS</code>).</li>
+  <li>Open this file in the tool. The <b>Column list recognised</b> window suggests how the columns match: check it.</li>
+  <li>Enter the name of the service, the database, the default schema if the list has none, and the <b>language of the descriptions</b> (FR, NL, or other).</li>
+  <li><b class="btn">Continue</b>: the structure appears. <b class="btn">Save as Excel</b> produces a workbook in the template's format, to complete with the FR and NL names and descriptions.</li>
+</ol>
+</div>
+
+<h1 class="page" id="formats">9. File formats at a glance</h1>
+<table>
+  <tr><th>Tool</th><th>Accepted files</th><th>Files produced</th></tr>
+  <tr><td>Ontology viewer</td><td><code>.ttl</code>, <code>.owl</code>, <code>.rdf</code>, <code>.xml</code>, <code>.nt</code>, <code>.trig</code>, <code>.n3</code>; domains as <code>.csv</code></td><td>PNG image of the graph; domains file (CSV)</td></tr>
+  <tr><td>Catalogue viewer</td><td><code>.csv</code>, <code>.tsv</code>, <code>.txt</code> (OpenMetadata glossary export or any CSV)</td><td>CSV templates; displayed catalogue as CSV; default catalogue (<code>.js</code>)</td></tr>
+  <tr><td>Data dictionary</td><td><code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, <code>.ods</code>, <code>.csv</code>, <code>.tsv</code>, <code>.txt</code></td><td>FR / NL Excel template; dictionary as Excel; check report (CSV); OpenMetadata import files (CSV); script and JSON batch</td></tr>
+</table>
+<h2>Good practice</h2>
+<ul>
+  <li>Save CSV files as <b>UTF-8</b> (Excel: “CSV UTF-8”) to keep accented characters.</li>
+  <li>Technical codes: unaccented letters, digits and <code>_</code>, no spaces. Keep them stable: a renamed code creates a new object in OpenMetadata.</li>
+  <li>Describe the structure, never the data: no names of people or real values in the examples and descriptions.</li>
+</ul>
+
+<h1 id="limites">10. Privacy, limits and licence</h1>
+<ul>
+  <li><b>Your files stay on your computer.</b> They are read by the browser or the app, never sent over the Internet. The toolbox contains no tracking and no advertising.</li>
+  <li><b>One exception</b>: sending directly to OpenMetadata (chapter 8, method B), which you start yourself, to the address you enter.</li>
+  <li><b>Files downloaded from the tool</b> (Excel, CSV, report, script) contain the names of your database or glossary. Check them before sharing them.</li>
+  <li><b>Prototype</b>: tools provided as they are, without support or scheduled maintenance. Check the results before you rely on them.</li>
+  <li><b>Licence</b>: open source software under the MIT licence. Libraries used: N3.js (MIT), SheetJS (Apache 2.0), Electron (MIT) for the Windows app. The code is on GitHub.</li>
+  <li><b>Contact</b>: for an adaptation to your organisation, go through <a href="https://olivier-bouchez.com/">olivier-bouchez.com</a>.</li>
+</ul>
+</body>
+</html>

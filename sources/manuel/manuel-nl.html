@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Datatoolbox – Gebruikershandleiding</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+
+<section class="couverture">
+  <div class="haut">
+    <p class="titre">Datatoolbox</p>
+    <p class="sous">Gebruikershandleiding · versie {{VERSION}}</p>
+    <ul class="outils">
+      <li><b>Ontologieviewer</b>: een RDF-ontologie lezen (TTL, OWL, RDF).</li>
+      <li><b>Catalogusviewer</b>: een woordenlijst of catalogus lezen die als CSV uit OpenMetadata is geëxporteerd.</li>
+      <li><b>Gegevenswoordenboek → OpenMetadata</b>: een databank beschrijven en in OpenMetadata laden.</li>
+    </ul>
+  </div>
+  <div class="bas">
+    <p>Hulpmiddelen gratis aangeboden door olivier-bouchez.com, ontwikkeld met behulp van AI (Claude). Prototype, niet officieel: te gebruiken zoals ze zijn, zonder ondersteuning of gepland onderhoud. Controleer de resultaten voordat u ze gebruikt.</p>
+    <p>De bestanden die u opent, blijven op uw computer. Vrije broncode (MIT-licentie) op GitHub.</p>
+    <p>Online toolbox: <a href="https://olivier-bouchez.com/outils/toolbox/?lang=nl">olivier-bouchez.com/outils/toolbox</a> · Handleiding van {{DATE}}</p>
+  </div>
+</section>
+
+<h1 class="page" id="sommaire">Inhoud</h1>
+<ol class="sommaire">
+  <li><a href="#presentation">1. Voorstelling</a></li>
+  <li><a href="#utiliser">2. Drie manieren om de toolbox te gebruiken</a></li>
+  <li><a href="#edge">3. De app installeren met Microsoft Edge</a></li>
+  <li><a href="#installateur">4. De Windows-app installeren (installatieprogramma)</a></li>
+  <li><a href="#maj">5. Updates</a></li>
+  <li><a href="#ontologie">6. Ontologieviewer</a>
+    <ul><li>Geval 1: een ontvangen ontologie verkennen</li><li>Geval 2: het verband tussen twee begrippen vinden</li><li>Geval 3: de ontologie indelen per bedrijfsdomein</li><li>Geval 4: een weergave delen</li></ul></li>
+  <li><a href="#catalogue">7. Catalogusviewer</a>
+    <ul><li>Geval 1: een woordenlijst lezen die uit OpenMetadata is geëxporteerd</li><li>Geval 2: de vertalingen controleren</li><li>Geval 3: een tweetalige woordenlijst starten</li><li>Geval 4: een ander CSV-bestand lezen</li></ul></li>
+  <li><a href="#dictionnaire">8. Gegevenswoordenboek → OpenMetadata</a>
+    <ul><li>Geval 1: een nieuwe databank beschrijven met het Excel-sjabloon</li><li>Geval 2: de fouten verbeteren</li><li>Geval 3: de beschrijving in OpenMetadata laden</li><li>Geval 4: vertrekken van de kolommenlijst van de databank</li></ul></li>
+  <li><a href="#formats">9. Overzicht van de formaten</a></li>
+  <li><a href="#limites">10. Privacy, beperkingen en licentie</a></li>
+</ol>
+
+<h1 class="page" id="presentation">1. Voorstelling</h1>
+<p>De toolbox brengt drie hulpmiddelen voor data governance samen. Ze dienen om beschrijvingen van gegevens te <b>lezen</b>, te <b>controleren</b> en <b>voor te bereiden</b>: een ontologie, een woordenlijst, de structuur van een databank.</p>
+<figure><img src="{{accueil}}" alt=""><figcaption>De startpagina van de toolbox: de drie hulpmiddelen en twee volledige voorbeelden.</figcaption></figure>
+<ul>
+  <li><b>Geen account, geen server.</b> Alles gebeurt in uw browser of in de Windows-app. De bestanden die u opent, verlaten uw computer niet. Enige uitzondering: het rechtstreeks versturen naar OpenMetadata (hoofdstuk 8), dat u zelf start.</li>
+  <li><b>Vier interfacetalen</b>: Frans, Nederlands, Engels en Duits. Kies de taal met de knoppen <b class="btn">FR</b> <b class="btn">NL</b> <b class="btn">EN</b> <b class="btn">DE</b> bovenaan de pagina.</li>
+  <li><b>Kant-en-klare voorbeelden</b>: een (fictieve) uitleenbibliotheek en open data van Statbel. Zo leert u elk hulpmiddel kennen zonder eigen bestand.</li>
+  <li><b>Prototype.</b> Deze hulpmiddelen zijn geen officiële producten. Controleer altijd de resultaten voordat u ze gebruikt.</li>
+</ul>
+
+<h1 id="utiliser">2. Drie manieren om de toolbox te gebruiken</h1>
+<table>
+  <tr><th></th><th>In de browser</th><th>App geïnstalleerd met Edge</th><th>Windows-app</th></tr>
+  <tr><td><b>Installatie</b></td><td>Geen</td><td>Eén klik in Edge</td><td>Installatieprogramma (117 MB), zonder beheerdersrechten</td></tr>
+  <tr><td><b>Werkt offline</b></td><td>Ja, na een eerste bezoek</td><td>Ja</td><td>Ja</td></tr>
+  <tr><td><b>Updates</b></td><td>Automatisch</td><td>Automatisch</td><td>Pagina's automatisch; een nieuw installatieprogramma alleen als de app erom vraagt</td></tr>
+  <tr><td><b>Een bestand openen door te dubbelklikken</b></td><td>Nee</td><td>Nee</td><td>Ja (.ttl, .nt, .trig, .n3; “Openen met” voor .owl, .rdf en .csv)</td></tr>
+  <tr><td><b>Rechtstreeks naar OpenMetadata versturen (API)</b></td><td>Nee</td><td>Nee</td><td>Ja</td></tr>
+  <tr><td><b>Voor wie?</b></td><td>Een test, occasioneel gebruik</td><td>Regelmatig gebruik, zonder iets zwaars te installeren</td><td>Dagelijks gebruik, versturen naar OpenMetadata</td></tr>
+</table>
+<p>Om de toolbox in de browser te gebruiken, opent u gewoon <a href="https://olivier-bouchez.com/outils/toolbox/?lang=nl">https://olivier-bouchez.com/outils/toolbox/?lang=nl</a>. Vervang <code>nl</code> door <code>fr</code>, <code>en</code> of <code>de</code> voor een andere taal.</p>
+<div class="note">De drie manieren tonen precies dezelfde hulpmiddelen. U kunt in de browser beginnen en later installeren.</div>
+
+<h1 class="page" id="edge">3. De app installeren met Microsoft Edge</h1>
+<p>Edge kan de toolbox als app installeren: ze krijgt een eigen venster en een eigen pictogram in het menu Start, en werkt zonder internet. Er wordt niets in Windows geïnstalleerd behalve een snelkoppeling: Edge laat de app werken.</p>
+<h2>Installeren</h2>
+<ol>
+  <li>Open Microsoft Edge en ga naar <a href="https://olivier-bouchez.com/outils/toolbox/?lang=nl">olivier-bouchez.com/outils/toolbox</a>.</li>
+  <li>Wacht tot de pagina volledig geladen is (enkele seconden).</li>
+  <li>Klik op het pictogram <b>App beschikbaar</b> rechts in de adresbalk.<br>
+      Verschijnt het niet: menu <b class="btn">…</b> (Instellingen en meer) › <b>Apps</b> › <b>Deze site installeren als een app</b>.</li>
+  <li>Bevestig met <b class="btn">Installeren</b>.</li>
+  <li>Edge stelt daarna voor om de app vast te maken aan de taakbalk, het menu Start of het bureaublad: vink aan wat u past.</li>
+</ol>
+<p>De toolbox opent dan in een eigen venster. U vindt ze terug in het menu Start onder de naam <b>Toolbox données</b>.</p>
+<div class="note">De knop <b class="btn">App installeren</b> op de startpagina doet hetzelfde wanneer de browser het toelaat. Google Chrome werkt op dezelfde manier (installatiepictogram in de adresbalk).</div>
+<h2>Offline gebruiken</h2>
+<p>Bij de eerste opening bewaart de app een kopie van al haar bestanden op de computer. Daarna opent ze ook zonder verbinding. De voorbeelden blijven beschikbaar.</p>
+<h2>Verwijderen</h2>
+<ul>
+  <li>Open in Edge de pagina <code>edge://apps</code> en kies <b>Verwijderen</b> onder Toolbox données;</li>
+  <li>of in Windows: <b>Instellingen › Apps › Geïnstalleerde apps</b>, Toolbox données, <b>Verwijderen</b>.</li>
+</ul>
+
+<h1 id="installateur">4. De Windows-app installeren (installatieprogramma)</h1>
+<p>De Windows-app bevat de hele toolbox. Daarnaast kunt u bestanden openen door te dubbelklikken en een beschrijving rechtstreeks naar OpenMetadata versturen.</p>
+<h2>Downloaden</h2>
+<ol>
+  <li>Klik op de startpagina van de toolbox op <b class="btn">⤓ Downloaden voor Windows</b>. Het bestand heet <code>Toolbox-donnees-Setup-{{INSTALLATEUR}}.exe</code> (ongeveer 117 MB) en komt van GitHub.</li>
+  <li>Optioneel, om te controleren of het bestand intact is: typ in PowerShell, in de map Downloads, <code>Get-FileHash Toolbox-donnees-Setup-{{INSTALLATEUR}}.exe</code>. Het resultaat moet de controlesom zijn die op de startpagina staat.</li>
+</ol>
+<h2>Installeren</h2>
+<ol>
+  <li>Dubbelklik op het gedownloade bestand.</li>
+  <li>Windows kan <b>“Windows heeft uw pc beveiligd”</b> tonen, omdat het installatieprogramma geen betaalde handtekening heeft. Klik op <b>Meer informatie</b>, controleer dat het bestand wel degelijk <code>Toolbox-donnees-Setup-{{INSTALLATEUR}}.exe</code> is en klik dan op <b class="btn">Toch uitvoeren</b>.</li>
+  <li>Volg de wizard. Kies de opties (hun namen zijn in het Frans):
+    <ul><li><b>Raccourci sur le Bureau</b> (snelkoppeling op het bureaublad, standaard aangevinkt);</li>
+    <li><b>Ouvrir les fichiers .ttl par double-clic</b> (.ttl-bestanden openen door te dubbelklikken, standaard niet aangevinkt): vink dit aan als u wilt dat <code>.ttl</code>-, <code>.nt</code>-, <code>.trig</code>- en <code>.n3</code>-bestanden rechtstreeks in de toolbox openen.</li></ul>
+    Kies daarna de map (voorgesteld: <code>%LOCALAPPDATA%\Programs\Toolbox donnees</code>) en klik op <b class="btn">Installeren</b>.</li>
+  <li>Laat op het einde het vakje aangevinkt dat de app start.</li>
+</ol>
+<div class="note">De installatie gebeurt alleen voor uw account: er zijn geen beheerdersrechten nodig. Een oudere versie die al geïnstalleerd is, wordt gewoon vervangen.</div>
+<h2>Bestanden openen</h2>
+<p>De menu's van de Windows-app zijn in het Frans; de Nederlandse betekenis staat tussen haakjes.</p>
+<ul>
+  <li><b>Dubbelklik</b> op een <code>.ttl</code>-, <code>.nt</code>-, <code>.trig</code>- of <code>.n3</code>-bestand, als u de optie bij de installatie hebt aangevinkt: het opent in de ontologieviewer.</li>
+  <li><b>Rechtsklik › Openen met › Toolbox données</b>: voor al deze bestanden, en ook <code>.owl</code> en <code>.rdf</code> (ontologieviewer) en <code>.csv</code> (catalogusviewer). Uw CSV-bestanden blijven standaard in Excel openen.</li>
+  <li>Menu <b>Fichier › Ouvrir…</b> (Bestand › Openen, <code>Ctrl+O</code>), of sleep een bestand naar het venster.</li>
+  <li>Menu <b>Affichage</b> (Beeld): rechtstreekse toegang tot de drie hulpmiddelen.</li>
+  <li>Menu <b>Aide</b> (Help): deze handleiding, zoeken naar een update, de licenties.</li>
+</ul>
+<h2>Verwijderen</h2>
+<p><b>Instellingen › Apps › Geïnstalleerde apps</b>, Toolbox données, <b>Verwijderen</b>. De bijgewerkte pagina's, bewaard in <code>%APPDATA%\Toolbox données</code>, kunt u daarna verwijderen.</p>
+
+<h1 class="page" id="maj">5. Updates</h1>
+<p>Wanneer een nieuwe versie gepubliceerd wordt, werkt de toolbox zichzelf bij, op elk van de drie manieren:</p>
+<ul>
+  <li><b>Browser en Edge-app</b>: de nieuwe versie wordt op de achtergrond gedownload, bij het openen en daarna elk uur.</li>
+  <li><b>Windows-app</b>: bij het starten en daarna om de 6 uur kijkt de app op olivier-bouchez.com of er nieuwe pagina's zijn. Ze downloadt ze, controleert hun digitale vingerafdruk en gebruikt ze dan. Menu <b>Aide › Rechercher une mise à jour</b> (Help › Zoeken naar een update) controleert meteen.</li>
+</ul>
+<p>Daarna:</p>
+<ul>
+  <li>als u nog niets op de pagina gedaan hebt, laadt ze vanzelf opnieuw;</li>
+  <li>als u met een bestand bezig bent, laat een balk u het moment kiezen. Niets gaat verloren zonder uw akkoord. In de Windows-app wordt een bestand dat u met een dubbelklik opende, na het herladen opnieuw geopend.</li>
+</ul>
+<figure class="petit"><img src="{{bandeau}}" alt=""><figcaption>De updatebalk. “Later” sluit hem; de nieuwe versie wordt bij de volgende opening gebruikt.</figcaption></figure>
+<div class="note">Zonder internetverbinding verandert er niets: de toolbox werkt verder met de versie die ze heeft. Zelden vraagt een nieuwe versie een nieuw Windows-installatieprogramma; “Zoeken naar een update” meldt dat.</div>
+
+<h1 class="page" id="ontologie">6. Ontologieviewer</h1>
+<h2>Wat het hulpmiddel doet</h2>
+<p>Een ontologie beschrijft de begrippen van een domein en hun verbanden: zo betreft een <i>uitlening</i> een <i>exemplaar</i> en een <i>lid</i>. De viewer toont een RDF-ontologie op een leesbare manier, zonder gespecialiseerde software:</p>
+<ul>
+  <li>een <b>boom</b> per domein, entiteit, attribuut en relatie, of per klasse;</li>
+  <li>een <b>graaf</b> van de relaties, die u kunt verplaatsen, vergroten en als afbeelding exporteren;</li>
+  <li>een <b>fiche</b> per element: labels en definities in het FR, NL, DE en EN, inkomende en uitgaande relaties;</li>
+  <li>de <b>SKOS-waardelijsten</b> en de <b>eigenschappen</b>;</li>
+  <li><b>zoeken</b> op label, code of adres (IRI), en het kortste <b>pad</b> tussen twee begrippen.</li>
+</ul>
+<h2>Aanvaarde bestanden</h2>
+<table>
+  <tr><th>Formaat</th><th>Extensies</th><th>Opmerking</th></tr>
+  <tr><td>Turtle</td><td><code>.ttl</code></td><td>Het meest gebruikte formaat.</td></tr>
+  <tr><td>RDF/XML (OWL)</td><td><code>.owl</code>, <code>.rdf</code>, <code>.xml</code></td><td>Standaard opslagformaat van Protégé.</td></tr>
+  <tr><td>N-Triples, TriG, N3</td><td><code>.nt</code>, <code>.trig</code>, <code>.n3</code></td><td></td></tr>
+  <tr><td>Bedrijfsdomeinen</td><td><code>.csv</code></td><td>Optioneel: groepeert de entiteiten per domein (geval 3).</td></tr>
+</table>
+<p>De vocabulaires OWL, RDFS en SKOS worden herkend. De formaten OWL/XML en Manchester (<code>.owx</code>, <code>.omn</code>) worden niet gelezen: kies in Protégé <b>File › Save as…</b> en daarna <b>RDF/XML</b> of <b>Turtle</b>.</p>
+<h2>Een bestand laden</h2>
+<ul>
+  <li>knop <b class="btn">Ontologie openen…</b>;</li>
+  <li>of sleep het bestand naar de pagina;</li>
+  <li>of dubbelklik in de Windows-app op het bestand;</li>
+  <li>om te proberen: <b class="btn">Menu</b> › <b>Voorbeeld: uitleenbibliotheek (fictief)</b>.</li>
+</ul>
+<p>Het laatst geopende bestand wordt op uw computer bewaard voor de volgende keer. <b>Menu › Bewaard bestand op dit toestel vergeten</b> wist het.</p>
+
+<div class="cas">
+<h3>Geval 1: een ontvangen ontologie verkennen</h3>
+<p class="but">U ontvangt een <code>.ttl</code>-bestand en wilt snel begrijpen wat het beschrijft.</p>
+<ol>
+  <li>Open het bestand. De grijze regel onder de koptekst vat de inhoud samen: aantal domeinen, klassen, attributen, relaties en lijsten.</li>
+  <li>Tabblad <b>Domeinen</b>: klap een domein open (▶) om zijn entiteiten te zien, en dan een entiteit om haar attributen (groene punten) en relaties (paarse punten) te zien.</li>
+  <li>Klik op een element: zijn fiche verschijnt rechts, met de labels en definities in de vier talen, en de relaties.</li>
+  <li>In de graaf: <b>klik</b> = detail, <b>dubbelklik</b> = buren tonen, <b>slepen</b> = verplaatsen, <b>wiel</b> = zoom.</li>
+  <li>Verander de taal van de labels met de lijst <b class="btn">NL</b> bovenaan. Een label in <i>cursief</i> ontbreekt in de gekozen taal; de badge <b>MT</b> wijst op een machinevertaling die nog gevalideerd moet worden.</li>
+</ol>
+<figure><img src="{{onto-detail}}" alt=""><figcaption>De entiteit “Uitlening” uit het voorbeeld: boom links, graaf in het midden, fiche rechts.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Geval 2: het verband tussen twee begrippen vinden</h3>
+<p class="but">Wat is het verband tussen een lid en een document?</p>
+<ol>
+  <li>Klik op <b class="btn">Pad…</b> bovenaan de pagina.</li>
+  <li>Typ bij <b>Van</b> <code>Lid</code> en bij <b>Naar</b> <code>Document</code>. Kies in de voorgestelde lijst als meerdere objecten overeenkomen.</li>
+  <li>Klik op <b class="btn">Zoeken</b>. Het kortste pad verschijnt, stap voor stap. Hebben meerdere paden dezelfde lengte, dan worden ze allemaal getoond.</li>
+  <li><b class="btn">Tonen in de graaf</b> tekent dat pad.</li>
+</ol>
+<p>Vanuit de fiche van een element vullen de knoppen <b>Pad vanaf hier</b> en <b>Pad naar hier</b> de zoekopdracht voor u in. Een “zwakke link” betekent dat twee objecten alleen via een gemeenschappelijke groepering verbonden zijn (zelfde domein, zelfde lijst).</p>
+<figure><img src="{{onto-chemin}}" alt=""><figcaption>Het pad tussen “Lid” en “Document”.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Geval 3: de ontologie indelen per bedrijfsdomein</h3>
+<p class="but">De ontologie zegt niet tot welk bedrijfsdomein elke entiteit behoort: u wilt ze groeperen.</p>
+<ol>
+  <li><b class="btn">Menu</b> › <b>Domeinen downloaden (CSV)</b>: u krijgt het bestand met de huidige domeinen, te gebruiken als sjabloon.</li>
+  <li>Open het in Excel. Eén regel per domein. Kolommen: <code>id</code> (korte code), <code>libelle_fr</code>, <code>libelle_nl</code>, <code>libelle_de</code>, <code>libelle_en</code> (labels), <code>definition_fr</code>…, <code>listes</code> en <code>entites</code> (codes van de lijsten en entiteiten van het domein, gescheiden door spaties).</li>
+  <li>Sla op als CSV en kies dan <b class="btn">Menu</b> › <b>Domeinbestand laden (CSV)…</b></li>
+  <li>Het tabblad <b>Domeinen</b> en het <b class="btn">Domeinoverzicht</b> van de graaf volgen uw indeling. Entiteiten zonder domein staan onder <b>Niet ingedeeld</b>.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Geval 4: een weergave delen</h3>
+<p class="but">U wilt een deel van de ontologie tonen in een presentatie.</p>
+<ol>
+  <li>Maak de graaf leeg met <b class="btn">Leegmaken</b>, klik dan op de nuttige elementen en kies <b>Aan graaf toevoegen</b> in hun fiche; of dubbelklik op een knoop om zijn buren toe te voegen.</li>
+  <li><b class="btn">Getoonde relaties</b>: vink de soorten relaties uit die de weergave overladen. <b class="btn">Herschikken</b> en <b class="btn">Knopen spreiden</b> verbeteren de schikking.</li>
+  <li><b class="btn">PNG-afbeelding</b> bewaart de graaf zoals hij getoond wordt.</li>
+</ol>
+</div>
+
+<h1 class="page" id="catalogue">7. Catalogusviewer</h1>
+<h2>Wat het hulpmiddel doet</h2>
+<p>De catalogusviewer toont een woordenlijst of catalogus die uit OpenMetadata is geëxporteerd, als boom, in vier talen:</p>
+<ul>
+  <li>een <b>boom</b> van de termen, met hun status (Approved, Draft…);</li>
+  <li>de <b>fiche</b> van elke term: taalversies naast elkaar, brontaal, synoniemen, kinderen, alle kolommen;</li>
+  <li>de <b>dekking van de vertalingen</b> per taal;</li>
+  <li><b>zoeken</b> in alle talen;</li>
+  <li><b>CSV-sjablonen</b>, leeg of met voorbeeld, om een woordenlijst voor te bereiden.</li>
+</ul>
+<figure><img src="{{cat-fiche}}" alt=""><figcaption>De term “Uitlening”: de Franse versie is de brontaal; de status van elke vertaling wordt getoond.</figcaption></figure>
+<h2>Aanvaarde bestanden</h2>
+<ul>
+  <li><b>CSV-export van een OpenMetadata-woordenlijst</b>: kolommen <code>parent</code>, <code>name*</code>, <code>displayName</code>, <code>description</code>, <code>synonyms</code>, <code>glossaryStatus</code>, <code>extension</code>… De eigen eigenschappen per taal (<code>TermFR</code>, <code>DisplayNameNL</code>, <code>DescriptionEN</code>, <code>LangueMaitre</code>…) worden gelezen in de kolom <code>extension</code>.</li>
+  <li><b>Elk ander CSV-bestand</b> (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>): geef in de instellingen aan welke kolommen gebruikt worden (geval 4).</li>
+  <li>Scheidingsteken (komma, puntkomma, tab) en codering (UTF-8, Windows-1252) worden automatisch herkend.</li>
+</ul>
+<h2>Een bestand laden</h2>
+<ul>
+  <li><b class="btn">Bestand ▾</b> › <b>CSV-bestand openen…</b>, of sleep het bestand naar de pagina;</li>
+  <li>in de Windows-app: rechtsklik op het bestand › <b>Openen met › Toolbox données</b>;</li>
+  <li>om te proberen: op de startpagina, rubriek Voorbeelden, link <b>Catalogus</b>.</li>
+</ul>
+
+<div class="cas">
+<h3>Geval 1: een woordenlijst lezen die uit OpenMetadata is geëxporteerd</h3>
+<p class="but">U wilt een woordenlijst nalezen zonder OpenMetadata pagina per pagina te doorlopen.</p>
+<ol>
+  <li>Open in OpenMetadata de woordenlijst en gebruik de actie <b>Export</b>: u krijgt een CSV-bestand.</li>
+  <li>In de viewer: <b class="btn">Bestand ▾</b> › <b>CSV-bestand openen…</b> en kies dat bestand.</li>
+  <li><b class="btn">Alles openklappen</b> toont de hele boom. Klik op een term om zijn fiche te zien.</li>
+  <li>Kies de <b>taal van de inhoud</b>: <b class="btn">FR</b>, <b class="btn">NL</b>, <b class="btn">EN</b>, <b class="btn">DE</b>, of <b class="btn">Brontaal</b> om elke term in zijn brontaal te tonen.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Geval 2: de vertalingen controleren</h3>
+<p class="but">Voordat u een woordenlijst publiceert, wilt u weten welke termen niet vertaald zijn.</p>
+<ol>
+  <li>Open de woordenlijst. De regel <b>Dekking van de labels</b> toont per taal het aandeel termen met een label.</li>
+  <li>Klik op de balk van een taal: de boom toont dan alleen de termen zonder versie in die taal.</li>
+  <li>In een fiche wijst een vak <i>ontbreekt</i> op een ontbrekende versie; ontbreekt de gekozen taal, dan wordt de brontaal getoond met een oranje badge.</li>
+  <li>De regel <b>StatutTraduction</b> (vertaalstatus) van de fiche geeft de stand van elke vertaling (voorgesteld, gevalideerd…).</li>
+</ol>
+<figure><img src="{{cat-exemple}}" alt=""><figcaption>Dekking van de labels: 100 % in het FR, NL en EN; 80 % in het DE.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Geval 3: een tweetalige woordenlijst starten</h3>
+<p class="but">U moet een FR/NL-woordenlijst maken die u daarna in OpenMetadata importeert.</p>
+<ol>
+  <li><b class="btn">Bestand ▾</b> › <b>CSV-sjabloon met voorbeeld downloaden</b> (of het <b>lege</b> sjabloon).</li>
+  <li>Open het in Excel. Eén regel per term. De kolom <code>parent</code> bevat het pad van de bovenliggende term, gescheiden door punten (bijvoorbeeld <code>Bibliotheque.Circulation</code>); leeg voor een term op het hoogste niveau.</li>
+  <li>Vul de FR- en NL-versies in de kolom <code>extension</code> in, in de vorm <code>TermFR:…;DescriptionFR:…;TermNL:…</code>, zoals in het voorbeeld.</li>
+  <li>Sla op als <b>CSV UTF-8</b> en open het bestand opnieuw in de viewer om de boom en de dekking te controleren.</li>
+  <li>Importeer het bestand in OpenMetadata vanaf de pagina van de woordenlijst (actie <b>Import</b>). De eigen eigenschappen (TermFR…) moeten al in OpenMetadata bestaan.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Geval 4: een ander CSV-bestand lezen</h3>
+<p class="but">Uw lijst met termen komt niet uit OpenMetadata.</p>
+<ol>
+  <li>Open het bestand en klap <b>Lees- en hiërarchie-instellingen</b> open.</li>
+  <li>Kies de <b>Hiërarchie</b>: pad met punten (OpenMetadata-formaat), identificatie van een andere regel, niveaukolommen (bijvoorbeeld Domein en dan Subdomein) of platte lijst.</li>
+  <li>Kies de kolom voor de naam, het label, de beschrijving en, als die er is, de brontaal. De weergave past zich meteen aan.</li>
+  <li><b class="btn">Bestand ▾</b> › <b>Getoonde catalogus exporteren (CSV)</b> maakt een bestand in OpenMetadata-formaat.</li>
+</ol>
+</div>
+
+<h1 class="page" id="dictionnaire">8. Gegevenswoordenboek → OpenMetadata</h1>
+<h2>Wat het hulpmiddel doet</h2>
+<p>Een gegevenswoordenboek beschrijft een databank: haar schema's, tabellen en kolommen, de verbanden tussen tabellen en de herkomst van de gegevens. Het hulpmiddel:</p>
+<ul>
+  <li><b>toont</b> de beschrijving: overzicht van de schema's, dan elke tabel met haar kolommen, de sleutels en de lineage;</li>
+  <li><b>controleert</b> de inhoud: blokkerende fouten en waarschuwingen, met het tabblad en de Excel-regel om te verbeteren;</li>
+  <li><b>bereidt de import</b> in OpenMetadata voor: één CSV-bestand per schema, een script of rechtstreeks versturen (Windows-app);</li>
+  <li>kan ook een databank die al in OpenMetadata beschreven is <b>lezen</b> en <b>als Excel opslaan</b>.</li>
+</ul>
+<p>Frans en Nederlands zijn gelijkwaardig: elke naam en elke beschrijving heeft een kolom <code>_fr</code> en een kolom <code>_nl</code>.</p>
+<figure><img src="{{dico-exemple}}" alt=""><figcaption>Het voorbeeld van de bibliotheek: twee schema's, zes tabellen, hun verbanden en de herkomst van de gegevens.</figcaption></figure>
+<h2>Aanvaarde bestanden</h2>
+<ul>
+  <li><b>Het Excel-sjabloon van het hulpmiddel</b> (<code>.xlsx</code>), knop <b class="btn">Excel-sjabloon (FR / NL)</b>. Het bevat een handleiding (blad LISEZ MOI - LEES MIJ - READ ME), een gids voor elke kolom en uitleg in het FR en NL op elk blad.</li>
+  <li><b>Dezelfde bladen als CSV</b>: <code>Parameters.csv</code>, <code>Schemas.csv</code>, <code>Tables.csv</code>, <code>Columns.csv</code>, <code>Relations.csv</code>, <code>Lineage.csv</code>, samen te selecteren.</li>
+  <li><b>Een eenvoudige kolommenlijst</b> in Excel of CSV, bijvoorbeeld de export van de systeemcatalogus van een databank (geval 4).</li>
+  <li>Andere werkmappen: <code>.xlsm</code>, <code>.xls</code>, <code>.ods</code>. De kopteksten mogen in het Engels, Frans of Nederlands zijn.</li>
+</ul>
+<h2>Een bestand laden</h2>
+<p><b class="btn">Bestand openen…</b> of sleep het bestand naar de pagina. <b class="btn">Voorbeeld</b> laadt de fictieve bibliotheek.</p>
+
+<div class="cas">
+<h3>Geval 1: een nieuwe databank beschrijven met het Excel-sjabloon</h3>
+<p class="but">U moet een databank documenteren die nog niet in OpenMetadata staat.</p>
+<ol>
+  <li>Klik op <b class="btn">Excel-sjabloon (FR / NL)</b> en sla de werkmap op onder een nieuwe naam.</li>
+  <li>Lees het blad <b>LISEZ MOI - LEES MIJ - READ ME</b>. Het blad <b>GUIDE</b> legt elke kolom uit, met een voorbeeld.</li>
+  <li>Blad <b>Parameters</b>: vul minstens <code>SERVICE</code> en <code>DATABASE</code> in (codes met letters zonder accent, cijfers en _).</li>
+  <li>Vul daarna <b>Schemas</b>, dan <b>Tables</b>, dan <b>Columns</b> in, onder de regel met kopteksten. Een goudkleurige koptekst met * is verplicht. De keuzelijsten tonen de toegelaten waarden (gegevenstypes, Y/N…).</li>
+  <li><b>Relations</b> en <b>Lineage</b> zijn optioneel: vul ze later aan als dat nodig is.</li>
+  <li>Sla op en open de werkmap in het hulpmiddel. Het tabblad <b>Structuur</b> toont het resultaat; klik op een tabel om haar kolommen te zien.</li>
+</ol>
+<figure><img src="{{dico-table}}" alt=""><figcaption>Een tabel uit het voorbeeld: kolommen, types, sleutels en gekoppelde tabellen.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Geval 2: de fouten verbeteren</h3>
+<p class="but">De werkmap bevat fouten: het hulpmiddel zegt u waar.</p>
+<ol>
+  <li>Open de werkmap. Het getal naast het tabblad <b>Controle</b> geeft het aantal gevonden problemen.</li>
+  <li>In <b>Controle</b> geeft elke regel de ernst, het blad, het Excel-regelnummer en de melding.</li>
+  <li><b>Blokkerende fout</b>: te verbeteren, anders wordt geen importbestand gemaakt (bijvoorbeeld een onbekend schema, een spatie in een code). <b>Waarschuwing</b>: na te kijken, maar de import blijft mogelijk (bijvoorbeeld een ontbrekende Nederlandse naam).</li>
+  <li>Verbeter in Excel, sla op en open het bestand opnieuw in het hulpmiddel. Met <b class="btn">Rapport downloaden (CSV)</b> kunt u de lijst delen.</li>
+</ol>
+<figure><img src="{{dico-erreurs}}" alt=""><figcaption>Twee blokkerende fouten (verkeerd gespeld schema, spatie in een kolomnaam) en een waarschuwing.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Geval 3: de beschrijving in OpenMetadata laden</h3>
+<p class="but">De controle meldt geen blokkerende fout meer: u wilt de databank in OpenMetadata zien.</p>
+<p><b>Methode A, de eenvoudigste: CSV-import</b> (tabblad <b>Naar OpenMetadata</b>)</p>
+<ol>
+  <li>Geef het adres van uw OpenMetadata in, bijvoorbeeld <code>https://openmetadata.voorbeeld.org</code>.</li>
+  <li>Meld u de eerste keer aan bij OpenMetadata en maak de service (type <i>Custom Database</i>) en de databank aan, met de codes uit het blad Parameters.</li>
+  <li>Download het bestand <code>OM-import_&lt;SCHEMA&gt;.csv</code> van elk schema.</li>
+  <li><b class="btn">Importpagina openen ↗</b>, zet het bestand neer, controleer het voorbeeld dat OpenMetadata toont en bevestig.</li>
+</ol>
+<p>De CSV-import neemt de sleutels, het verplichte karakter en de lineage niet mee. Om alles te laden: <b>Alles laden met een script</b>. Kopieer het script en plak het in de console (F12) van het OpenMetadata-tabblad waarin u aangemeld bent. Het draait eerst als test: vervang <code>true</code> door <code>false</code> op de laatste regel om echt te versturen.</p>
+<p><b>Methode B: API-verbinding</b> (alleen Windows-app)</p>
+<ol>
+  <li>Vraag een API-sleutel (token) aan het team dat OpenMetadata beheert, en de CORS-toelating voor de app.</li>
+  <li>Plak de sleutel en klik op <b class="btn">Verbinding testen</b>. De sleutel blijft alleen tijdens de sessie in het geheugen; hij wordt in geen enkel bestand geschreven.</li>
+  <li><b class="btn">1. Testrun</b>, dan <b class="btn">2. Versturen</b>. Objecten met dezelfde naam worden bijgewerkt.</li>
+</ol>
+<div class="attention">Probeer eerst op een test-OpenMetadata. Dit prototype is niet op alle versies van OpenMetadata gevalideerd.</div>
+<figure><img src="{{dico-om}}" alt=""><figcaption>Het tabblad “Naar OpenMetadata”: methode A stap voor stap.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Geval 4: vertrekken van de kolommenlijst van de databank</h3>
+<p class="but">De databank bestaat al: u wilt haar tabellen en kolommen niet opnieuw typen.</p>
+<ol>
+  <li>Vraag de beheerder van de databank om een export van de kolommenlijst, in Excel of CSV: één regel per kolom, met minstens de tabel, de kolom en het type (bijvoorbeeld een query op de systeemcatalogus <code>INFORMATION_SCHEMA.COLUMNS</code>).</li>
+  <li>Open dat bestand in het hulpmiddel. Het venster <b>Kolommenlijst herkend</b> stelt voor hoe de kolommen overeenkomen: controleer dat.</li>
+  <li>Geef de naam van de service en de databank in, het standaardschema als de lijst er geen heeft, en de <b>taal van de beschrijvingen</b> (FR, NL of andere).</li>
+  <li><b class="btn">Doorgaan</b>: de structuur verschijnt. <b class="btn">Opslaan als Excel</b> maakt een werkmap in het formaat van het sjabloon, aan te vullen met de FR- en NL-namen en -beschrijvingen.</li>
+</ol>
+</div>
+
+<h1 class="page" id="formats">9. Overzicht van de formaten</h1>
+<table>
+  <tr><th>Hulpmiddel</th><th>Aanvaarde bestanden</th><th>Gemaakte bestanden</th></tr>
+  <tr><td>Ontologieviewer</td><td><code>.ttl</code>, <code>.owl</code>, <code>.rdf</code>, <code>.xml</code>, <code>.nt</code>, <code>.trig</code>, <code>.n3</code>; domeinen als <code>.csv</code></td><td>PNG-afbeelding van de graaf; domeinbestand (CSV)</td></tr>
+  <tr><td>Catalogusviewer</td><td><code>.csv</code>, <code>.tsv</code>, <code>.txt</code> (export van een OpenMetadata-woordenlijst of elke CSV)</td><td>CSV-sjablonen; getoonde catalogus als CSV; standaardcatalogus (<code>.js</code>)</td></tr>
+  <tr><td>Gegevenswoordenboek</td><td><code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, <code>.ods</code>, <code>.csv</code>, <code>.tsv</code>, <code>.txt</code></td><td>Excel-sjabloon FR / NL; woordenboek als Excel; controlerapport (CSV); OpenMetadata-importbestanden (CSV); script en JSON-bestand</td></tr>
+</table>
+<h2>Goede praktijken</h2>
+<ul>
+  <li>Sla CSV-bestanden op in <b>UTF-8</b> (Excel: “CSV UTF-8”) om de accenten te bewaren.</li>
+  <li>Technische codes: letters zonder accent, cijfers en <code>_</code>, zonder spaties. Houd ze stabiel: een hernoemde code maakt een nieuw object in OpenMetadata.</li>
+  <li>Beschrijf de structuur, nooit de gegevens: geen namen van personen of echte waarden in de voorbeelden en beschrijvingen.</li>
+</ul>
+
+<h1 id="limites">10. Privacy, beperkingen en licentie</h1>
+<ul>
+  <li><b>Uw bestanden blijven op uw computer.</b> Ze worden gelezen door de browser of de app, nooit via internet verstuurd. De toolbox bevat geen tracking en geen reclame.</li>
+  <li><b>Eén uitzondering</b>: het rechtstreeks versturen naar OpenMetadata (hoofdstuk 8, methode B), dat u zelf start, naar het adres dat u ingeeft.</li>
+  <li><b>Bestanden gedownload uit het hulpmiddel</b> (Excel, CSV, rapport, script): ze bevatten de namen van uw databank of woordenlijst. Controleer ze voordat u ze deelt.</li>
+  <li><b>Prototype</b>: hulpmiddelen aangeboden zoals ze zijn, zonder ondersteuning of gepland onderhoud. Controleer de resultaten voordat u ze gebruikt.</li>
+  <li><b>Licentie</b>: vrije software onder MIT-licentie. Gebruikte bibliotheken: N3.js (MIT), SheetJS (Apache 2.0), Electron (MIT) voor de Windows-app. De code staat op GitHub.</li>
+  <li><b>Contact</b>: voor een aanpassing aan uw organisatie, via <a href="https://olivier-bouchez.com/">olivier-bouchez.com</a>.</li>
+</ul>
+</body>
+</html>

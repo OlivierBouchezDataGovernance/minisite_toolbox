@@ -1,8 +1,8 @@
 /* Service worker : met l'application en cache pour l'usage hors ligne. Changer VERSION à chaque mise en ligne. */
 const PREFIXE = "visionneuse-ontologie-";
-const VERSION = PREFIXE + "1.5.2";
+const VERSION = PREFIXE + "1.5.3";
 const FICHIERS = ["./", "index.html", "manifest.webmanifest", "lib/n3.min.js", "exemples/exemple-data.js", "exemples/exemple-statbel-data.js",
-  "../../images/logo-olivier-bouchez.svg",
+  "../../images/logo-olivier-bouchez.svg", "../../assets/maj.js",
   "icones/icone.svg", "icones/icone-180.png", "icones/icone-192.png", "icones/icone-512.png", "icones/icone-masquable-512.png"];
 /* Une réponse redirigée (index.html vers son dossier) ne peut pas servir à une navigation : elle est recopiée. */
 async function lire(url) {

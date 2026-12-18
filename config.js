@@ -25,9 +25,9 @@ window.BOITE_CONFIG = {
 
   /* Installateur Windows proposé sur l'accueil (jamais dans l'application de bureau). url "" = rien n'est proposé. */
   installateur: {
-    url: "https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases/download/v1.3.0/Toolbox-donnees-Setup-1.3.0.exe",
-    version: "1.3.0", mo: 116,
-    sha256: "d6a00cebddadf134e58a23e9bb4f69097571e2576ee65f64d34d2b0015980f62"
+    url: "https://github.com/OlivierBouchezDataGovernance/minisite_toolbox/releases/download/v1.5.3/Toolbox-donnees-Setup-1.5.3.exe",
+    version: "1.5.3", mo: 117,
+    sha256: "4a5be8312a447b1914cef4589207245782f6a36114f33fd1cc0d98a21a02b73e"
   },
 
   /* Langue de l'interface au démarrage : "auto" (langue du navigateur), "FR", "NL", "EN" ou "DE". */

@@ -1,4 +1,4 @@
-# Toolbox données (v1.5.2, 17/12/2026)
+# Toolbox données (v1.5.3, 18/12/2026)
 
 **Prototype, outil non officiel** : vérifier les résultats avant de s'en servir.
 
@@ -51,7 +51,7 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
 
 ## Application Windows
 
-- **Installer** : lancer `Toolbox-donnees-Setup-1.3.0.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
+- **Installer** : lancer `Toolbox-donnees-Setup-1.5.3.exe`. L'installation se fait pour l'utilisateur, **sans droits administrateur**, dans `%LOCALAPPDATA%\Programs\Toolbox donnees`. Choix proposés : raccourci sur le Bureau (coché) et ouverture des `.ttl` par double-clic (non coché). Les `.csv` restent ouverts par Excel ; l'application apparaît dans « Ouvrir avec ».
 - **Windows SmartScreen** : l'installateur n'est pas signé. Au premier lancement, cliquer « Informations complémentaires » › « Exécuter quand même ».
 - **Utiliser** : Fichier › Ouvrir (Ctrl+O) choisit l'outil selon l'extension (`.ttl .owl .rdf .nt .trig .n3` → ontologie ; `.csv .tsv .txt` → catalogue). Un fichier ouvert pendant que l'application tourne arrive dans la même fenêtre.
 - **Désinstaller** : Paramètres › Applications › Toolbox données (ou `Desinstaller.exe` dans le dossier d'installation).
@@ -61,7 +61,8 @@ Dans les trois cas, les fichiers ouverts sont lus sur le poste et ne sont envoy�
   npm start                  # lancer l'application sans l'installer
   npm run dist               # sous Windows : installateur + version portable dans dist\ (electron-builder)
   ```
-  L'installateur publié vient de `bureau/installateur.nsi` (NSIS 3, sous Windows ou Linux) : `npx electron-builder --win --x64 --dir`, puis dans `bureau/` `makensis -DVERSION=1.3.0 installateur.nsi`. Après publication : adresse, taille et empreinte SHA-256 dans `config.js` (`installateur`), et nouveau nom de `CACHE` dans `sw.js`.
+  L'installateur publié vient de `bureau/installateur.nsi` (NSIS 3, sous Windows ou Linux) : `npx electron-builder --win --x64 --dir`, puis dans `bureau/` `makensis -DVERSION=1.5.3 installateur.nsi`. Après publication : adresse, taille et empreinte SHA-256 dans `config.js` (`installateur`), et nouveau nom de `CACHE` dans `sw.js`.
+- **Mises à jour des pages** : au démarrage puis toutes les 6 heures, l'application lit `version.json` sur olivier-bouchez.com. Si la version est plus récente, elle télécharge `pages.json` (toutes les pages en un seul fichier, car Cloudflare ajoute un script aux pages HTML qu'il sert), vérifie les empreintes SHA-256 et range les pages dans `%APPDATA%\Toolbox données\pages\<version>`. La page se recharge seule si elle n'a pas encore servi, sinon un bandeau propose « Recharger » (`assets/maj.js`, aussi utilisé par la version web). `application` dans `version.json` : version minimale de l'application ; au-dessous, il faut un nouvel installateur. Variables de test : `TOOLBOX_MAJ` (autre adresse, https ou localhost) et `TOOLBOX_DONNEES` (autre dossier de données).
 - Technique : Electron 45 (`bureau/main.js`, `bureau/preload.js`), sans accès Node.js pour les pages, liens Internet ouverts dans le navigateur par défaut.
 
 ## Dossiers
@@ -100,7 +101,9 @@ sources/                scripts Python qui régénèrent les exemples
 ## Publier une nouvelle version
 1. Modifier les fichiers ; un fichier ajouté au site va aussi dans la liste `FICHIERS` de `sw.js` (et de `outils/ontologie/sw.js` s'il sert à l'ontologie).
 2. Changer `CACHE` dans `sw.js`, `VERSION` dans `outils/ontologie/sw.js` et dans `assets/commun.js`, `version` dans `package.json`.
-3. Dans le dépôt du site : `python scripts/import_toolbox.py`, puis `python build.py`, vérifier et publier.
+3. `node sources/generer-version.js` : écrit `version.json` et `pages.json` (à refaire après toute modification ; `--verifier` contrôle qu'ils sont à jour).
+4. Manuel : `node sources/manuel/generer-manuel.js` (Chrome et `playwright-core` nécessaires) écrit `docs/manuel-toolbox-fr.pdf`, captures comprises.
+5. Dans le dépôt du site : `python scripts/import_toolbox.py`, puis `python build.py`, vérifier et publier.
 
 ## Limites connues
 - OWL : les syntaxes OWL/XML, fonctionnelle et de Manchester ne sont pas lues ; dans Protégé, enregistrer en RDF/XML ou en Turtle. Les fichiers doivent être en UTF-8.

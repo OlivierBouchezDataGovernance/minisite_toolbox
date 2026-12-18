@@ -34,7 +34,8 @@ function grilles(classeur){ // toutes les feuilles, en gardant les numéros de l
   return s;
 }
 async function texteDe(f){ const b = await f.arrayBuffer(); try { return new TextDecoder("utf-8", { fatal: true }).decode(b); } catch (e) { return new TextDecoder("windows-1252").decode(b); } }
-function ongletDuNom(nom){ const b = nom.replace(/\.[^.]+$/, ""); return C.nomOnglet(b) || C.nomOnglet(b.split(/[_\-\s.]+/).pop()) || null; }
+/* Nom d'onglet lu dans le nom du fichier CSV (« Columns.csv », « export_Kolommen.csv ») : le nom réel est gardé pour le rapport. */
+function ongletDuNom(nom){ const b = nom.replace(/\.[^.]+$/, ""), fin = b.split(/[_\-\s.]+/).pop(); return C.nomOnglet(b) ? b : C.nomOnglet(fin) ? fin : null; }
 
 async function ouvrir(fichiers){
   fichiers = [...fichiers]; if (!fichiers.length) return;

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Toolbox données – Manuel d'utilisation</title>
+<style>
+@page { size: A4; margin: 18mm 17mm 20mm 17mm; }
+* { box-sizing: border-box; }
+body { font: 9.8pt/1.48 "Segoe UI", system-ui, sans-serif; color: #1c2533; margin: 0; }
+h1, h2, h3, h4 { color: #0d1b33; line-height: 1.25; }
+h1 { font-size: 19pt; margin: 9mm 0 5mm; padding-bottom: 2.5mm; border-bottom: 2.5px solid #b8933f; break-after: avoid; }
+h1.page { break-before: page; margin-top: 0; }
+h2, h3 { break-after: avoid; }
+h2 { font-size: 14pt; margin: 8mm 0 2.5mm; }
+h3 { font-size: 11.5pt; margin: 5mm 0 1.5mm; }
+p { margin: 0 0 2.5mm; }
+ol, ul { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin-bottom: 1.2mm; }
+a { color: #0b5cad; }
+code, .k { font-family: Consolas, monospace; font-size: 9.5pt; background: #eef2f7; padding: 0 3px; border-radius: 3px; }
+b.btn { font-weight: 600; background: #f3f5f8; border: 1px solid #c9d1dd; border-radius: 4px; padding: 0 4px; white-space: nowrap; }
+figure { margin: 3mm 0 5mm; break-inside: avoid; }
+figure img { width: 92%; border: 1px solid #d5dbe5; border-radius: 4px; display: block; }
+figure.petit img { width: 62%; }
+figcaption { font-size: 9pt; color: #5a6678; margin-top: 1.5mm; }
+.note, .attention { border-left: 4px solid #b8933f; background: #fbf3df; padding: 2.5mm 4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.attention { border-color: #c0392b; background: #fbeaea; }
+.cas { border: 1px solid #d5dbe5; border-radius: 6px; padding: 3mm 5mm 1mm; margin: 4mm 0 5mm; break-inside: avoid-page; }
+.cas h3 { margin-top: 1mm; }
+.cas .but { color: #5a6678; font-style: italic; margin-bottom: 2mm; }
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 9.5pt; break-inside: avoid; }
+th, td { border: 1px solid #d5dbe5; padding: 1.5mm 2.5mm; text-align: left; vertical-align: top; }
+th { background: #0d1b33; color: #fff; font-weight: 600; }
+tr:nth-child(even) td { background: #f6f8fb; }
+.couverture { height: 245mm; display: flex; flex-direction: column; justify-content: space-between; }
+.couverture .haut { border-top: 10mm solid #0d1b33; padding-top: 30mm; }
+.couverture .titre { font-size: 34pt; font-weight: 700; color: #0d1b33; line-height: 1.1; margin: 0; border: 0; break-before: auto; }
+.couverture .sous { font-size: 15pt; color: #b8933f; margin-top: 5mm; }
+.couverture .outils { margin-top: 18mm; font-size: 12pt; }
+.couverture .outils li { margin-bottom: 3mm; }
+.couverture .bas { font-size: 9.5pt; color: #5a6678; border-top: 2px solid #b8933f; padding-top: 4mm; }
+.sommaire { list-style: none; padding: 0; font-size: 11pt; }
+.sommaire li { margin: 0 0 2mm; }
+.sommaire ul { list-style: none; padding-left: 6mm; margin-top: 1mm; font-size: 10pt; }
+.deux { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+</style>
+</head>
+<body>
+
+<section class="couverture">
+  <div class="haut">
+    <p class="titre">Toolbox données</p>
+    <p class="sous">Manuel d'utilisation · version {{VERSION}}</p>
+    <ul class="outils">
+      <li><b>Visionneuse d'ontologie</b> : lire une ontologie RDF (TTL, OWL, RDF).</li>
+      <li><b>Visionneuse de catalogue</b> : lire un glossaire ou un catalogue OpenMetadata exporté en CSV.</li>
+      <li><b>Dictionnaire de données → OpenMetadata</b> : décrire une base de données et la charger dans OpenMetadata.</li>
+    </ul>
+  </div>
+  <div class="bas">
+    <p>Outils fournis gratuitement par olivier-bouchez.com, développés avec l'aide de l'IA (Claude). Prototype, non officiel : à utiliser tels quels, sans support ni maintenance planifiée. Vérifiez les résultats avant de vous en servir.</p>
+    <p>Les fichiers que vous ouvrez restent sur votre ordinateur. Code source libre (licence MIT) sur GitHub.</p>
+    <p>Toolbox en ligne : <a href="https://olivier-bouchez.com/outils/toolbox/?lang=fr">olivier-bouchez.com/outils/toolbox</a> · Manuel du {{DATE}}</p>
+  </div>
+</section>
+
+<h1 class="page" id="sommaire">Sommaire</h1>
+<ol class="sommaire">
+  <li><a href="#presentation">1. Présentation</a></li>
+  <li><a href="#utiliser">2. Trois façons d'utiliser la toolbox</a></li>
+  <li><a href="#edge">3. Installer l'application avec Microsoft Edge</a></li>
+  <li><a href="#installateur">4. Installer l'application Windows (installateur)</a></li>
+  <li><a href="#maj">5. Mises à jour</a></li>
+  <li><a href="#ontologie">6. Visionneuse d'ontologie</a>
+    <ul><li>Cas 1 : découvrir une ontologie reçue</li><li>Cas 2 : trouver le lien entre deux notions</li><li>Cas 3 : classer l'ontologie par domaines métier</li><li>Cas 4 : partager une vue</li></ul></li>
+  <li><a href="#catalogue">7. Visionneuse de catalogue</a>
+    <ul><li>Cas 1 : lire un glossaire exporté d'OpenMetadata</li><li>Cas 2 : vérifier les traductions</li><li>Cas 3 : démarrer un glossaire bilingue</li><li>Cas 4 : lire un autre fichier CSV</li></ul></li>
+  <li><a href="#dictionnaire">8. Dictionnaire de données → OpenMetadata</a>
+    <ul><li>Cas 1 : décrire une nouvelle base avec le modèle Excel</li><li>Cas 2 : corriger les erreurs</li><li>Cas 3 : charger la description dans OpenMetadata</li><li>Cas 4 : partir de la liste des colonnes de la base</li></ul></li>
+  <li><a href="#formats">9. Aide-mémoire des formats</a></li>
+  <li><a href="#limites">10. Confidentialité, limites et licence</a></li>
+</ol>
+
+<h1 class="page" id="presentation">1. Présentation</h1>
+<p>La toolbox réunit trois outils pour la gouvernance des données. Ils servent à <b>lire</b>, <b>contrôler</b> et <b>préparer</b> des descriptions de données : une ontologie, un glossaire, la structure d'une base de données.</p>
+<figure><img src="{{accueil}}" alt=""><figcaption>Page d'accueil de la toolbox : les trois outils et deux exemples complets.</figcaption></figure>
+<ul>
+  <li><b>Aucun compte, aucun serveur.</b> Tout se passe dans votre navigateur ou dans l'application Windows. Les fichiers que vous ouvrez ne quittent pas votre ordinateur. Seule exception : l'envoi direct vers OpenMetadata (chapitre 8), que vous lancez vous-même.</li>
+  <li><b>Quatre langues d'interface</b> : français, néerlandais, anglais et allemand. Choisissez la langue avec les boutons <b class="btn">FR</b> <b class="btn">NL</b> <b class="btn">EN</b> <b class="btn">DE</b> en haut de la page.</li>
+  <li><b>Des exemples prêts à l'emploi</b> : une bibliothèque de prêt (fictive) et des données ouvertes de Statbel. Ils permettent de découvrir chaque outil sans fichier à soi.</li>
+  <li><b>Prototype.</b> Ces outils ne sont pas des produits officiels. Vérifiez toujours les résultats avant de vous en servir.</li>
+</ul>
+
+<h1 id="utiliser">2. Trois façons d'utiliser la toolbox</h1>
+<table>
+  <tr><th></th><th>Dans le navigateur</th><th>App installée avec Edge</th><th>Application Windows</th></tr>
+  <tr><td><b>Installation</b></td><td>Aucune</td><td>Un clic dans Edge</td><td>Installateur (117 Mo), sans droits d'administrateur</td></tr>
+  <tr><td><b>Fonctionne hors ligne</b></td><td>Oui, après une première visite</td><td>Oui</td><td>Oui</td></tr>
+  <tr><td><b>Mises à jour</b></td><td>Automatiques</td><td>Automatiques</td><td>Pages automatiques ; un nouvel installateur seulement si l'application le demande</td></tr>
+  <tr><td><b>Ouvrir un fichier par double-clic</b></td><td>Non</td><td>Non</td><td>Oui (.ttl, .nt, .trig, .n3 ; « Ouvrir avec » pour .owl, .rdf et .csv)</td></tr>
+  <tr><td><b>Envoi direct vers OpenMetadata (API)</b></td><td>Non</td><td>Non</td><td>Oui</td></tr>
+  <tr><td><b>Pour qui ?</b></td><td>Un essai, un usage occasionnel</td><td>Un usage régulier, sans rien installer de lourd</td><td>Un usage quotidien, l'envoi vers OpenMetadata</td></tr>
+</table>
+<p>Pour l'utiliser dans le navigateur, ouvrez simplement <a href="https://olivier-bouchez.com/outils/toolbox/?lang=fr">https://olivier-bouchez.com/outils/toolbox/?lang=fr</a>. Remplacez <code>fr</code> par <code>nl</code>, <code>en</code> ou <code>de</code> pour une autre langue.</p>
+<div class="note">Les trois façons affichent exactement les mêmes outils. Vous pouvez commencer dans le navigateur et installer plus tard.</div>
+
+<h1 class="page" id="edge">3. Installer l'application avec Microsoft Edge</h1>
+<p>Edge peut installer la toolbox comme une application : elle a sa propre fenêtre, son icône dans le menu Démarrer et fonctionne sans Internet. Rien n'est installé dans Windows à part un raccourci : c'est Edge qui fait fonctionner l'application.</p>
+<h2>Installer</h2>
+<ol>
+  <li>Ouvrez Microsoft Edge et allez sur <a href="https://olivier-bouchez.com/outils/toolbox/?lang=fr">olivier-bouchez.com/outils/toolbox</a>.</li>
+  <li>Attendez que la page soit entièrement chargée (quelques secondes).</li>
+  <li>Cliquez sur l'icône <b>Application disponible</b> à droite de la barre d'adresse.<br>
+      Si elle n'apparaît pas : menu <b class="btn">…</b> (Paramètres et plus) › <b>Applications</b> › <b>Installer ce site en tant qu'application</b>.</li>
+  <li>Confirmez avec <b class="btn">Installer</b>.</li>
+  <li>Edge propose ensuite d'épingler l'application à la barre des tâches, au menu Démarrer ou au Bureau : cochez ce qui vous convient.</li>
+</ol>
+<p>La toolbox s'ouvre alors dans sa propre fenêtre. Vous la retrouvez dans le menu Démarrer sous le nom <b>Toolbox données</b>.</p>
+<div class="note">Le bouton <b class="btn">Installer l'app</b> de la page d'accueil fait la même chose quand le navigateur le permet. Google Chrome fonctionne de la même manière (icône d'installation dans la barre d'adresse).</div>
+<h2>Utiliser hors ligne</h2>
+<p>À la première ouverture, l'application garde une copie de tous ses fichiers sur l'ordinateur. Ensuite, elle s'ouvre même sans connexion. Les exemples restent disponibles.</p>
+<h2>Désinstaller</h2>
+<ul>
+  <li>Dans Edge, ouvrez la page <code>edge://apps</code>, puis choisissez <b>Désinstaller</b> sous Toolbox données ;</li>
+  <li>ou dans Windows : <b>Paramètres › Applications › Applications installées</b>, Toolbox données, <b>Désinstaller</b>.</li>
+</ul>
+
+<h1 id="installateur">4. Installer l'application Windows (installateur)</h1>
+<p>L'application Windows contient toute la toolbox. Elle permet en plus d'ouvrir les fichiers par double-clic et d'envoyer une description directement à OpenMetadata.</p>
+<h2>Télécharger</h2>
+<ol>
+  <li>Sur la page d'accueil de la toolbox, cliquez sur <b class="btn">⤓ Télécharger pour Windows</b>. Le fichier s'appelle <code>Toolbox-donnees-Setup-{{VERSION}}.exe</code> (environ 117 Mo) et vient de GitHub.</li>
+  <li>Facultatif, pour vérifier que le fichier est intact : dans PowerShell, tapez <code>Get-FileHash Toolbox-donnees-Setup-{{VERSION}}.exe</code> dans le dossier Téléchargements. Le résultat doit être l'empreinte affichée sur la page d'accueil.</li>
+</ol>
+<h2>Installer</h2>
+<ol>
+  <li>Double-cliquez sur le fichier téléchargé.</li>
+  <li>Windows peut afficher <b>« Windows a protégé votre ordinateur »</b>, car l'installateur n'a pas de signature payante. Cliquez sur <b>Informations complémentaires</b>, vérifiez que le fichier est bien <code>Toolbox-donnees-Setup-{{VERSION}}.exe</code>, puis cliquez sur <b class="btn">Exécuter quand même</b>.</li>
+  <li>Suivez l'assistant. Choisissez les options :
+    <ul><li><b>Raccourci sur le Bureau</b> (coché par défaut) ;</li>
+    <li><b>Ouvrir les fichiers .ttl par double-clic</b> (non coché par défaut) : cochez-le si vous voulez que les fichiers <code>.ttl</code>, <code>.nt</code>, <code>.trig</code> et <code>.n3</code> s'ouvrent directement dans la toolbox.</li></ul>
+    Choisissez ensuite le dossier (proposé : <code>%LOCALAPPDATA%\Programs\Toolbox donnees</code>), puis <b class="btn">Installer</b>.</li>
+  <li>À la fin, laissez cochée la case qui lance l'application.</li>
+</ol>
+<div class="note">L'installation se fait pour votre compte seulement : aucun droit d'administrateur n'est nécessaire. Une version plus ancienne déjà installée est simplement remplacée.</div>
+<h2>Ouvrir des fichiers</h2>
+<ul>
+  <li><b>Double-clic</b> sur un fichier <code>.ttl</code>, <code>.nt</code>, <code>.trig</code> ou <code>.n3</code>, si vous avez coché l'option à l'installation : il s'ouvre dans la visionneuse d'ontologie.</li>
+  <li><b>Clic droit › Ouvrir avec › Toolbox données</b> : pour tous ces fichiers, et aussi <code>.owl</code> et <code>.rdf</code> (visionneuse d'ontologie) et <code>.csv</code> (visionneuse de catalogue). Vos fichiers CSV restent ouverts par Excel par défaut.</li>
+  <li>Menu <b>Fichier › Ouvrir…</b> (<code>Ctrl+O</code>) ou glisser-déposer un fichier sur la fenêtre.</li>
+  <li>Menu <b>Affichage</b> : accès direct aux trois outils.</li>
+  <li>Menu <b>Aide</b> : ce manuel, la recherche d'une mise à jour, les licences.</li>
+</ul>
+<h2>Désinstaller</h2>
+<p><b>Paramètres › Applications › Applications installées</b>, Toolbox données, <b>Désinstaller</b>. Les pages mises à jour, gardées dans <code>%APPDATA%\Toolbox données</code>, peuvent ensuite être supprimées.</p>
+
+<h1 class="page" id="maj">5. Mises à jour</h1>
+<p>Quand une nouvelle version est publiée, la toolbox se met à jour seule, dans les trois façons de l'utiliser :</p>
+<ul>
+  <li><b>Navigateur et app Edge</b> : la nouvelle version se télécharge en arrière-plan, à l'ouverture et ensuite toutes les heures.</li>
+  <li><b>Application Windows</b> : au démarrage, puis toutes les 6 heures, l'application vérifie sur olivier-bouchez.com s'il existe de nouvelles pages. Elle les télécharge, contrôle leur empreinte numérique, puis les utilise. Menu <b>Aide › Rechercher une mise à jour</b> pour vérifier tout de suite.</li>
+</ul>
+<p>Ensuite :</p>
+<ul>
+  <li>si vous n'avez encore rien fait sur la page, elle se recharge toute seule ;</li>
+  <li>si vous travaillez sur un fichier, un bandeau vous laisse choisir le moment. Rien n'est perdu sans votre accord. Dans l'application Windows, un fichier ouvert par double-clic est rouvert après le rechargement.</li>
+</ul>
+<figure class="petit"><img src="{{bandeau}}" alt=""><figcaption>Le bandeau de mise à jour. « Plus tard » le ferme ; la nouvelle version sera utilisée à la prochaine ouverture.</figcaption></figure>
+<div class="note">Sans connexion Internet, rien ne change : la toolbox continue avec la version qu'elle a. Rarement, une nouvelle version demande un nouvel installateur Windows ; « Rechercher une mise à jour » le signale.</div>
+
+<h1 class="page" id="ontologie">6. Visionneuse d'ontologie</h1>
+<h2>Ce que l'outil permet de faire</h2>
+<p>Une ontologie décrit les notions d'un domaine et leurs liens : par exemple, un <i>prêt</i> concerne un <i>exemplaire</i> et un <i>membre</i>. La visionneuse affiche une ontologie RDF de façon lisible, sans logiciel spécialisé :</p>
+<ul>
+  <li>un <b>arbre</b> par domaine, entité, attribut et relation, ou par classe ;</li>
+  <li>un <b>graphe</b> des relations, que l'on peut déplacer, agrandir et exporter en image ;</li>
+  <li>une <b>fiche</b> par élément : libellés et définitions en FR, NL, DE et EN, relations entrantes et sortantes ;</li>
+  <li>les <b>listes de valeurs SKOS</b> et les <b>propriétés</b> ;</li>
+  <li>la <b>recherche</b> par libellé, code ou adresse (IRI), et le <b>chemin</b> le plus court entre deux notions.</li>
+</ul>
+<h2>Fichiers acceptés</h2>
+<table>
+  <tr><th>Format</th><th>Extensions</th><th>Remarque</th></tr>
+  <tr><td>Turtle</td><td><code>.ttl</code></td><td>Le format le plus courant.</td></tr>
+  <tr><td>RDF/XML (OWL)</td><td><code>.owl</code>, <code>.rdf</code>, <code>.xml</code></td><td>Format d'enregistrement par défaut de Protégé.</td></tr>
+  <tr><td>N-Triples, TriG, N3</td><td><code>.nt</code>, <code>.trig</code>, <code>.n3</code></td><td></td></tr>
+  <tr><td>Domaines métier</td><td><code>.csv</code></td><td>Facultatif : regroupe les entités par domaine (cas 3).</td></tr>
+</table>
+<p>Les vocabulaires OWL, RDFS et SKOS sont reconnus. Les formats OWL/XML et Manchester (<code>.owx</code>, <code>.omn</code>) ne sont pas lus : dans Protégé, faites <b>File › Save as…</b>, puis choisissez <b>RDF/XML</b> ou <b>Turtle</b>.</p>
+<h2>Charger un fichier</h2>
+<ul>
+  <li>bouton <b class="btn">Ouvrir une ontologie…</b> ;</li>
+  <li>ou glisser-déposer le fichier sur la page ;</li>
+  <li>ou, dans l'application Windows, double-clic sur le fichier ;</li>
+  <li>pour essayer : <b class="btn">Menu</b> › <b>Exemple : bibliothèque de prêt (fictif)</b>.</li>
+</ul>
+<p>Le dernier fichier ouvert est gardé sur votre ordinateur pour la prochaine fois. <b>Menu › Oublier le fichier mémorisé</b> l'efface.</p>
+
+<div class="cas">
+<h3>Cas 1 : découvrir une ontologie reçue</h3>
+<p class="but">Vous recevez un fichier <code>.ttl</code> et voulez comprendre rapidement ce qu'il décrit.</p>
+<ol>
+  <li>Ouvrez le fichier. La ligne grise sous l'en-tête résume le contenu : nombre de domaines, classes, attributs, relations et listes.</li>
+  <li>Onglet <b>Domaines</b> : dépliez un domaine (▶) pour voir ses entités, puis une entité pour voir ses attributs (points verts) et ses relations (points violets).</li>
+  <li>Cliquez sur un élément : sa fiche s'affiche à droite, avec ses libellés et définitions dans les quatre langues, et ses relations.</li>
+  <li>Dans le graphe : <b>clic</b> = fiche, <b>double-clic</b> = afficher les voisins, <b>glisser</b> = déplacer, <b>molette</b> = zoom.</li>
+  <li>Changez la langue des libellés avec la liste <b class="btn">FR</b> en haut. Un libellé en <i>italique</i> manque dans la langue choisie ; le badge <b>MT</b> signale une traduction automatique à valider.</li>
+</ol>
+<figure><img src="{{onto-detail}}" alt=""><figcaption>L'entité « Prêt » de l'exemple : arbre à gauche, graphe au centre, fiche à droite.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Cas 2 : trouver le lien entre deux notions</h3>
+<p class="but">Quel est le lien entre un membre et un document ?</p>
+<ol>
+  <li>Cliquez sur <b class="btn">Chemin…</b> en haut de la page.</li>
+  <li>Dans <b>De</b>, tapez <code>Membre</code> ; dans <b>À</b>, tapez <code>Document</code>. Choisissez dans la liste proposée si plusieurs objets correspondent.</li>
+  <li>Cliquez sur <b class="btn">Chercher</b>. Le chemin le plus court s'affiche, étape par étape. Si plusieurs chemins ont la même longueur, ils sont tous listés.</li>
+  <li><b class="btn">Voir dans le graphe</b> dessine ce chemin.</li>
+</ol>
+<p>Depuis la fiche d'un élément, les boutons <b>Chemin depuis ici</b> et <b>Chemin jusqu'ici</b> remplissent la recherche pour vous. Un « lien faible » signale deux objets reliés seulement par un regroupement commun (même domaine, même liste).</p>
+<figure><img src="{{onto-chemin}}" alt=""><figcaption>Le chemin entre « Membre » et « Document ».</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Cas 3 : classer l'ontologie par domaines métier</h3>
+<p class="but">L'ontologie ne dit pas à quel domaine métier appartient chaque entité : vous voulez les regrouper.</p>
+<ol>
+  <li><b class="btn">Menu</b> › <b>Télécharger les domaines (CSV)</b> : vous obtenez le fichier des domaines actuels, à utiliser comme modèle.</li>
+  <li>Ouvrez-le dans Excel. Une ligne par domaine. Colonnes : <code>id</code> (code court), <code>libelle_fr</code>, <code>libelle_nl</code>, <code>libelle_de</code>, <code>libelle_en</code>, <code>definition_fr</code>…, <code>listes</code> et <code>entites</code> (codes des listes et des entités du domaine, séparés par des espaces).</li>
+  <li>Enregistrez en CSV, puis <b class="btn">Menu</b> › <b>Charger un fichier de domaines (CSV)…</b></li>
+  <li>L'onglet <b>Domaines</b> et la <b class="btn">Vue des domaines</b> du graphe suivent votre classement. Les entités sans domaine apparaissent sous <b>Non classé</b>.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Cas 4 : partager une vue</h3>
+<p class="but">Vous voulez montrer une partie de l'ontologie dans une présentation.</p>
+<ol>
+  <li><b class="btn">Vider</b> le graphe, puis cliquez sur les éléments utiles et choisissez <b>Ajouter au graphe</b> dans leur fiche ; ou double-cliquez un nœud pour ajouter ses voisins.</li>
+  <li><b class="btn">Relations affichées</b> : décochez les types de relations qui encombrent la vue. <b class="btn">Réorganiser</b> et <b class="btn">Écarter les nœuds</b> améliorent la disposition.</li>
+  <li><b class="btn">Image PNG</b> enregistre le graphe tel qu'il est affiché.</li>
+</ol>
+</div>
+
+<h1 class="page" id="catalogue">7. Visionneuse de catalogue</h1>
+<h2>Ce que l'outil permet de faire</h2>
+<p>La visionneuse de catalogue affiche un glossaire ou un catalogue exporté d'OpenMetadata, sous forme d'arbre, dans quatre langues :</p>
+<ul>
+  <li>un <b>arbre</b> des termes, avec leur statut (Approved, Draft…) ;</li>
+  <li>la <b>fiche</b> de chaque terme : versions linguistiques côte à côte, langue qui fait foi, synonymes, enfants, toutes les colonnes ;</li>
+  <li>la <b>couverture des traductions</b> par langue ;</li>
+  <li>une <b>recherche</b> dans toutes les langues ;</li>
+  <li>des <b>modèles CSV</b> vides ou avec exemple pour préparer un glossaire.</li>
+</ul>
+<figure><img src="{{cat-fiche}}" alt=""><figcaption>Le terme « Prêt » : la version française fait foi ; la traduction allemande est encore « Proposé ».</figcaption></figure>
+<h2>Fichiers acceptés</h2>
+<ul>
+  <li><b>Export CSV d'un glossaire OpenMetadata</b> : colonnes <code>parent</code>, <code>name*</code>, <code>displayName</code>, <code>description</code>, <code>synonyms</code>, <code>glossaryStatus</code>, <code>extension</code>… Les propriétés personnalisées par langue (<code>TermFR</code>, <code>DisplayNameNL</code>, <code>DescriptionEN</code>, <code>LangueMaitre</code>…) sont lues dans la colonne <code>extension</code>.</li>
+  <li><b>Tout autre fichier CSV</b> (<code>.csv</code>, <code>.tsv</code>, <code>.txt</code>) : indiquez les colonnes à utiliser dans les paramètres (cas 4).</li>
+  <li>Séparateur (virgule, point-virgule, tabulation) et encodage (UTF-8, Windows-1252) sont détectés automatiquement.</li>
+</ul>
+<h2>Charger un fichier</h2>
+<ul>
+  <li><b class="btn">Fichier ▾</b> › <b>Ouvrir un fichier CSV…</b>, ou glisser-déposer le fichier sur la page ;</li>
+  <li>dans l'application Windows : clic droit sur le fichier › <b>Ouvrir avec › Toolbox données</b> ;</li>
+  <li>pour essayer : sur la page d'accueil, section Exemples, lien <b>Catalogue</b>.</li>
+</ul>
+
+<div class="cas">
+<h3>Cas 1 : lire un glossaire exporté d'OpenMetadata</h3>
+<p class="but">Vous voulez relire un glossaire sans parcourir OpenMetadata page par page.</p>
+<ol>
+  <li>Dans OpenMetadata, ouvrez le glossaire, puis utilisez l'action <b>Exporter</b> : vous obtenez un fichier CSV.</li>
+  <li>Dans la visionneuse : <b class="btn">Fichier ▾</b> › <b>Ouvrir un fichier CSV…</b> et choisissez ce fichier.</li>
+  <li><b class="btn">Tout déplier</b> affiche tout l'arbre. Cliquez sur un terme pour voir sa fiche.</li>
+  <li>Choisissez la <b>langue du contenu</b> : <b class="btn">FR</b>, <b class="btn">NL</b>, <b class="btn">EN</b>, <b class="btn">DE</b>, ou <b class="btn">Maître</b> pour afficher chaque terme dans la langue qui fait foi.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Cas 2 : vérifier les traductions</h3>
+<p class="but">Avant de publier un glossaire, vous voulez savoir quels termes ne sont pas traduits.</p>
+<ol>
+  <li>Ouvrez le glossaire. La ligne <b>Couverture des libellés</b> montre, pour chaque langue, la part des termes qui ont un libellé.</li>
+  <li>Cliquez sur la barre d'une langue : l'arbre ne montre plus que les termes sans version dans cette langue.</li>
+  <li>Dans une fiche, une case <i>manquant</i> signale une version absente ; si la langue choisie manque, la langue maîtresse s'affiche avec un badge orange.</li>
+  <li>La ligne <b>StatutTraduction</b> de la fiche indique l'état de chaque traduction (Proposé, Validé…).</li>
+</ol>
+<figure><img src="{{cat-exemple}}" alt=""><figcaption>Couverture des libellés : 100 % en FR, NL et EN ; 80 % en DE.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Cas 3 : démarrer un glossaire bilingue</h3>
+<p class="but">Vous devez créer un glossaire FR / NL à importer ensuite dans OpenMetadata.</p>
+<ol>
+  <li><b class="btn">Fichier ▾</b> › <b>Télécharger un modèle CSV avec exemple</b> (ou <b>vide</b>).</li>
+  <li>Ouvrez-le dans Excel. Une ligne par terme. La colonne <code>parent</code> contient le chemin du terme parent, séparé par des points (par exemple <code>Bibliotheque.Circulation</code>) ; vide pour un terme de premier niveau.</li>
+  <li>Remplissez les versions FR et NL dans la colonne <code>extension</code>, sous la forme <code>TermFR:…;DescriptionFR:…;TermNL:…</code>, comme dans l'exemple.</li>
+  <li>Enregistrez en <b>CSV UTF-8</b>, puis rouvrez le fichier dans la visionneuse pour vérifier l'arbre et la couverture.</li>
+  <li>Importez le fichier dans OpenMetadata, depuis la page du glossaire (action <b>Importer</b>). Les propriétés personnalisées (TermFR…) doivent déjà exister dans OpenMetadata.</li>
+</ol>
+</div>
+
+<div class="cas">
+<h3>Cas 4 : lire un autre fichier CSV</h3>
+<p class="but">Votre liste de termes ne vient pas d'OpenMetadata.</p>
+<ol>
+  <li>Ouvrez le fichier, puis dépliez <b>Paramètres de lecture et de hiérarchie</b>.</li>
+  <li>Choisissez la <b>Hiérarchie</b> : chemin pointé (format OpenMetadata), identifiant d'une autre ligne, colonnes de niveaux (par exemple Domaine puis Sous-domaine), ou liste plate.</li>
+  <li>Indiquez la colonne du nom, du libellé, de la description et, s'il y en a une, de la langue maîtresse. L'affichage se met à jour aussitôt.</li>
+  <li><b class="btn">Fichier ▾</b> › <b>Exporter le catalogue affiché (CSV)</b> produit un fichier au format OpenMetadata.</li>
+</ol>
+</div>
+
+<h1 class="page" id="dictionnaire">8. Dictionnaire de données → OpenMetadata</h1>
+<h2>Ce que l'outil permet de faire</h2>
+<p>Un dictionnaire de données décrit une base de données : ses schémas, ses tables, ses colonnes, les liens entre tables et la provenance des données. L'outil :</p>
+<ul>
+  <li><b>affiche</b> la description : vue d'ensemble des schémas, puis chaque table et ses colonnes, les clés et le lignage ;</li>
+  <li><b>contrôle</b> le contenu : erreurs bloquantes et avertissements, avec l'onglet et la ligne Excel à corriger ;</li>
+  <li><b>prépare l'import</b> dans OpenMetadata : un fichier CSV par schéma, un script, ou l'envoi direct (application Windows) ;</li>
+  <li>peut aussi <b>relire</b> une base déjà décrite dans OpenMetadata et l'<b>enregistrer en Excel</b>.</li>
+</ul>
+<p>Le français et le néerlandais sont à égalité : chaque nom et chaque description a une colonne <code>_fr</code> et une colonne <code>_nl</code>.</p>
+<figure><img src="{{dico-exemple}}" alt=""><figcaption>L'exemple de la bibliothèque : deux schémas, six tables, leurs liens et la provenance des données.</figcaption></figure>
+<h2>Fichiers acceptés</h2>
+<ul>
+  <li><b>Le modèle Excel de l'outil</b> (<code>.xlsx</code>), bouton <b class="btn">Modèle Excel (FR / NL)</b>. Il contient un mode d'emploi (feuille LISEZ MOI - LEES MIJ - READ ME), un guide de chaque colonne et des explications en FR et NL sur chaque feuille.</li>
+  <li><b>Les mêmes feuilles en CSV</b> : <code>Parameters.csv</code>, <code>Schemas.csv</code>, <code>Tables.csv</code>, <code>Columns.csv</code>, <code>Relations.csv</code>, <code>Lineage.csv</code>, à sélectionner ensemble.</li>
+  <li><b>Une simple liste de colonnes</b> en Excel ou CSV, par exemple l'export du catalogue système d'une base (cas 4).</li>
+  <li>Autres classeurs : <code>.xlsm</code>, <code>.xls</code>, <code>.ods</code>. Les en-têtes peuvent être en anglais, en français ou en néerlandais.</li>
+</ul>
+<h2>Charger un fichier</h2>
+<p><b class="btn">Ouvrir un fichier…</b> ou glisser-déposer le fichier sur la page. <b class="btn">Exemple</b> charge la bibliothèque fictive.</p>
+
+<div class="cas">
+<h3>Cas 1 : décrire une nouvelle base avec le modèle Excel</h3>
+<p class="but">Vous devez documenter une base de données qui n'est pas encore dans OpenMetadata.</p>
+<ol>
+  <li>Cliquez sur <b class="btn">Modèle Excel (FR / NL)</b> et enregistrez le classeur sous un nouveau nom.</li>
+  <li>Lisez la feuille <b>LISEZ MOI - LEES MIJ - READ ME</b>. La feuille <b>GUIDE</b> explique chaque colonne, avec un exemple.</li>
+  <li>Feuille <b>Parameters</b> : remplissez au moins <code>SERVICE</code> et <code>DATABASE</code> (codes en lettres sans accent, chiffres et _).</li>
+  <li>Remplissez ensuite <b>Schemas</b>, puis <b>Tables</b>, puis <b>Columns</b>, sous la ligne d'en-têtes. Un en-tête doré marqué * est obligatoire. Les menus déroulants proposent les valeurs permises (types de données, Y/N…).</li>
+  <li><b>Relations</b> et <b>Lineage</b> sont facultatives : complétez-les plus tard si besoin.</li>
+  <li>Enregistrez, puis ouvrez le classeur dans l'outil. L'onglet <b>Structure</b> montre le résultat ; cliquez sur une table pour voir ses colonnes.</li>
+</ol>
+<figure><img src="{{dico-table}}" alt=""><figcaption>Une table de l'exemple : colonnes, types, clés et tables liées.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Cas 2 : corriger les erreurs</h3>
+<p class="but">Le classeur contient des fautes : l'outil vous dit où.</p>
+<ol>
+  <li>Ouvrez le classeur. Le nombre affiché à côté de l'onglet <b>Contrôle</b> indique les problèmes trouvés.</li>
+  <li>Dans <b>Contrôle</b>, chaque ligne donne la gravité, la feuille, le numéro de ligne Excel et le message.</li>
+  <li><b>Bloquant</b> : à corriger, sinon aucun fichier d'import n'est produit (par exemple un schéma inconnu, un espace dans un code). <b>Avertissement</b> : à vérifier, mais l'import reste possible (par exemple un nom néerlandais manquant).</li>
+  <li>Corrigez dans Excel, enregistrez, puis rouvrez le fichier dans l'outil. <b class="btn">Télécharger le rapport (CSV)</b> permet de partager la liste.</li>
+</ol>
+<figure><img src="{{dico-erreurs}}" alt=""><figcaption>Deux erreurs bloquantes (schéma mal écrit, espace dans un nom de colonne) et un avertissement.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Cas 3 : charger la description dans OpenMetadata</h3>
+<p class="but">Le contrôle ne signale plus d'erreur bloquante : vous voulez voir la base dans OpenMetadata.</p>
+<p><b>Méthode A, la plus simple : import CSV</b> (onglet <b>Vers OpenMetadata</b>)</p>
+<ol>
+  <li>Indiquez l'adresse de votre OpenMetadata, par exemple <code>https://openmetadata.exemple.org</code>.</li>
+  <li>La première fois, connectez-vous à OpenMetadata et créez le service (type <i>Custom Database</i>) et la base, avec les codes de la feuille Parameters.</li>
+  <li>Téléchargez le fichier <code>OM-import_&lt;SCHEMA&gt;.csv</code> de chaque schéma.</li>
+  <li><b class="btn">Ouvrir la page d'import</b>, déposez le fichier, vérifiez l'aperçu affiché par OpenMetadata, puis confirmez.</li>
+</ol>
+<p>L'import CSV ne transmet ni les clés, ni le caractère obligatoire, ni le lignage. Pour tout charger : <b>Tout charger avec un script</b>. Copiez le script, collez-le dans la console (F12) de l'onglet OpenMetadata où vous êtes connecté. Il tourne d'abord à blanc : remplacez <code>true</code> par <code>false</code> sur la dernière ligne pour envoyer vraiment.</p>
+<p><b>Méthode B : connexion API</b> (application Windows uniquement)</p>
+<ol>
+  <li>Demandez une clé API (jeton) à l'équipe qui gère OpenMetadata, et l'autorisation CORS pour l'application.</li>
+  <li>Collez la clé, puis <b class="btn">Tester la connexion</b>. La clé reste en mémoire seulement le temps de la session ; elle n'est écrite dans aucun fichier.</li>
+  <li><b class="btn">1. Essai à blanc</b>, puis <b class="btn">2. Envoyer</b>. Les objets du même nom sont mis à jour.</li>
+</ol>
+<div class="attention">Essayez d'abord sur un OpenMetadata de test. Ce prototype n'a pas été validé sur toutes les versions d'OpenMetadata.</div>
+<figure><img src="{{dico-om}}" alt=""><figcaption>L'onglet « Vers OpenMetadata » : méthode A pas à pas.</figcaption></figure>
+</div>
+
+<div class="cas">
+<h3>Cas 4 : partir de la liste des colonnes de la base</h3>
+<p class="but">La base existe déjà : vous ne voulez pas retaper ses tables et ses colonnes.</p>
+<ol>
+  <li>Demandez à l'administrateur de la base un export de la liste des colonnes, en Excel ou en CSV : une ligne par colonne, avec au moins la table, la colonne et le type (par exemple une requête sur le catalogue système <code>INFORMATION_SCHEMA.COLUMNS</code>).</li>
+  <li>Ouvrez ce fichier dans l'outil. La fenêtre <b>Liste de colonnes reconnue</b> propose la correspondance des colonnes : vérifiez-la.</li>
+  <li>Indiquez le nom du service, de la base, le schéma par défaut si la liste n'en a pas, et la <b>langue des descriptions</b> (FR, NL, ou autre).</li>
+  <li><b class="btn">Continuer</b> : la structure s'affiche. <b class="btn">Enregistrer en Excel</b> produit un classeur au format du modèle, à compléter avec les noms et descriptions FR et NL.</li>
+</ol>
+</div>
+
+<h1 class="page" id="formats">9. Aide-mémoire des formats</h1>
+<table>
+  <tr><th>Outil</th><th>Fichiers acceptés</th><th>Fichiers produits</th></tr>
+  <tr><td>Visionneuse d'ontologie</td><td><code>.ttl</code>, <code>.owl</code>, <code>.rdf</code>, <code>.xml</code>, <code>.nt</code>, <code>.trig</code>, <code>.n3</code> ; domaines en <code>.csv</code></td><td>Image PNG du graphe ; fichier des domaines (CSV)</td></tr>
+  <tr><td>Visionneuse de catalogue</td><td><code>.csv</code>, <code>.tsv</code>, <code>.txt</code> (export de glossaire OpenMetadata ou tout CSV)</td><td>Modèles CSV ; catalogue affiché en CSV ; catalogue par défaut (<code>.js</code>)</td></tr>
+  <tr><td>Dictionnaire de données</td><td><code>.xlsx</code>, <code>.xlsm</code>, <code>.xls</code>, <code>.ods</code>, <code>.csv</code>, <code>.tsv</code>, <code>.txt</code></td><td>Modèle Excel FR / NL ; dictionnaire en Excel ; rapport de contrôle (CSV) ; fichiers d'import OpenMetadata (CSV) ; script et lot JSON</td></tr>
+</table>
+<h2>Bonnes pratiques</h2>
+<ul>
+  <li>Enregistrez les CSV en <b>UTF-8</b> (Excel : « CSV UTF-8 ») pour garder les accents.</li>
+  <li>Codes techniques : lettres sans accent, chiffres et <code>_</code>, sans espace. Gardez-les stables : un code renommé crée un nouvel objet dans OpenMetadata.</li>
+  <li>Décrivez la structure, jamais les données : pas de noms de personnes ni de valeurs réelles dans les exemples et les descriptions.</li>
+</ul>
+
+<h1 id="limites">10. Confidentialité, limites et licence</h1>
+<ul>
+  <li><b>Vos fichiers restent sur votre ordinateur.</b> Ils sont lus par le navigateur ou l'application, jamais envoyés sur Internet. La toolbox ne contient ni suivi ni publicité.</li>
+  <li><b>Une seule exception</b> : l'envoi direct vers OpenMetadata (chapitre 8, méthode B), que vous lancez vous-même, vers l'adresse que vous indiquez.</li>
+  <li><b>Fichiers téléchargés depuis l'outil</b> (Excel, CSV, rapport, script) : ils contiennent les noms de votre base ou de votre glossaire. Vérifiez-les avant de les partager.</li>
+  <li><b>Prototype</b> : outils fournis tels quels, sans support ni maintenance planifiée. Vérifiez les résultats avant de vous en servir.</li>
+  <li><b>Licence</b> : logiciel libre sous licence MIT. Bibliothèques utilisées : N3.js (MIT), SheetJS (Apache 2.0), Electron (MIT) pour l'application Windows. Le code est sur GitHub.</li>
+  <li><b>Contact</b> : pour une adaptation à votre organisation, passez par <a href="https://olivier-bouchez.com/">olivier-bouchez.com</a>.</li>
+</ul>
+</body>
+</html>

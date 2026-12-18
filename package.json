@@ -1,8 +1,8 @@
 {
   "name": "toolbox-donnees",
   "productName": "Toolbox données",
-  "version": "1.5.2",
-  "description": "Visionneuse d'ontologie (TTL) et visionneuse de catalogue OpenMetadata (CSV), hors ligne.",
+  "version": "1.5.3",
+  "description": "Visionneuse d'ontologie, visionneuse de catalogue et dictionnaire de données vers OpenMetadata, hors ligne.",
   "author": "olivier-bouchez.com",
   "license": "MIT",
   "private": true,

@@ -1,1 +1,3 @@
 tests/convertisseur-om/reference/* -text
+pages.json -text
+version.json -text
